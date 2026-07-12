@@ -3,474 +3,1592 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
-    <meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-    <meta name="theme-color" content="#4A90E2">
-    <title>Bhupesh Indurkar- Web Developer</title>
-    <meta name="description" content="Professional portfolio of Bhupesh Indurkar, Full Stack Web Developer showcasing skills, projects, and expertise">
+    <title>Bhupesh Indurkar - Full Stack Developer Portfolio</title>
+    <meta name="description" content="Professional portfolio of Bhupesh Indurkar, Full Stack Web Developer specializing in Java, Spring Boot, and modern web applications.">
+    
+    <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <!-- AOS Animation Library -->
-    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
-    <link rel="stylesheet" href="css/styles.css">
-    <link rel="stylesheet" href="css/glassmorphism.css">
-    <link rel="stylesheet" href="css/animations.css">
-    <link rel="stylesheet" href="css/modern.css">
-    <link rel="stylesheet" href="css/hamburger-menu.css">
-    <link rel="stylesheet" href="css/rutuja-background.css">
-    <link rel="stylesheet" href="css/clean-hero.css">
-    <style>
-        body {
-            zoom: 85%;
-        }
-    </style>
+    
+    <!-- Redesigned Custom Stylesheets -->
+    <link rel="stylesheet" href="css/portfolio-redesign.css">
 </head>
 <body>
-    <!-- Navigation -->
-    <nav class="navbar glass-nav">
-        <div class="nav-container">
-            <div class="nav-logo">
-                <span class="gradient-text">BI Indurkar</span>
-            </div> 
-            
-            <!-- Mobile Menu Button -->
-            <button class="mobile-menu-btn" id="mobileMenuBtn">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            
-            <!-- Navigation Menu -->
-            <ul class="nav-menu" id="navMenu">
-                <li><a href="index.html" class="nav-link">Home</a></li>
-                <li><a href="about.html" class="nav-link">About</a></li>
-                <li><a href="skills.html" class="nav-link">Skills</a></li>
-                <li><a href="projects.html" class="nav-link">Projects</a></li>
-                <li><a href="certifications.html" class="nav-link">Certifications</a></li>
-                <li><a href="contact.html" class="nav-link">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
 
-    <!-- Hero Section - Clean Professional -->
-    <section class="hero">
-        <div class="container">
-            <div class="hero-content">
-                <!-- Profile Image -->
-                <div class="hero-image">
-                    <div class="profile-wrapper">
-                        <img src="assets/images/profile.jpg" alt="Bhupesh Indurkar" class="profile-photo">
+    <!-- Background neon spotlight glows -->
+    <div class="bg-glows">
+        <div class="glow-1"></div>
+        <div class="glow-2"></div>
+        <div class="glow-3"></div>
+    </div>
+
+    <!-- Mobile Navigation Toggle Button -->
+    <button class="mobile-toggle-nav" id="mobileToggle" aria-label="Toggle Navigation">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <div class="app-container">
+        
+        <!-- Persistent Left Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-top">
+                <div class="sidebar-header">
+                    <div class="sidebar-logo">
+                        <div class="sidebar-logo-icon">B</div>
+                        <span class="sidebar-logo-text">Bhupesh I.</span>
+                    </div>
+                    <span class="sidebar-subtitle">Full Stack Developer</span>
+                </div>
+
+                <!-- Navigation links -->
+                <nav class="sidebar-nav">
+                    <a href="#home" class="nav-item active">
+                        <i class="fas fa-home"></i> Home
+                    </a>
+                    <a href="#about" class="nav-item">
+                        <i class="fas fa-user"></i> About
+                    </a>
+                    <a href="#services" class="nav-item">
+                        <i class="fas fa-laptop-code"></i> Services
+                    </a>
+                    <a href="#projects" class="nav-item">
+                        <i class="fas fa-folder-open"></i> Projects
+                    </a>
+                    <a href="#skills" class="nav-item">
+                        <i class="fas fa-code"></i> Skills
+                    </a>
+                    <a href="#certifications" class="nav-item">
+                        <i class="fas fa-certificate"></i> Credentials
+                    </a>
+                    <a href="#contact" class="nav-item">
+                        <i class="fas fa-paper-plane"></i> Contact
+                    </a>
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+                <!-- Availability Panel -->
+                <div class="availability-card">
+                    <h4>Open for Roles</h4>
+                    <p>Looking for Internships &amp; Full-Time Developer Opportunities.</p>
+                    <a href="#contact" class="btn-hire">Hire Me <i class="fas fa-arrow-right" style="margin-left:5px; font-size: 0.8rem;"></i></a>
+                </div>
+
+                <!-- CV Download Link -->
+                <div class="cv-container">
+                    <a href="assets/Bhupesh Resume Complete.pdf" download="Bhupesh_Indurkar_Resume.pdf" class="btn-cv">
+                        <i class="fas fa-download"></i> Download CV
+                    </a>
+                </div>
+
+                <!-- Social links -->
+                <div class="sidebar-footer">
+                    <p>Follow Me</p>
+                    <div class="social-links">
+                        <a href="https://github.com/bhupeshindurkar" target="_blank" class="social-link" title="GitHub">
+                            <i class="fab fa-github"></i>
+                        </a>
+                        <a href="https://www.linkedin.com/in/bhupesh-indurkar-64865b321/" target="_blank" class="social-link" title="LinkedIn">
+                            <i class="fab fa-linkedin-in"></i>
+                        </a>
+                        <a href="https://www.youtube.com/@bhupeshindurkar159" target="_blank" class="social-link" title="YouTube">
+                            <i class="fab fa-youtube"></i>
+                        </a>
                     </div>
                 </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Scroll Area -->
+        <main class="main-content">
+            
+            <!-- Section: Home / Hero -->
+            <section id="home" class="section">
+                <div class="hero-grid">
+                    <div class="hero-left">
+                        <span class="greeting">👋 HELLO, I'M</span>
+                        <h1 class="name">Bhupesh Indurkar</h1>
+                        <div class="title-badge">Specializing in <span>Full Stack Development</span></div>
+                        <p class="desc">
+                            Passionate software developer focusing on <strong>Java, Spring Boot</strong>, and modern web application development. I create highly scalable, robust backends alongside interactive, responsive frontend designs.
+                        </p>
+                        <div class="hero-buttons">
+                            <a href="#projects" class="btn-primary">View My Work <i class="fas fa-arrow-right" style="margin-left: 5px;"></i></a>
+                            <a href="#contact" class="btn-secondary">Let's Talk</a>
+                        </div>
+                        
+                        <!-- Core Stack trust line -->
+                        <div class="trust-banner">
+                            <p>Core Stack &amp; Tools</p>
+                            <div class="stack-logos">
+                                <div class="stack-logo-item java"><i class="fab fa-java"></i> Java</div>
+                                <div class="stack-logo-item spring"><i class="fas fa-leaf"></i> Spring Boot</div>
+                                <div class="stack-logo-item python"><i class="fab fa-python"></i> Python</div>
+                                <div class="stack-logo-item react"><i class="fab fa-react"></i> React</div>
+                                <div class="stack-logo-item db"><i class="fas fa-database"></i> MySQL/MongoDB</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="hero-right">
+                        <div class="photo-halo">
+                            <div class="halo-bg"></div>
+                            <div class="photo-wrapper">
+                                <img src="assets/images/profile.jpg" alt="Bhupesh Indurkar">
+                            </div>
+                        </div>
+                        <!-- Experience highlight floating card -->
+                        <div class="floating-exp-card">
+                            <span class="num">6+</span>
+                            <span class="lbl">Completed<br>Internships</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: About & Journey -->
+            <section id="about" class="section">
+                <span class="section-subtitle-tag">Who I Am</span>
+                <h2 class="section-title-text"><i class="fas fa-user-circle"></i> About <span>Me</span></h2>
                 
-                <!-- Text Content -->
-                <div class="hero-text">
-                    <div class="greeting-badge">
-                        <span>👋 Hello, I'm</span>
-                    </div>
-                    
-                    <h1 class="hero-name" id="typedName"></h1>
-                    
-                    <h2 class="hero-title">Full Stack Developer</h2>
-                    
-                    <div class="hero-location">
-                        <i class="fas fa-map-marker-alt"></i>
-                        <span>Nagpur, Maharashtra, India</span>
-                    </div>
-                    
-                    <p class="hero-description">
-                        Passionate Full Stack Developer specializing in <strong>Java</strong>, <strong>Spring Boot</strong>, 
-                        and modern web technologies. I create scalable applications with clean code and innovative 
-                        solutions that solve real-world problems.
-                    </p>
-                    
-                    <!-- Stats -->
-                    <div class="hero-stats">
-                        <div class="stat-item">
-                            <span class="stat-number">10+</span>
-                            <span class="stat-label">Projects Completed</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">6+</span>
-                            <span class="stat-label">Internships</span>
-                        </div>
-                        <div class="stat-item">
-                            <span class="stat-number">15+</span>
-                            <span class="stat-label">Technologies</span>
-                        </div>
-                    </div>
-                    
-                    <!-- Action Buttons -->
-                    <div class="hero-buttons">
-                        <a href="projects.html" class="btn-modern primary">
-                            <i class="fas fa-briefcase"></i>
-                            <span>View Projects</span>
-                        </a>
-                        <a href="contact.html" class="btn-modern secondary">
-                            <i class="fas fa-envelope"></i>
-                            <span>Contact Me</span>
-                        </a>
-                        <a href="assets/Bhupesh%20Resume%20Complete.pdf" class="btn-modern outline" download="Bhupesh_Indurkar_Resume.pdf">
-                            <i class="fas fa-download"></i>
-                            <span>Download Resume</span>
-                        </a>
-                    </div>
-                    
-                    <!-- Social Links -->
-                    <div class="social-connect">
-                        <span class="social-label">Connect with me:</span>
-                        <div class="social-icons">
-                            <a href="https://www.linkedin.com/in/bhupesh-indurkar-64865b321/" target="_blank" class="social-icon linkedin">
-                                <i class="fab fa-linkedin-in"></i>
-                            </a>
-                            <a href="https://github.com/bhupeshindurkar" target="_blank" class="social-icon github">
-                                <i class="fab fa-github"></i>
-                            </a>
-                            <a href="https://www.youtube.com/@bhupeshindurkar159" target="_blank" class="social-icon youtube">
-                                <i class="fab fa-youtube"></i>
-                            </a>
-                            <a href="https://www.instagram.com/bhupesh_photography143?igsh=MTkza2FpNmloNzd4NA==" target="_blank" class="social-icon instagram">
-                                <i class="fab fa-instagram"></i>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Quick Stats -->
-    <section class="stats">
-        <div class="container">
-            <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); max-width: 900px; margin: 0 auto;">
-                <div class="stat-card glass-card" data-aos="flip-left" data-aos-delay="100">
-                    <div class="stat-icon">
-                        <i class="fas fa-laptop-code"></i>
-                    </div>
-                    <h3 class="stat-number" data-count="90" data-suffix="%">90%</h3>
-                    <div class="stat-label">Full Stack Development</div>
-                </div>
-                <div class="stat-card glass-card" data-aos="flip-left" data-aos-delay="200">
-                    <div class="stat-icon">
-                        <i class="fas fa-code"></i>
-                    </div>
-                    <h3 class="stat-number" data-count="85" data-suffix="%">85%</h3>
-                    <div class="stat-label">Backend Expertise</div>
-                </div>
-                <div class="stat-card glass-card" data-aos="flip-left" data-aos-delay="300">
-                    <div class="stat-icon">
-                        <i class="fas fa-database"></i>
-                    </div>
-                    <h3 class="stat-number" data-count="80" data-suffix="%">80%</h3>
-                    <div class="stat-label">Database Management</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Featured Projects -->
-    <section class="featured-projects">
-        <div class="container">
-            <h2 class="section-title gradient-text">Featured Projects</h2>
-            <div class="projects-grid">
-                <!-- Project 1: CareerHub Portal -->
-                <div class="project-card glass-card tilt-card">
-                    <div class="project-image">
-                        <img src="assets/images/project-thumbs/careerhub.png" alt="CareerHub Job Portal">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://careerhub-portal-job.vercel.app" target="_blank" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="https://github.com/bhupeshindurkar" target="_blank" class="project-link" title="GitHub"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div style="display:inline-block;background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;margin-bottom:8px;"><i class="fas fa-star"></i> LIVE & DEPLOYED</div>
-                        <h3 class="project-title">CareerHub Job Portal</h3>
-                        <p class="project-description">Full-stack job portal connecting job seekers with employers. Features job listings, application tracking, user authentication, and admin dashboard.</p>
-                        <div class="project-tech">
-                            <span class="tech-badge">React</span>
-                            <span class="tech-badge">Node.js</span>
-                            <span class="tech-badge">MongoDB</span>
-                            <span class="tech-badge">Express</span>
-                        </div>
-                        <div class="project-buttons">
-                            <a href="https://careerhub-portal-job.vercel.app" target="_blank" class="btn-project demo"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                            <a href="https://github.com/bhupeshindurkar" target="_blank" class="btn-project code"><i class="fab fa-github"></i> GitHub</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2: TGPCET IT Department -->
-                <div class="project-card glass-card tilt-card">
-                    <div class="project-image">
-                        <img src="assets/images/project-thumbs/tgpcet-it.png" alt="TGPCET IT Department">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://tgpcet-it-department.vercel.app" target="_blank" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
-                                <a href="https://github.com/bhupeshindurkar" target="_blank" class="project-link" title="GitHub"><i class="fab fa-github"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <div style="display:inline-block;background:linear-gradient(135deg,#11998e,#38ef7d);color:#fff;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:600;margin-bottom:8px;"><i class="fas fa-star"></i> LIVE & DEPLOYED</div>
-                        <h3 class="project-title">TGPCET IT Department</h3>
-                        <p class="project-description">Official website for TGPCET Information Technology Department. Features department info, faculty details, student resources, and academic announcements.</p>
-                        <div class="project-tech">
-                            <span class="tech-badge">HTML</span>
-                            <span class="tech-badge">CSS</span>
-                            <span class="tech-badge">JavaScript</span>
-                        </div>
-                        <div class="project-buttons">
-                            <a href="https://tgpcet-it-department.vercel.app" target="_blank" class="btn-project demo"><i class="fas fa-external-link-alt"></i> Live Demo</a>
-                            <a href="https://github.com/bhupeshindurkar" target="_blank" class="btn-project code"><i class="fab fa-github"></i> GitHub</a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 2: Interactive Chatbot -->
-                <div class="project-card glass-card tilt-card">
-                    <div class="project-image">
-                        <img src="assets/images/project-thumbs/chatboot.png" alt="Interactive Chatbot">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://github.com/bhupeshindurkar/chatbot-app" target="_blank" class="project-link" title="View Code"><i class="fas fa-code"></i></a>
-                                <a href="https://github.com/bhupeshindurkar/chatbot-app" target="_blank" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="project-content">
-                        <h3 class="project-title">AI Chatbot</h3>
-                        <p class="project-description">
-                            Intelligent chatbot with natural language processing capabilities. Built with machine learning algorithms 
-                            for context understanding, sentiment analysis, and personalized responses.
+                <div class="about-layout">
+                    <div class="about-text">
+                        <h3>My Story</h3>
+                        <p>
+                            <strong>Hello! I'm Bhupesh Indurkar</strong>, a developer based in Nagpur, Maharashtra. I have an insatiable curiosity for technologies and love using code to solve complex, real-world problems. My coding journey is built upon a drive to deliver quality applications from conceptual design to solid, clean code deployment.
                         </p>
-                        <div class="project-tech">
-                            <span class="tech-badge java">Java</span>
-                            <span class="tech-badge spring">Spring Boot</span>
-                            <span class="tech-badge ai">AI/ML</span>
-                        </div>
-                        <div class="project-buttons">
-                            <a href="https://github.com/bhupeshindurkar/chatbot-app" target="_blank" class="btn-project code">
-                                <i class="fas fa-code"></i> Code
-                            </a>
-                            <a href="https://github.com/bhupeshindurkar/chatbot-app" target="_blank" class="btn-project demo">
-                                <i class="fas fa-external-link-alt"></i> Demo
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project 3: E-commerce Platform -->
-                <div class="project-card glass-card tilt-card">
-                    <div class="project-image">
-                        <img src="assets/images/project-thumbs/ecommerce.png" alt="E-commerce Platform">
-                        <div class="project-overlay">
-                            <div class="project-links">
-                                <a href="https://github.com/bhupeshindurkar/ecommerce-platform" target="_blank" class="project-link" title="View Code"><i class="fas fa-code"></i></a>
-                                <a href="https://github.com/bhupeshindurkar/ecommerce-platform" target="_blank" class="project-link" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                        <p>
+                            I specialize in backend systems written in <strong>Java</strong> and <strong>Spring Boot</strong>, and integrate them with rich UI structures in <strong>React</strong> or database environments like <strong>MySQL, PostgreSQL</strong>, and <strong>MongoDB</strong>.
+                        </p>
+                        
+                        <div class="about-highlights-grid">
+                            <div class="about-highlight-card">
+                                <i class="fas fa-laptop-code"></i>
+                                <span>Clean Code Architecture</span>
+                            </div>
+                            <div class="about-highlight-card">
+                                <i class="fas fa-puzzle-piece"></i>
+                                <span>Logical Problem Solver</span>
+                            </div>
+                            <div class="about-highlight-card">
+                                <i class="fas fa-graduation-cap"></i>
+                                <span>Quick Adaptive Learner</span>
+                            </div>
+                            <div class="about-highlight-card">
+                                <i class="fas fa-users"></i>
+                                <span>Collaborative Teammate</span>
                             </div>
                         </div>
                     </div>
-                    <div class="project-content">
-                        <h3 class="project-title">E-commerce Platform</h3>
-                        <p class="project-description">
-                            Full-featured e-commerce platform with payment gateway integration, user authentication, 
-                            product management, and order tracking. Built with modern web technologies for optimal performance.
-                        </p>
-                        <div class="project-tech">
-                            <span class="tech-badge react">React</span>
-                            <span class="tech-badge node">Node.js</span>
-                            <span class="tech-badge mongodb">MongoDB</span>
-                        </div>
-                        <div class="project-buttons">
-                            <a href="https://github.com/bhupeshindurkar/ecommerce-platform" target="_blank" class="btn-project code">
-                                <i class="fas fa-code"></i> Code
-                            </a>
-                            <a href="https://github.com/bhupeshindurkar/ecommerce-platform" target="_blank" class="btn-project demo">
-                                <i class="fas fa-external-link-alt"></i> Demo
-                            </a>
+
+                    <div class="about-journey">
+                        <h3>My Coding Roadmap</h3>
+                        <div class="timeline-wrapper">
+                            <div class="timeline-item-modern">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-card">
+                                    <div class="timeline-year">2024 - Present</div>
+                                    <h4 class="timeline-title">Java Web Development Focus</h4>
+                                    <p class="timeline-desc">Specializing in building robust enterprise REST APIs and microservices using Spring Boot, Security, and JPA.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item-modern">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-card">
+                                    <div class="timeline-year">2023</div>
+                                    <h4 class="timeline-title">Full Stack Project Development</h4>
+                                    <p class="timeline-desc">Mastered integration of REST backends with responsive client apps. Built AI Chatbot systems and translation tools.</p>
+                                </div>
+                            </div>
+                            <div class="timeline-item-modern">
+                                <div class="timeline-dot"></div>
+                                <div class="timeline-card">
+                                    <div class="timeline-year">2022</div>
+                                    <h4 class="timeline-title">Core Languages &amp; DSA Foundation</h4>
+                                    <p class="timeline-desc">Studied Object-Oriented Principles, Data Structures &amp; Algorithms, and database systems (MySQL/PostgreSQL).</p>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
-            </div>
-            <div class="view-all-projects">
-                <a href="projects.html" class="btn-glass primary">View All Projects</a>
+            </section>
+
+            <!-- Section: Services -->
+            <section id="services" class="section">
+                <span class="section-subtitle-tag">What I Offer</span>
+                <h2 class="section-title-text"><i class="fas fa-laptop-house"></i> Services <span>I Offer</span></h2>
+                
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fab fa-java"></i></div>
+                        <h3>Java Backend Dev</h3>
+                        <p>Designing and constructing secure, robust RESTful APIs and servers using Spring Boot framework and clean OOP practices.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-code"></i></div>
+                        <h3>Full-Stack Web Apps</h3>
+                        <p>Building end-to-end web products combining modern React user interfaces with Express/Node.js or Spring Boot backends.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-robot"></i></div>
+                        <h3>AI/ML Integration</h3>
+                        <p>Integrating NLP APIs, text translation tools, and intelligent chatbots into existing web platforms via Python/Flask microservices.</p>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-database"></i></div>
+                        <h3>Database Design</h3>
+                        <p>Writing performant queries and schema architecture on relational databases (MySQL, Postgres) and document stores (MongoDB).</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Projects -->
+            <section id="projects" class="section">
+                <div class="projects-header-area">
+                    <div>
+                        <span class="section-subtitle-tag">My Work</span>
+                        <h2 class="section-title-text" style="margin-bottom: 0;"><i class="fas fa-briefcase"></i> Featured <span>Projects</span></h2>
+                    </div>
+                    <!-- Categories filter -->
+                    <div class="filter-menu">
+                        <button class="filter-btn-modern active" data-filter="all">All</button>
+                        <button class="filter-btn-modern" data-filter="java">Java</button>
+                        <button class="filter-btn-modern" data-filter="python">Python</button>
+                        <button class="filter-btn-modern" data-filter="web">Web Apps</button>
+                        <button class="filter-btn-modern" data-filter="ai">AI/ML</button>
+                    </div>
+                </div>
+
+                <div class="projects-grid-modern">
+                    
+                    <!-- CareerHub Portal -->
+                    <div class="project-card-modern" data-category="web" data-github="https://github.com/bhupeshindurkar" data-demo="https://careerhub-portal-job.vercel.app" data-full-desc="CareerHub is a full-featured job recruitment portal designed to connect job seekers with relevant employers. Job seekers can upload resumes, browse job listings, track applications in real-time, and customize profiles. Employers are provided with dashboards to post jobs, manage resumes, and track candidates. Integrated with MongoDB, Express, React, and Node.js (MERN stack).">
+                        <div class="project-thumb-wrapper">
+                            <img src="assets/images/project-thumbs/careerhub.png" alt="CareerHub Portal">
+                            <div class="project-card-overlay">
+                                <span class="overlay-btn view-project-details" title="View Details"><i class="fas fa-info-circle"></i></span>
+                                <a href="https://careerhub-portal-job.vercel.app" target="_blank" class="overlay-btn" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info-modern">
+                            <div>
+                                <span class="project-cat-tag">Job Portal</span>
+                                <h3 class="project-title-modern">CareerHub Job Portal</h3>
+                                <p class="project-desc-modern">Full-stack MERN portal linking employers and applicants. Features job posting, applications tracking, and candidate profiles.</p>
+                            </div>
+                            <div class="project-badges">
+                                <span class="badge-tech">React</span>
+                                <span class="badge-tech">Express</span>
+                                <span class="badge-tech">MongoDB</span>
+                                <span class="badge-tech">Node.js</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Language Translator -->
+                    <div class="project-card-modern" data-category="python web" data-github="https://github.com/bhupeshindurkar" data-demo="#" data-full-desc="A sleek language translation utility built with Python and Flask. The app connects to advanced NLP translation APIs, providing instantaneous translation across dozens of international languages. Designed with dynamic AJAX inputs to fetch translations in real-time without reloading the webpage.">
+                        <div class="project-thumb-wrapper">
+                            <img src="assets/images/project-thumbs/translator.png" alt="Language Translator">
+                            <div class="project-card-overlay">
+                                <span class="overlay-btn view-project-details" title="View Details"><i class="fas fa-info-circle"></i></span>
+                                <a href="https://github.com/bhupeshindurkar" target="_blank" class="overlay-btn" title="View Github"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info-modern">
+                            <div>
+                                <span class="project-cat-tag">Utility App</span>
+                                <h3 class="project-title-modern">Language Translator</h3>
+                                <p class="project-desc-modern">Flask application providing rapid translations across multiple global languages utilizing microservice integration.</p>
+                            </div>
+                            <div class="project-badges">
+                                <span class="badge-tech">Python</span>
+                                <span class="badge-tech">Flask</span>
+                                <span class="badge-tech">REST API</span>
+                                <span class="badge-tech">HTML/CSS</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Interactive Chatbot -->
+                    <div class="project-card-modern" data-category="web ai" data-github="https://github.com/bhupeshindurkar" data-demo="#" data-full-desc="An artificial intelligence chatbot assistant capable of simulating human conversational threads. Powered by Node.js, NLP parsing libraries, and MongoDB backplane to preserve user chat contexts. Features custom greeting triggers, intent matching, and responsive chat bubbles.">
+                        <div class="project-thumb-wrapper">
+                            <img src="assets/images/project-thumbs/chatboot.png" alt="Interactive Chatbot">
+                            <div class="project-card-overlay">
+                                <span class="overlay-btn view-project-details" title="View Details"><i class="fas fa-info-circle"></i></span>
+                                <a href="https://github.com/bhupeshindurkar" target="_blank" class="overlay-btn" title="View Github"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info-modern">
+                            <div>
+                                <span class="project-cat-tag">AI / NLP</span>
+                                <h3 class="project-title-modern">Interactive AI Chatbot</h3>
+                                <p class="project-desc-modern">Smart chatbot backend that analyzes user intent and outputs contextual chat bubbles. Uses custom NLP pipelines.</p>
+                            </div>
+                            <div class="project-badges">
+                                <span class="badge-tech">Node.js</span>
+                                <span class="badge-tech">NLP</span>
+                                <span class="badge-tech">MongoDB</span>
+                                <span class="badge-tech">AI</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Task Management System -->
+                    <div class="project-card-modern" data-category="java web" data-github="https://github.com/bhupeshindurkar" data-demo="#" data-full-desc="A high-performance productivity tool constructed with Java and Spring Boot. Supports user roles, team projects creation, assignable tasks, state progress charts (To Do, In Progress, Done), and automated deadline notifications. Interfaces Thymeleaf dynamic pages and Hibernate relational mapping database logic.">
+                        <div class="project-thumb-wrapper">
+                            <img src="assets/images/project-thumbs/task-manager.png" alt="Task Management System">
+                            <div class="project-card-overlay">
+                                <span class="overlay-btn view-project-details" title="View Details"><i class="fas fa-info-circle"></i></span>
+                                <a href="https://github.com/bhupeshindurkar" target="_blank" class="overlay-btn" title="View Github"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info-modern">
+                            <div>
+                                <span class="project-cat-tag">Productivity</span>
+                                <h3 class="project-title-modern">Task Manager</h3>
+                                <p class="project-desc-modern">Robust Java &amp; Spring Boot workspace to partition work lists, assign deadlines, and monitor completion progress.</p>
+                            </div>
+                            <div class="project-badges">
+                                <span class="badge-tech">Java</span>
+                                <span class="badge-tech">Spring Boot</span>
+                                <span class="badge-tech">JPA</span>
+                                <span class="badge-tech">MySQL</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- E-Commerce Application -->
+                    <div class="project-card-modern" data-category="web" data-github="https://github.com/bhupeshindurkar" data-demo="#" data-full-desc="Full stack e-commerce web platform featuring user credential authorization, search catalogs, interactive cart modifications, and integrated payment gateway interface. Structured cleanly using React and styled with Bootstrap elements.">
+                        <div class="project-thumb-wrapper">
+                            <img src="assets/images/project-thumbs/ecommerce.png" alt="E-Commerce App">
+                            <div class="project-card-overlay">
+                                <span class="overlay-btn view-project-details" title="View Details"><i class="fas fa-info-circle"></i></span>
+                                <a href="https://github.com/bhupeshindurkar" target="_blank" class="overlay-btn" title="View Github"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info-modern">
+                            <div>
+                                <span class="project-cat-tag">E-Commerce</span>
+                                <h3 class="project-title-modern">E-Commerce Platform</h3>
+                                <p class="project-desc-modern">Scalable store application hosting catalogs, dynamic checkout carts, login panels, and payment integrations.</p>
+                            </div>
+                            <div class="project-badges">
+                                <span class="badge-tech">React</span>
+                                <span class="badge-tech">Express</span>
+                                <span class="badge-tech">MongoDB</span>
+                                <span class="badge-tech">Bootstrap</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- RESTful API Service -->
+                    <div class="project-card-modern" data-category="java" data-github="https://github.com/bhupeshindurkar" data-demo="#" data-full-desc="A secured enterprise-grade server API infrastructure. Implements JWT authentication tokens, rate limiting constraints, and endpoints mapping with Swagger OpenAPI documentation. Extremely responsive backend architecture.">
+                        <div class="project-thumb-wrapper">
+                            <img src="assets/images/project-thumbs/api-server.png" alt="REST API Service">
+                            <div class="project-card-overlay">
+                                <span class="overlay-btn view-project-details" title="View Details"><i class="fas fa-info-circle"></i></span>
+                                <a href="https://github.com/bhupeshindurkar" target="_blank" class="overlay-btn" title="View Github"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info-modern">
+                            <div>
+                                <span class="project-cat-tag">Backend Infrastructure</span>
+                                <h3 class="project-title-modern">RESTful API Server</h3>
+                                <p class="project-desc-modern">Spring Boot core endpoint server offering Swagger API reference documentation, JWT security, and request throttlers.</p>
+                            </div>
+                            <div class="project-badges">
+                                <span class="badge-tech">Java</span>
+                                <span class="badge-tech">Spring Boot</span>
+                                <span class="badge-tech">JWT</span>
+                                <span class="badge-tech">Swagger</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TGPCET IT Department -->
+                    <div class="project-card-modern" data-category="web" data-github="https://github.com/bhupeshindurkar" data-demo="https://tgpcet-it-department.vercel.app" data-full-desc="Official website for TGPCET Information Technology Department. Designed to serve as a comprehensive portal for faculty, students, and visitors. Features detailed faculty profiles, department info, student resources, academic announcements, and dynamic calendars.">
+                        <div class="project-thumb-wrapper">
+                            <img src="assets/images/project-thumbs/tgpcet-it.png" alt="TGPCET IT Department">
+                            <div class="project-card-overlay">
+                                <span class="overlay-btn view-project-details" title="View Details"><i class="fas fa-info-circle"></i></span>
+                                <a href="https://tgpcet-it-department.vercel.app" target="_blank" class="overlay-btn" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info-modern">
+                            <div>
+                                <span class="project-cat-tag">College Portal</span>
+                                <h3 class="project-title-modern">TGPCET IT Department</h3>
+                                <p class="project-desc-modern">Official web portal for TGPCET IT Department featuring faculty profiles, student resources, and announcements.</p>
+                            </div>
+                            <div class="project-badges">
+                                <span class="badge-tech">HTML</span>
+                                <span class="badge-tech">CSS</span>
+                                <span class="badge-tech">JavaScript</span>
+                                <span class="badge-tech">Responsive</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Website -->
+                    <div class="project-card-modern" data-category="web" data-github="https://github.com/bhupeshindurkar" data-demo="#" data-full-desc="A premium personal portfolio website showcasing Java development achievements. Built using clean HTML, modern CSS variables, glassmorphic card overlays, neon glowing drop-shadows, and smooth intersection observers for scroll animations. Extremely optimized for mobile and desktop screens.">
+                        <div class="project-thumb-wrapper">
+                            <img src="assets/images/project-thumbs/portfollio.png" alt="Portfolio Website">
+                            <div class="project-card-overlay">
+                                <span class="overlay-btn view-project-details" title="View Details"><i class="fas fa-info-circle"></i></span>
+                                <a href="https://github.com/bhupeshindurkar" target="_blank" class="overlay-btn" title="View Github"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info-modern">
+                            <div>
+                                <span class="project-cat-tag">Portfolio</span>
+                                <h3 class="project-title-modern">Portfolio Website</h3>
+                                <p class="project-desc-modern">Modern, responsive portfolio site featuring glassmorphism effects, neon colors, and interactive detail modals.</p>
+                            </div>
+                            <div class="project-badges">
+                                <span class="badge-tech">HTML5</span>
+                                <span class="badge-tech">CSS3</span>
+                                <span class="badge-tech">JavaScript</span>
+                                <span class="badge-tech">Animations</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Full-Stack Web Application -->
+                    <div class="project-card-modern" data-category="java web" data-github="https://github.com/bhupeshindurkar" data-demo="#" data-full-desc="An enterprise-grade full-stack web application powered by Java and Spring Boot. Integrated with a relational MySQL database via JPA and Hibernate, providing robust transaction controls and scalable request management. Designed with a clean Bootstrap-styled user dashboard.">
+                        <div class="project-thumb-wrapper">
+                            <img src="assets/images/project-thumbs/web-app.png" alt="Web Application">
+                            <div class="project-card-overlay">
+                                <span class="overlay-btn view-project-details" title="View Details"><i class="fas fa-info-circle"></i></span>
+                                <a href="https://github.com/bhupeshindurkar" target="_blank" class="overlay-btn" title="View Github"><i class="fab fa-github"></i></a>
+                            </div>
+                        </div>
+                        <div class="project-info-modern">
+                            <div>
+                                <span class="project-cat-tag">Full Stack</span>
+                                <h3 class="project-title-modern">Full-Stack Web App</h3>
+                                <p class="project-desc-modern">Complete Spring Boot application with robust backend business logic, database integration, and styled dashboard.</p>
+                            </div>
+                            <div class="project-badges">
+                                <span class="badge-tech">Java</span>
+                                <span class="badge-tech">Spring Boot</span>
+                                <span class="badge-tech">MySQL</span>
+                                <span class="badge-tech">Bootstrap</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Band Section -->
+                <div class="stats-band" style="margin-top: 4rem;">
+                    <div class="stat-item-modern">
+                        <div class="stat-num-modern">10+</div>
+                        <div class="stat-lbl-modern">Projects Completed</div>
+                    </div>
+                    <div class="stat-item-modern">
+                        <div class="stat-num-modern">6+</div>
+                        <div class="stat-lbl-modern">Internships Done</div>
+                    </div>
+                    <div class="stat-item-modern">
+                        <div class="stat-num-modern">9.14</div>
+                        <div class="stat-lbl-modern">Current CGPA</div>
+                    </div>
+                    <div class="stat-item-modern">
+                        <div class="stat-num-modern">5/8</div>
+                        <div class="stat-lbl-modern">Semesters Completed</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Skills -->
+            <section id="skills" class="section">
+                <span class="section-subtitle-tag">My Abilities</span>
+                <h2 class="section-title-text"><i class="fas fa-code-branch"></i> Technical <span>Expertise</span></h2>
+                
+                <div class="skills-layout">
+                    <!-- Languages -->
+                    <div class="skills-cat-card">
+                        <h3><i class="fas fa-terminal"></i> Languages</h3>
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span class="skill-name-text">Java</span>
+                                <span class="skill-percent-text">90%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span class="skill-name-text">JavaScript (ES6+)</span>
+                                <span class="skill-percent-text">85%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span class="skill-name-text">Python</span>
+                                <span class="skill-percent-text">80%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" data-width="80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span class="skill-name-text">HTML5 / CSS3</span>
+                                <span class="skill-percent-text">90%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" data-width="90%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Frameworks -->
+                    <div class="skills-cat-card">
+                        <h3><i class="fas fa-cubes"></i> Frameworks</h3>
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span class="skill-name-text">Spring Boot</span>
+                                <span class="skill-percent-text">85%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span class="skill-name-text">React.js</span>
+                                <span class="skill-percent-text">80%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" data-width="80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span class="skill-name-text">Node.js / Express</span>
+                                <span class="skill-percent-text">80%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" data-width="80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span class="skill-name-text">Flask</span>
+                                <span class="skill-percent-text">75%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" data-width="75%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Databases & Tools -->
+                    <div class="skills-cat-card">
+                        <h3><i class="fas fa-tools"></i> Tools &amp; DBs</h3>
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span class="skill-name-text">MySQL / PostgreSQL</span>
+                                <span class="skill-percent-text">85%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" data-width="85%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span class="skill-name-text">MongoDB</span>
+                                <span class="skill-percent-text">80%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" data-width="80%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span class="skill-name-text">Git &amp; GitHub</span>
+                                <span class="skill-percent-text">90%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" data-width="90%"></div>
+                            </div>
+                        </div>
+                        <div class="skill-bar-item">
+                            <div class="skill-info">
+                                <span class="skill-name-text">Docker</span>
+                                <span class="skill-percent-text">75%</span>
+                            </div>
+                            <div class="skill-progress-bg">
+                                <div class="skill-progress-fill" data-width="75%"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Certifications & Internships -->
+            <section id="certifications" class="section">
+                <span class="section-subtitle-tag">My Achievements</span>
+                <h2 class="section-title-text"><i class="fas fa-award"></i> Credentials &amp; <span>Experience</span></h2>
+                
+                <div class="certs-layout">
+                    <!-- Certifications column -->
+                    <div class="certs-column">
+                        <h3><i class="fas fa-stamp"></i> Certifications</h3>
+                        <div class="certs-cards-grid">
+                            <!-- NPTEL -->
+                            <div class="cert-card-interactive">
+                                <div class="cert-card-icon"><i class="fas fa-graduation-cap"></i></div>
+                                <div class="cert-card-details">
+                                    <h4 class="cert-card-title">NPTEL Certificate</h4>
+                                    <div class="cert-card-org"><i class="fas fa-university"></i> IIT / IISc Assessment</div>
+                                    <p class="cert-card-desc">Completed advanced algorithms and technical assessments with honors certification.</p>
+                                    <div class="cert-card-actions">
+                                        <span class="btn-cert-action preview-certificate" data-src="assets/certificates/nptel-cert.jpg" data-title="NPTEL Certification"><i class="fas fa-eye"></i> View</span>
+                                        <a href="assets/certificates/nptel-cert.jpg" download="NPTEL_Certificate.jpg" class="btn-cert-action download"><i class="fas fa-download"></i> Download</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- AICTE -->
+                            <div class="cert-card-interactive">
+                                <div class="cert-card-icon"><i class="fas fa-medal"></i></div>
+                                <div class="cert-card-details">
+                                    <h4 class="cert-card-title">AICTE Internship</h4>
+                                    <div class="cert-card-org"><i class="fas fa-building"></i> Govt of India Training</div>
+                                    <p class="cert-card-desc">Completed national technical validation program with verified scores in developer assignments.</p>
+                                    <div class="cert-card-actions">
+                                        <span class="btn-cert-action preview-certificate" data-src="assets/certificates/aicte-internship-cert.jpg" data-title="AICTE Certificate"><i class="fas fa-eye"></i> View</span>
+                                        <a href="assets/certificates/aicte-internship-cert.jpg" download="AICTE_Certificate.jpg" class="btn-cert-action download"><i class="fas fa-download"></i> Download</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Internships column -->
+                    <div class="interns-column">
+                        <h3><i class="fas fa-history"></i> Internship Experience</h3>
+                        <div class="interns-cards-grid">
+                            <!-- CodeTechnology -->
+                            <div class="intern-card-interactive">
+                                <div class="intern-card-icon"><i class="fas fa-code"></i></div>
+                                <div class="intern-card-details">
+                                    <h4 class="intern-card-title">Web Development Intern</h4>
+                                    <div class="intern-card-org"><i class="fas fa-building"></i> CodeTechnology (2024)</div>
+                                    <p class="intern-card-desc">Assisted in building responsive frontends and relational backend servers. Integrated RESTful endpoints.</p>
+                                    <div class="intern-card-actions">
+                                        <span class="btn-cert-action preview-certificate" data-src="assets/certificates/codetechnology-cert.jpg" data-title="CodeTechnology Internship Cert"><i class="fas fa-eye"></i> View</span>
+                                        <a href="assets/certificates/codetechnology-cert.jpg" download="CodeTechnology_Certificate.jpg" class="btn-cert-action download"><i class="fas fa-download"></i> Download</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- CodeAlpha -->
+                            <div class="intern-card-interactive">
+                                <div class="intern-card-icon"><i class="fas fa-leaf"></i></div>
+                                <div class="intern-card-details">
+                                    <h4 class="intern-card-title">Software Development Intern</h4>
+                                    <div class="intern-card-org"><i class="fas fa-building"></i> CodeAlpha (2024)</div>
+                                    <p class="intern-card-desc">Focused on Java web architecture, Spring boot frameworks, endpoint testing, and code structure formatting.</p>
+                                    <div class="intern-card-actions">
+                                        <span class="btn-cert-action preview-certificate" data-src="assets/certificates/codealpha-cert.jpg" data-title="CodeAlpha Internship Cert"><i class="fas fa-eye"></i> View</span>
+                                        <a href="assets/certificates/codealpha-cert.jpg" download="CodeAlpha_Certificate.jpg" class="btn-cert-action download"><i class="fas fa-download"></i> Download</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- InternPe -->
+                            <div class="intern-card-interactive">
+                                <div class="intern-card-icon"><i class="fas fa-laptop-code"></i></div>
+                                <div class="intern-card-details">
+                                    <h4 class="intern-card-title">Full Stack Intern</h4>
+                                    <div class="intern-card-org"><i class="fas fa-building"></i> InternPe (2024)</div>
+                                    <p class="intern-card-desc">Created database systems and login session security modules using Node.js backend pipelines.</p>
+                                    <div class="intern-card-actions">
+                                        <span class="btn-cert-action preview-certificate" data-src="assets/certificates/internpe-cert.jpg" data-title="InternPe Internship Cert"><i class="fas fa-eye"></i> View</span>
+                                        <a href="assets/certificates/internpe-cert.jpg" download="InternPe_Certificate.jpg" class="btn-cert-action download"><i class="fas fa-download"></i> Download</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- MaTPO -->
+                            <div class="intern-card-interactive">
+                                <div class="intern-card-icon"><i class="fas fa-project-diagram"></i></div>
+                                <div class="intern-card-details">
+                                    <h4 class="intern-card-title">Technical Intern</h4>
+                                    <div class="intern-card-org"><i class="fas fa-building"></i> MaTPO (2024)</div>
+                                    <p class="intern-card-desc">Participated in technical training and real-world projects. Acquired software development and collaborative project management skills.</p>
+                                    <div class="intern-card-actions">
+                                        <span class="btn-cert-action preview-certificate" data-src="assets/certificates/matpo-cert.jpg" data-title="MaTPO Internship Cert"><i class="fas fa-eye"></i> View</span>
+                                        <a href="assets/certificates/matpo-cert.jpg" download="MaTPO_Certificate.jpg" class="btn-cert-action download"><i class="fas fa-download"></i> Download</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Green Skills & AI -->
+                            <div class="intern-card-interactive">
+                                <div class="intern-card-icon"><i class="fas fa-brain"></i></div>
+                                <div class="intern-card-details">
+                                    <h4 class="intern-card-title">AI &amp; Green Technology Intern</h4>
+                                    <div class="intern-card-org"><i class="fas fa-building"></i> Green Skills &amp; AI (2024)</div>
+                                    <p class="intern-card-desc">Worked on AI/ML projects with a focus on sustainable technology. Developed applications in Python and conducted data analysis.</p>
+                                    <div class="intern-card-actions">
+                                        <span class="btn-cert-action preview-certificate" data-src="assets/certificates/greenskills-cert.jpg" data-title="Green Skills &amp; AI Internship Cert"><i class="fas fa-eye"></i> View</span>
+                                        <a href="assets/certificates/greenskills-cert.jpg" download="GreenSkills_AI_Certificate.jpg" class="btn-cert-action download"><i class="fas fa-download"></i> Download</a>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- SkillCraft Technology -->
+                            <div class="intern-card-interactive">
+                                <div class="intern-card-icon"><i class="fas fa-tools"></i></div>
+                                <div class="intern-card-details">
+                                    <h4 class="intern-card-title">Software Development Intern</h4>
+                                    <div class="intern-card-org"><i class="fas fa-building"></i> SkillCraft Technology (2026)</div>
+                                    <p class="intern-card-desc">Engaged in advanced software development training. Implemented modern web frameworks, coding best practices, and industry-standard tools.</p>
+                                    <div class="intern-card-actions">
+                                        <span class="btn-cert-action preview-certificate" data-src="assets/certificates/SkillCrapft.pdf" data-title="SkillCraft Internship Cert"><i class="fas fa-eye"></i> View</span>
+                                        <a href="assets/certificates/SkillCrapft.pdf" download="SkillCraft_Certificate.pdf" class="btn-cert-action download"><i class="fas fa-download"></i> Download</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Section: Contact -->
+            <section id="contact" class="section">
+                <span class="section-subtitle-tag">Get in Touch</span>
+                <h2 class="section-title-text"><i class="fas fa-envelope-open"></i> Let's <span>Work Together!</span></h2>
+                
+                <div class="contact-layout">
+                    <!-- Left Contact Details card -->
+                    <div class="contact-info-card">
+                        <div>
+                            <h3>Let's collaborate on something great</h3>
+                            <p>Have an internship vacancy, a software development project, or just want to connect? Reach out via form or contacts below.</p>
+                        </div>
+                        
+                        <div class="contact-details-list">
+                            <div class="contact-detail-item">
+                                <div class="contact-detail-icon"><i class="fas fa-envelope"></i></div>
+                                <div class="contact-detail-texts">
+                                    <h4>Email Me</h4>
+                                    <p>bhupeshindurkar6@gmail.com</p>
+                                </div>
+                            </div>
+                            <div class="contact-detail-item">
+                                <div class="contact-detail-icon"><i class="fas fa-phone-alt"></i></div>
+                                <div class="contact-detail-texts">
+                                    <h4>Call Me</h4>
+                                    <p>+91 95279 81395</p>
+                                </div>
+                            </div>
+                            <div class="contact-detail-item">
+                                <div class="contact-detail-icon"><i class="fas fa-map-marker-alt"></i></div>
+                                <div class="contact-detail-texts">
+                                    <h4>Location</h4>
+                                    <p>Nagpur, Maharashtra, India</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="contact-social-links">
+                            <a href="https://github.com/bhupeshindurkar" target="_blank" class="contact-social-btn github"><i class="fab fa-github"></i> GitHub</a>
+                            <a href="https://www.linkedin.com/in/bhupesh-indurkar-64865b321/" target="_blank" class="contact-social-btn linkedin"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                        </div>
+                    </div>
+
+                    <!-- Right Contact Form card -->
+                    <div class="contact-form-card">
+                        <form action="https://formsubmit.co/bhupeshindurkar6@gmail.com" method="POST" class="contact-form">
+                            <input type="hidden" name="_next" value="https://bhupesh-indurkar-portfolio.vercel.app/index.html?success=true">
+                            <input type="hidden" name="_captcha" value="false">
+                            <input type="hidden" name="_subject" value="New Contact Form Submission - Portfolio">
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="contactName">Your Name</label>
+                                    <input type="text" id="contactName" name="name" placeholder="John Doe" required style="width: 100%; padding: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); border-radius: 8px; color: #fff; font-size: 14px;">
+                                </div>
+                                <div class="form-group">
+                                    <label for="contactEmail">Your Email</label>
+                                    <input type="email" id="contactEmail" name="email" placeholder="john@example.com" required style="width: 100%; padding: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); border-radius: 8px; color: #fff; font-size: 14px;">
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="contactSubject">Subject</label>
+                                <input type="text" id="contactSubject" name="subject" placeholder="Internship Inquiry / Project Collaboration" required style="width: 100%; padding: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); border-radius: 8px; color: #fff; font-size: 14px;">
+                            </div>
+                            <div class="form-group">
+                                <label for="contactMessage">Message</label>
+                                <textarea id="contactMessage" name="message" rows="5" placeholder="Tell me about your project or opportunity..." required style="width: 100%; padding: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); border-radius: 8px; color: #fff; font-size: 14px; resize: vertical;"></textarea>
+                            </div>
+                            <button type="submit" class="btn-submit" id="submitBtn" style="width: 100%; padding: 14px; background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); border: none; border-radius: 8px; color: white; font-size: 16px; font-weight: 600; cursor: pointer; transition: transform 0.3s;">
+                                <i class="fas fa-paper-plane"></i> Send Message
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===== Project Details Modal ===== -->
+    <div class="modal-backdrop" id="projectModal">
+        <div class="modal-box">
+            <button class="modal-close-btn" id="closeProjectModal"><i class="fas fa-times"></i></button>
+            <span class="modal-cat-label" id="modalCatLabel">Category</span>
+            <h3 class="modal-title" id="modalProjectTitle">Project Name</h3>
+            <p class="modal-project-desc" id="modalProjectDesc">Full description here.</p>
+            <div class="modal-actions">
+                <a href="#" target="_blank" class="modal-btn github" id="modalGithubBtn"><i class="fab fa-github"></i> View Code</a>
+                <a href="#" target="_blank" class="modal-btn demo" id="modalDemoBtn"><i class="fas fa-external-link-alt"></i> Live Demo</a>
             </div>
         </div>
-    </section>
+    </div>
 
-    <!-- Footer -->
-    <footer class="footer glass-footer">
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-text">
-                    <p>&copy; 2024 Bhupesh Indurkar. All rights reserved.</p>
-                    <p class="created-by">Created by BHUPESH</p>
+    <!-- Portfolio Redesign JS -->
+    <script src="js/portfolio-redesign.js"></script>
+
+    <!-- AI Chatbot Widget - Professional Redesign -->
+    <div id="ai-chatbot-widget">
+
+        <!-- Floating Toggle Button with Pulse -->
+        <button id="chat-toggle-btn" title="Chat with Portfolio AI">
+            <span id="chat-toggle-icon"><i class="fas fa-robot"></i></span>
+            <span id="chat-toggle-close" style="display:none;"><i class="fas fa-times"></i></span>
+            <span id="chat-notif-badge">1</span>
+        </button>
+
+        <!-- Chat Window -->
+        <div id="chat-window">
+
+            <!-- Header -->
+            <div id="chat-header">
+                <div class="chat-header-left">
+                    <div class="chat-avatar-wrap">
+                        <i class="fas fa-robot"></i>
+                        <span class="chat-online-dot"></span>
+                    </div>
+                    <div class="chat-header-info">
+                        <h3>Bhupesh's AI Assistant</h3>
+                        <p><span class="chat-status-dot"></span> Online · Always available</p>
+                    </div>
                 </div>
-                <div class="footer-social">
-                    <a href="https://www.linkedin.com/in/bhupesh-indurkar-64865b321/" target="_blank" class="social-link">
-                        <i class="fab fa-linkedin"></i>
-                    </a>
-                    <a href="https://github.com/bhupeshindurkar" target="_blank" class="social-link">
-                        <i class="fab fa-github"></i>
-                    </a>
-                    <a href="https://www.youtube.com/@bhupeshindurkar159" target="_blank" class="social-link">
-                        <i class="fab fa-youtube"></i>
-                    </a>
+                <div class="chat-header-actions">
+                    <button id="chat-minimize-btn" title="Minimize"><i class="fas fa-minus"></i></button>
+                    <button id="chat-close-btn" title="Close"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+
+            <!-- Quick Chips Bar -->
+            <div id="chat-chips-bar">
+                <button class="quick-question chip-btn">💻 Skills</button>
+                <button class="quick-question chip-btn">🚀 Projects</button>
+                <button class="quick-question chip-btn">💼 Experience</button>
+                <button class="quick-question chip-btn">🎓 Education</button>
+                <button class="quick-question chip-btn">📧 Contact</button>
+                <button class="quick-question chip-btn">🏠 Location</button>
+                <button class="quick-question chip-btn">🤝 Hire Me</button>
+            </div>
+
+            <!-- Messages Area -->
+            <div id="chat-messages">
+                <!-- Messages will be added by JS -->
+            </div>
+
+            <!-- Typing Indicator (hidden by default) -->
+            <div id="typing-indicator" class="chat-msg-row bot-row" style="display:none; padding: 0 14px 8px;">
+                <div class="msg-avatar" style="margin-top:0;"><i class="fas fa-robot"></i></div>
+                <div class="typing-bubble">
+                    <span></span><span></span><span></span>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div id="chat-input-area">
+                <div class="chat-input-row">
+                    <input id="chat-input" type="text" placeholder="Ask me anything about Bhupesh..." autocomplete="off" maxlength="300">
+                    <button id="chat-send-btn" title="Send">
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </div>
+                <div class="chat-input-footer">
+                    <span>Powered by <strong>Portfolio AI</strong></span>
+                    <span id="chat-char-count">0/300</span>
                 </div>
             </div>
         </div>
-    </footer>
+    </div>
 
-    <!-- Animation Libraries -->
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
-    <script src="js/main.js"></script>
-    <script src="js/animations.js"></script>
-    
-    <!-- Initialize Libraries -->
+    <style>
+        /* ====== Chatbot Professional Styles ====== */
+        #ai-chatbot-widget {
+            position: fixed;
+            bottom: 28px;
+            right: 28px;
+            z-index: 10000;
+            font-family: 'Inter', 'Segoe UI', sans-serif;
+        }
+
+        /* Toggle Button */
+        #chat-toggle-btn {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            box-shadow: 0 8px 28px rgba(102, 126, 234, 0.55);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: transform 0.3s cubic-bezier(.175,.885,.32,1.275), box-shadow 0.3s;
+            position: relative;
+            color: white;
+            font-size: 22px;
+        }
+        #chat-toggle-btn::before {
+            content: '';
+            position: absolute;
+            inset: -4px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            opacity: 0.35;
+            animation: chatPulse 2.2s ease-out infinite;
+            z-index: -1;
+        }
+        #chat-toggle-btn:hover {
+            transform: scale(1.12);
+            box-shadow: 0 14px 36px rgba(102, 126, 234, 0.7);
+        }
+        #chat-notif-badge {
+            position: absolute;
+            top: 2px;
+            right: 2px;
+            width: 18px;
+            height: 18px;
+            background: #ff4757;
+            border-radius: 50%;
+            font-size: 10px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #0f0f19;
+            animation: badgePop 0.4s cubic-bezier(.175,.885,.32,1.275);
+        }
+
+        /* Chat Window */
+        #chat-window {
+            display: none;
+            position: absolute;
+            bottom: 75px;
+            right: 0;
+            width: 380px;
+            height: 540px;
+            background: rgba(10, 10, 20, 0.97);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.65), 0 0 0 1px rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.09);
+            overflow: hidden;
+            flex-direction: column;
+            transform-origin: bottom right;
+        }
+        #chat-window.chat-open {
+            display: flex;
+            animation: chatSlideUp 0.35s cubic-bezier(.175,.885,.32,1.275);
+        }
+
+        /* Header */
+        #chat-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 14px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-shrink: 0;
+        }
+        .chat-header-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+        .chat-avatar-wrap {
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            color: white;
+            position: relative;
+            border: 2px solid rgba(255,255,255,0.3);
+        }
+        .chat-online-dot {
+            position: absolute;
+            bottom: 1px;
+            right: 1px;
+            width: 10px;
+            height: 10px;
+            background: #2ed573;
+            border-radius: 50%;
+            border: 2px solid rgba(102,126,234,1);
+            animation: onlinePulse 2s infinite;
+        }
+        .chat-header-info h3 {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: 0.2px;
+        }
+        .chat-header-info p {
+            margin: 0;
+            font-size: 11px;
+            color: rgba(255,255,255,0.82);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .chat-status-dot {
+            display: inline-block;
+            width: 7px;
+            height: 7px;
+            background: #2ed573;
+            border-radius: 50%;
+        }
+        .chat-header-actions {
+            display: flex;
+            gap: 6px;
+        }
+        .chat-header-actions button {
+            width: 28px;
+            height: 28px;
+            background: rgba(255,255,255,0.15);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+            font-size: 13px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s;
+        }
+        .chat-header-actions button:hover {
+            background: rgba(255,255,255,0.28);
+        }
+
+        /* Quick chips bar */
+        #chat-chips-bar {
+            display: flex;
+            gap: 7px;
+            padding: 10px 14px;
+            overflow-x: auto;
+            background: rgba(255,255,255,0.03);
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+            flex-shrink: 0;
+            scrollbar-width: none;
+        }
+        #chat-chips-bar::-webkit-scrollbar { display: none; }
+        .chip-btn {
+            white-space: nowrap;
+            padding: 5px 13px;
+            background: rgba(102,126,234,0.12);
+            border: 1px solid rgba(102,126,234,0.3);
+            border-radius: 20px;
+            color: #a0b4f7;
+            font-size: 11.5px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.25s;
+            letter-spacing: 0.1px;
+        }
+        .chip-btn:hover {
+            background: rgba(102,126,234,0.3);
+            color: #fff;
+            border-color: rgba(102,126,234,0.6);
+            transform: translateY(-1px);
+        }
+
+        /* Messages */
+        #chat-messages {
+            flex: 1;
+            padding: 14px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        #chat-messages::-webkit-scrollbar { width: 5px; }
+        #chat-messages::-webkit-scrollbar-track { background: rgba(255,255,255,0.03); }
+        #chat-messages::-webkit-scrollbar-thumb { background: rgba(102,126,234,0.45); border-radius: 3px; }
+
+        .chat-msg-row {
+            display: flex;
+            gap: 9px;
+            animation: chatMsgIn 0.3s ease;
+        }
+        .bot-row { align-items: flex-end; }
+        .user-row { flex-direction: row-reverse; align-items: flex-end; }
+
+        .msg-avatar {
+            width: 30px;
+            height: 30px;
+            min-width: 30px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .msg-content-wrap {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+            max-width: 78%;
+        }
+        .user-content-wrap {
+            align-items: flex-end;
+        }
+
+        .msg-bubble {
+            padding: 11px 14px;
+            border-radius: 16px;
+            font-size: 13px;
+            line-height: 1.55;
+        }
+        .bot-bubble {
+            background: rgba(102,126,234,0.14);
+            border: 1px solid rgba(102,126,234,0.28);
+            color: #dde3ff;
+            border-bottom-left-radius: 4px;
+        }
+        .user-bubble {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            border-bottom-right-radius: 4px;
+            box-shadow: 0 4px 14px rgba(102,126,234,0.35);
+        }
+        .msg-time {
+            font-size: 10px;
+            color: rgba(255,255,255,0.32);
+            padding: 0 4px;
+        }
+        .user-time { text-align: right; }
+
+        /* Typing Indicator */
+        .typing-bubble {
+            background: rgba(102,126,234,0.14);
+            border: 1px solid rgba(102,126,234,0.28);
+            padding: 12px 16px;
+            border-radius: 16px;
+            border-bottom-left-radius: 4px;
+            display: flex;
+            gap: 5px;
+            align-items: center;
+        }
+        .typing-bubble span {
+            width: 7px;
+            height: 7px;
+            background: #667eea;
+            border-radius: 50%;
+            animation: typingDot 1.3s infinite;
+        }
+        .typing-bubble span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-bubble span:nth-child(3) { animation-delay: 0.4s; }
+
+        /* Input Area */
+        #chat-input-area {
+            padding: 12px 14px 14px;
+            border-top: 1px solid rgba(255,255,255,0.07);
+            background: rgba(0,0,0,0.4);
+            flex-shrink: 0;
+        }
+        .chat-input-row {
+            display: flex;
+            gap: 9px;
+            align-items: center;
+        }
+        #chat-input {
+            flex: 1;
+            background: rgba(255,255,255,0.06);
+            border: 1.5px solid rgba(255,255,255,0.1);
+            padding: 11px 16px;
+            border-radius: 24px;
+            color: #fff;
+            font-size: 13px;
+            outline: none;
+            transition: border-color 0.25s, background 0.25s;
+            font-family: inherit;
+        }
+        #chat-input::placeholder { color: rgba(255,255,255,0.35); }
+        #chat-input:focus {
+            border-color: rgba(102,126,234,0.65);
+            background: rgba(102,126,234,0.08);
+        }
+        #chat-send-btn {
+            width: 42px;
+            height: 42px;
+            min-width: 42px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border: none;
+            border-radius: 50%;
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            transition: transform 0.25s, box-shadow 0.25s;
+            box-shadow: 0 4px 14px rgba(102,126,234,0.4);
+        }
+        #chat-send-btn:hover {
+            transform: scale(1.1) rotate(-10deg);
+            box-shadow: 0 6px 20px rgba(102,126,234,0.6);
+        }
+        .chat-input-footer {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 7px;
+            font-size: 10.5px;
+            color: rgba(255,255,255,0.28);
+            padding: 0 4px;
+        }
+
+        /* Animations */
+        @keyframes chatSlideUp {
+            from { opacity: 0; transform: translateY(18px) scale(0.96); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        @keyframes chatMsgIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes chatPulse {
+            0%   { transform: scale(1); opacity: 0.35; }
+            70%  { transform: scale(1.55); opacity: 0; }
+            100% { transform: scale(1.55); opacity: 0; }
+        }
+        @keyframes onlinePulse {
+            0%, 100% { transform: scale(1); opacity: 1; }
+            50%       { transform: scale(1.4); opacity: 0.6; }
+        }
+        @keyframes typingDot {
+            0%, 80%, 100% { transform: scale(0.7); opacity: 0.5; }
+            40%           { transform: scale(1); opacity: 1; }
+        }
+        @keyframes badgePop {
+            from { transform: scale(0); }
+            to   { transform: scale(1); }
+        }
+    </style>
+
     <script>
-        // Initialize AOS
-        AOS.init({
-            duration: 1000,
-            easing: 'ease-in-out',
-            once: true,
-            offset: 100
+        // ===== Professional Chatbot Engine =====
+        const chatToggleBtn   = document.getElementById('chat-toggle-btn');
+        const chatWindow      = document.getElementById('chat-window');
+        const chatCloseBtn    = document.getElementById('chat-close-btn');
+        const chatMinimizeBtn = document.getElementById('chat-minimize-btn');
+        const chatMessages    = document.getElementById('chat-messages');
+        const chatInput       = document.getElementById('chat-input');
+        const chatSendBtn     = document.getElementById('chat-send-btn');
+        const typingIndicator = document.getElementById('typing-indicator');
+        const charCount       = document.getElementById('chat-char-count');
+        const notifBadge      = document.getElementById('chat-notif-badge');
+        const toggleIcon      = document.getElementById('chat-toggle-icon');
+        const toggleClose     = document.getElementById('chat-toggle-close');
+
+        let chatOpen = false;
+        let userRegistered = false;
+        let userName = '';
+        let userEmail = '';
+        let registrationStep = 'name';
+
+        function getTime() {
+            const now = new Date();
+            return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }
+
+        // ===== FormSubmit.co — No API key needed! =====
+        // Emails will go to: bhupeshindurkar6@gmail.com
+        const NOTIFY_EMAIL = 'bhupeshindurkar6@gmail.com';
+
+        // Toggle open/close — on first open, start registration
+        let firstOpen = true;
+        chatToggleBtn.addEventListener('click', () => {
+            chatOpen = !chatOpen;
+            if (chatOpen) {
+                chatWindow.classList.add('chat-open');
+                toggleIcon.style.display = 'none';
+                toggleClose.style.display = 'flex';
+                notifBadge.style.display = 'none';
+                // On very first open, ask for name immediately
+                if (firstOpen) {
+                    firstOpen = false;
+                    setTimeout(() => {
+                        addMessage('👋 Hi! Welcome to <strong>Bhupesh\'s Portfolio</strong>!<br><br>Before we start, please tell me —<br><br><strong>What is your name?</strong>', 'bot');
+                    }, 400);
+                }
+            } else {
+                chatWindow.classList.remove('chat-open');
+                toggleIcon.style.display = 'flex';
+                toggleClose.style.display = 'none';
+            }
         });
 
-        // Professional homepage - clean and simple
-        console.log('Professional Portfolio Loaded Successfully');
-        
-        // Add smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
+        chatCloseBtn.addEventListener('click', () => {
+            chatOpen = false;
+            chatWindow.classList.remove('chat-open');
+            toggleIcon.style.display = 'flex';
+            toggleClose.style.display = 'none';
+        });
+        chatMinimizeBtn.addEventListener('click', () => {
+            chatOpen = false;
+            chatWindow.classList.remove('chat-open');
+            toggleIcon.style.display = 'flex';
+            toggleClose.style.display = 'none';
         });
 
-        // Mobile Menu Functionality
-        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
-        const navMenu = document.getElementById('navMenu');
-        
-        if (mobileMenuBtn && navMenu) {
-            mobileMenuBtn.addEventListener('click', function() {
-                mobileMenuBtn.classList.toggle('active');
-                navMenu.classList.toggle('active');
-            });
+        // Character counter
+        chatInput.addEventListener('input', () => {
+            charCount.textContent = chatInput.value.length + '/300';
+        });
+
+        // AI Responses Database
+        const aiResponses = {
+            'skills': 'Bhupesh is proficient in:<br><br><strong>Languages:</strong> Java, Python, JavaScript, SQL<br><strong>Backend:</strong> Spring Boot, Node.js, Express.js, Flask<br><strong>Frontend:</strong> React.js, HTML5, CSS3, Bootstrap<br><strong>Databases:</strong> MySQL, PostgreSQL, MongoDB<br><strong>Tools:</strong> Git, Maven, REST APIs, JWT Authentication<br><br>He specializes in building scalable full-stack applications! 💻',
             
-            // Close menu when clicking on a link
-            const navLinks = document.querySelectorAll('.nav-link');
-            navLinks.forEach(link => {
-                link.addEventListener('click', function() {
-                    mobileMenuBtn.classList.remove('active');
-                    navMenu.classList.remove('active');
-                });
-            });
+            'projects': 'Bhupesh has built several impressive projects:<br><br><strong>1. CareerHub Job Portal</strong> - MERN stack job recruitment platform with real-time application tracking<br><strong>2. TGPCET IT Department Website</strong> - College portal with faculty profiles and student resources<br><strong>3. Language Translator</strong> - Python Flask app with NLP API integration<br><strong>4. AI Chatbot</strong> - Node.js chatbot with NLP and context awareness<br><strong>5. Task Manager</strong> - Java Spring Boot productivity tool<br><strong>6. E-Commerce Platform</strong> - Full-stack shopping application<br><br>Check the Projects section for details! 🚀',
             
-            // Close menu when clicking outside
-            document.addEventListener('click', function(event) {
-                if (!mobileMenuBtn.contains(event.target) && !navMenu.contains(event.target)) {
-                    mobileMenuBtn.classList.remove('active');
-                    navMenu.classList.remove('active');
+            'experience': 'Bhupesh has completed 6+ professional internships:<br><br><strong>• SkillCraft Technology (2026)</strong> - Software Development<br><strong>• CodeAlpha (2024)</strong> - Java & Spring Boot Development<br><strong>• InternPe (2024)</strong> - Full Stack Development<br><strong>• CodeTechnology (2024)</strong> - Web Development<br><strong>• MaTPO (2024)</strong> - Technical Training<br><strong>• Green Skills & AI (2024)</strong> - AI/ML Projects<br><br>All focused on software development and modern web technologies! 💼',
+            
+            'contact': 'Ready to connect? Here\'s how to reach Bhupesh:<br><br><strong>📧 Email:</strong> bhupeshindurkar6@gmail.com<br><strong>📱 Phone:</strong> +91 95279 81395<br><strong>📍 Location:</strong> Nagpur, Maharashtra, India<br><strong>💼 LinkedIn:</strong> /bhupesh-indurkar-64865b321/<br><strong>💻 GitHub:</strong> /bhupeshindurkar<br><br>Feel free to use the contact form below to send a message! �',
+            
+            'education': 'Bhupesh is pursuing <strong>B.Tech in Information Technology</strong> with excellent academic performance:<br><br><strong>🎓 Current CGPA:</strong> 9.14/10<br><strong>📊 Highest SGPA:</strong> 9.25<br><strong>📜 Certifications:</strong><br>• NPTEL (IIT/IISc) - Advanced Algorithms<br>• AICTE Internship - Government of India<br><br>Strong foundation in Data Structures, Algorithms, and Software Engineering! 🎓',
+            
+            'java': 'Bhupesh has strong expertise in <strong>Java</strong>:<br><br><strong>Core Java:</strong> OOP, Collections, Exception Handling, Multithreading<br><strong>Spring Framework:</strong> Spring Boot, Spring MVC, Spring Security, Spring Data JPA<br><strong>Database:</strong> Hibernate ORM, JDBC, MySQL integration<br><strong>APIs:</strong> RESTful services, JWT authentication<br><strong>Tools:</strong> Maven, Git<br><br>He builds enterprise-grade backend applications with Java! ☕',
+            
+            'python': 'Bhupesh works extensively with <strong>Python</strong>:<br><br><strong>Web Development:</strong> Flask, Django basics<br><strong>AI/ML:</strong> NLP libraries, Data Analysis<br><strong>APIs:</strong> REST API integration, Microservices<br><strong>Tools:</strong> Pandas, NumPy basics<br><br>Perfect for AI projects and rapid prototyping! 🐍',
+            
+            'react': 'Bhupesh develops modern UIs with <strong>React.js</strong>:<br><br><strong>Core:</strong> Components, Hooks (useState, useEffect), Props<br><strong>Routing:</strong> React Router<br><strong>State:</strong> Context API, Redux basics<br><strong>Styling:</strong> CSS3, Bootstrap, Material-UI<br><strong>Projects:</strong> CareerHub Portal, E-Commerce Platform<br><br>Creates responsive, interactive web applications! ⚛️',
+            
+            'database': 'Bhupesh is skilled in multiple databases:<br><br><strong>Relational (SQL):</strong><br>• MySQL - Primary database for projects<br>• PostgreSQL - Advanced querying<br>• Complex joins, indexes, transactions<br><br><strong>NoSQL:</strong><br>• MongoDB - Document-based storage<br>• Mongoose ORM<br><br>Expertise in schema design and optimization! 🗄️',
+            
+            'hire': 'Bhupesh is <strong>actively seeking</strong>:<br><br><strong>✅ Full-Time Roles:</strong> Software Developer, Backend Engineer, Full Stack Developer<br><strong>✅ Internships:</strong> Summer 2025, Part-time opportunities<br><strong>✅ Projects:</strong> Freelance, Collaborations<br><br><strong>Availability:</strong> Immediate to 1 month notice<br><strong>Work Mode:</strong> Remote, Hybrid, or On-site<br><br>Use the contact form to discuss opportunities! 🤝',
+            
+            'location': 'Bhupesh is based in <strong>Nagpur, Maharashtra, India</strong> 🇮🇳<br><br>Open to:<br>• Remote work opportunities worldwide 🌍<br>• On-site roles in major Indian cities<br>• Hybrid work arrangements<br>• Relocation for the right opportunity<br><br>Time Zone: IST (UTC +5:30) 📍',
+            
+            'careerhub': 'CareerHub Job Portal is Bhupesh\'s flagship project! 🌟<br><br><strong>Tech Stack:</strong> MERN (MongoDB, Express, React, Node.js)<br><strong>Features:</strong><br>• Job posting and browsing<br>• Resume upload & management<br>• Real-time application tracking<br>• User authentication & profiles<br>• Admin dashboard<br><br><strong>Live Demo:</strong> <a href="https://careerhub-portal-job.vercel.app" target="_blank" style="color:#667eea;">Visit CareerHub</a><br><br>A complete recruitment platform! 💼',
+            
+            'tgpcet': 'TGPCET IT Department Website is a professional college portal! 🎓<br><br><strong>Tech Stack:</strong> HTML, CSS, JavaScript<br><strong>Features:</strong><br>• Faculty profiles & info<br>• Student resources<br>• Academic announcements<br>• Responsive design<br><br><strong>Live Demo:</strong> <a href="https://tgpcet-it-department.vercel.app" target="_blank" style="color:#667eea;">Visit TGPCET</a><br><br>Serving the IT department community! 🏫',
+            
+            'certificates': 'Bhupesh holds multiple professional certifications:<br><br><strong>📜 NPTEL Certification</strong><br>• Issued by: IIT/IISc<br>• Topic: Advanced Algorithms & Data Structures<br><br><strong>📜 AICTE Internship</strong><br>• Issued by: Government of India<br>• National technical validation program<br><br>Check the Credentials section for all certificates! 🏆',
+            
+            'default': 'I can help you learn about:<br><br><strong>💻 Technical Skills</strong> - Java, Python, React, Databases<br><strong>🚀 Projects</strong> - CareerHub, TGPCET, and more<br><strong>💼 Experience</strong> - 6+ Internships<br><strong>🎓 Education</strong> - B.Tech, 9.14 CGPA<br><strong>📧 Contact</strong> - Get in touch<br><strong>💼 Hiring</strong> - Availability & roles<br><br>What would you like to know? 🤔'
+        };
+
+        // Send message function
+        function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            addMessage(message, 'user');
+            chatInput.value = '';
+            charCount.textContent = '0/300';
+
+            // ── Registration Flow ──
+            if (!userRegistered) {
+                if (registrationStep === 'name') {
+                    // Validate: must be at least 2 chars, no numbers
+                    if (message.length < 2) {
+                        showTypingThenReply('Hmm, that seems too short! Please enter your <strong>full name</strong>. 😊');
+                        return;
+                    }
+                    userName = message;
+                    registrationStep = 'email';
+                    showTypingThenReply(`Great to meet you, <strong>${userName}</strong>! 😊<br><br>Now, could you share your <strong>email address</strong>?<br><small style="color:rgba(255,255,255,0.5);">This helps Bhupesh reach out to you directly.</small>`);
+                    return;
+                } else if (registrationStep === 'email') {
+                    // Basic email validation
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(message)) {
+                        showTypingThenReply('That doesn\'t look like a valid email. Please enter a correct <strong>email address</strong> (e.g. name@gmail.com). 📧');
+                        return;
+                    }
+                    userEmail = message;
+                    userRegistered = true;
+                    registrationStep = 'complete';
+
+                    // Send email via EmailJS
+                    sendRegistrationEmail(userName, userEmail);
+
+                    showTypingThenReply(`✅ Perfect, <strong>${userName}</strong>! You're all set.<br><br>You can now explore everything about Bhupesh! Use the quick buttons above or just ask me anything. 🚀`);
+                    return;
                 }
+            }
+
+            showTypingThenReply(getAIResponse(message));
+        }
+
+        // ── Send registration email via FormSubmit.co (No API key needed) ──
+        function sendRegistrationEmail(name, email) {
+            const visitTime = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+            fetch(`https://formsubmit.co/ajax/${NOTIFY_EMAIL}`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    _subject:      '\uD83D\uDD14 New Portfolio Visitor: ' + name,
+                    visitor_name:  name,
+                    visitor_email: email,
+                    visit_time:    visitTime,
+                    portfolio_url: window.location.href,
+                    _template:     'table'
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                console.log('[ChatBot] Email sent via FormSubmit:', data);
+            })
+            .catch(err => {
+                console.warn('[ChatBot] Email send failed:', err);
             });
         }
-    </script>
-    
-    <!-- Typewriter Effect for Name -->
-    <script>
-        // Typewriter effect for name
-        const nameText = "Bhupesh Indurkar";
-        const typedNameElement = document.getElementById('typedName');
-        
-        if (typedNameElement) {
-            let charIndex = 0;
+
+        function showTypingThenReply(text) {
+            typingIndicator.style.display = 'flex';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            const delay = 600 + Math.min(text.length * 1.5, 900);
+            setTimeout(() => {
+                typingIndicator.style.display = 'none';
+                addMessage(text, 'bot');
+            }, delay);
+        }
+
+        // Add message to chat
+        function addMessage(text, sender) {
+            const row = document.createElement('div');
+            row.className = 'chat-msg-row ' + (sender === 'bot' ? 'bot-row' : 'user-row');
+
+            const time = getTime();
+
+            if (sender === 'bot') {
+                row.innerHTML = `
+                    <div class="msg-avatar"><i class="fas fa-robot"></i></div>
+                    <div class="msg-content-wrap">
+                        <div class="msg-bubble bot-bubble"><span>${text}</span></div>
+                        <div class="msg-time">${time}</div>
+                    </div>
+                `;
+            } else {
+                row.innerHTML = `
+                    <div class="msg-content-wrap user-content-wrap">
+                        <div class="msg-bubble user-bubble"><span>${text}</span></div>
+                        <div class="msg-time user-time">${time}</div>
+                    </div>
+                    <div class="msg-avatar" style="background: linear-gradient(135deg, #2ed573, #1e90ff);"><i class="fas fa-user"></i></div>
+                `;
+            }
+
+            chatMessages.appendChild(row);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        // Get AI response based on keywords
+        function getAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
             
-            function typeWriter() {
-                if (charIndex < nameText.length) {
-                    typedNameElement.textContent += nameText.charAt(charIndex);
-                    charIndex++;
-                    setTimeout(typeWriter, 120); // 120ms delay between characters
+            // Greetings - trigger registration
+            if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey') || lowerMessage.includes('hii')) {
+                if (!userRegistered) {
+                    registrationStep = 'name';
+                    return 'Hello! 👋 Welcome to Bhupesh\'s portfolio! Before we begin, I\'d love to know who I\'m talking to.<br><br><strong>May I have your name?</strong>';
+                } else {
+                    return `Hello again, <strong>${userName}</strong>! 👋 How can I assist you today?`;
                 }
             }
             
-            // Start typewriter after page loads with 300ms delay
-            window.addEventListener('load', () => {
-                setTimeout(typeWriter, 300);
-            });
-        }
-    </script>
-    <script>
-        // Splash Screen - Show only on refresh, not on navigation
-        window.addEventListener('load', function() {
-            // Check if coming from navigation (performance.navigation.type === 1 means reload/refresh)
-            const isRefresh = performance.navigation.type === 1 || performance.getEntriesByType('navigation')[0]?.type === 'reload';
+            // Programming language specific
+            if (lowerMessage.includes('java') && !lowerMessage.includes('javascript')) {
+                return 'Bhupesh has strong expertise in <strong>Java</strong>:<br><br><strong>Core Java:</strong> OOP, Collections, Exception Handling, Multithreading<br><strong>Spring Framework:</strong> Spring Boot, Spring MVC, Spring Security, Spring Data JPA<br><strong>Database:</strong> Hibernate ORM, JDBC, MySQL integration<br><strong>APIs:</strong> RESTful services, JWT authentication<br><strong>Tools:</strong> Maven, Git<br><br>He builds enterprise-grade backend applications with Java! ☕';
+            } else if (lowerMessage.includes('python')) {
+                return 'Bhupesh works extensively with <strong>Python</strong>:<br><br><strong>Web Development:</strong> Flask, Django basics<br><strong>AI/ML:</strong> NLP libraries, Data Analysis<br><strong>APIs:</strong> REST API integration, Microservices<br><strong>Tools:</strong> Pandas, NumPy basics<br><br>Perfect for AI projects and rapid prototyping! 🐍';
+            } else if (lowerMessage.includes('react')) {
+                return 'Bhupesh develops modern UIs with <strong>React.js</strong>:<br><br><strong>Core:</strong> Components, Hooks (useState, useEffect), Props<br><strong>Routing:</strong> React Router<br><strong>State:</strong> Context API, Redux basics<br><strong>Styling:</strong> CSS3, Bootstrap, Material-UI<br><strong>Projects:</strong> CareerHub Portal, E-Commerce Platform<br><br>Creates responsive, interactive web applications! ⚛️';
+            } else if (lowerMessage.includes('database') || lowerMessage.includes('sql') || lowerMessage.includes('mongodb') || lowerMessage.includes('mysql')) {
+                return 'Bhupesh is skilled in multiple databases:<br><br><strong>Relational (SQL):</strong><br>• MySQL - Primary database for projects<br>• PostgreSQL - Advanced querying<br>• Complex joins, indexes, transactions<br><br><strong>NoSQL:</strong><br>• MongoDB - Document-based storage<br>• Mongoose ORM<br><br>Expertise in schema design and optimization! 🗄️';
+            }
             
-            if (isRefresh || !sessionStorage.getItem('visited')) {
-                // Hide main content
-                document.body.style.overflow = 'hidden';
-                
-                // Create splash screen
-                const splash = document.createElement('div');
-                splash.id = 'splashScreen';
-                splash.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:#0a0e27;z-index:99999;display:flex;flex-direction:column;align-items:center;justify-content:center;';
-                splash.innerHTML = `
-                    <div style="text-align:center;animation:fadeInUp 0.8s ease;">
-                        <div style="width:120px;height:120px;background:linear-gradient(135deg,#667eea 0%,#764ba2 100%);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 40px;box-shadow:0 20px 60px rgba(102,126,234,0.4);animation:pulse 2s ease infinite;">
-                            <span style="font-size:60px;">👋</span>
-                        </div>
-                        <h1 style="color:#fff;font-size:42px;font-weight:700;margin-bottom:15px;letter-spacing:-0.5px;">Welcome to Bhupesh Portfolio</h1>
-                        <p style="color:rgba(255,255,255,0.7);font-size:18px;margin-bottom:50px;font-weight:300;">Full Stack Developer | Problem Solver | Tech Enthusiast</p>
-                        <div style="display:flex;gap:8px;justify-content:center;">
-                            <div style="width:12px;height:12px;background:#667eea;border-radius:50%;animation:bounce 1.4s ease infinite;"></div>
-                            <div style="width:12px;height:12px;background:#667eea;border-radius:50%;animation:bounce 1.4s ease infinite 0.2s;"></div>
-                            <div style="width:12px;height:12px;background:#667eea;border-radius:50%;animation:bounce 1.4s ease infinite 0.4s;"></div>
-                        </div>
-                    </div>
-                `;
-                
-                // Add animations
-                const style = document.createElement('style');
-                style.textContent = `
-                    @keyframes fadeInUp {
-                        from { opacity:0; transform:translateY(30px); }
-                        to { opacity:1; transform:translateY(0); }
-                    }
-                    @keyframes pulse {
-                        0%, 100% { transform:scale(1); }
-                        50% { transform:scale(1.05); }
-                    }
-                    @keyframes bounce {
-                        0%, 80%, 100% { transform:translateY(0); }
-                        40% { transform:translateY(-15px); }
-                    }
-                `;
-                document.head.appendChild(style);
-                document.body.appendChild(splash);
-                
-                // Mark as visited
-                sessionStorage.setItem('visited', 'true');
-                
-                // Remove splash after 3 seconds
-                setTimeout(function() {
-                    splash.style.transition = 'opacity 0.5s ease';
-                    splash.style.opacity = '0';
-                    setTimeout(function() {
-                        splash.remove();
-                        document.body.style.overflow = '';
-                    }, 500);
-                }, 3000);
+            // Project specific
+            else if (lowerMessage.includes('careerhub') || lowerMessage.includes('job portal')) {
+                return 'CareerHub Job Portal is Bhupesh\'s flagship project! 🌟<br><br><strong>Tech Stack:</strong> MERN (MongoDB, Express, React, Node.js)<br><strong>Features:</strong><br>• Job posting and browsing<br>• Resume upload & management<br>• Real-time application tracking<br>• User authentication & profiles<br>• Admin dashboard<br><br><strong>Live Demo:</strong> <a href="https://careerhub-portal-job.vercel.app" target="_blank" style="color:#667eea;">Visit CareerHub</a><br><br>A complete recruitment platform! 💼';
+            } else if (lowerMessage.includes('tgpcet') || lowerMessage.includes('college')) {
+                return 'TGPCET IT Department Website is a professional college portal! 🎓<br><br><strong>Tech Stack:</strong> HTML, CSS, JavaScript<br><strong>Features:</strong><br>• Faculty profiles & info<br>• Student resources<br>• Academic announcements<br>• Responsive design<br><br><strong>Live Demo:</strong> <a href="https://tgpcet-it-department.vercel.app" target="_blank" style="color:#667eea;">Visit TGPCET</a><br><br>Serving the IT department community! 🏫';
+            }
+            
+            // General topics
+            else if (lowerMessage.includes('skill') || lowerMessage.includes('technology') || lowerMessage.includes('stack') || lowerMessage.includes('language')) {
+                return 'Bhupesh is proficient in:<br><br><strong>Languages:</strong> Java, Python, JavaScript, SQL<br><strong>Backend:</strong> Spring Boot, Node.js, Express.js, Flask<br><strong>Frontend:</strong> React.js, HTML5, CSS3, Bootstrap<br><strong>Databases:</strong> MySQL, PostgreSQL, MongoDB<br><strong>Tools:</strong> Git, Maven, REST APIs, JWT Authentication<br><br>He specializes in building scalable full-stack applications! 💻';
+            } else if (lowerMessage.includes('project') || lowerMessage.includes('work') || lowerMessage.includes('portfolio')) {
+                return 'Bhupesh has built several impressive projects:<br><br><strong>1. CareerHub Job Portal</strong> - MERN stack job recruitment platform<br><strong>2. TGPCET IT Department</strong> - College portal<br><strong>3. Language Translator</strong> - Python Flask app<br><strong>4. AI Chatbot</strong> - Node.js NLP chatbot<br><strong>5. Task Manager</strong> - Java Spring Boot<br><strong>6. E-Commerce Platform</strong><br><br>Check the Projects section! 🚀';
+            } else if (lowerMessage.includes('experience') || lowerMessage.includes('internship')) {
+                return 'Bhupesh has completed 6+ professional internships:<br><br><strong>• SkillCraft Technology (2026)</strong> - Software Development<br><strong>• CodeAlpha (2024)</strong> - Java & Spring Boot<br><strong>• InternPe (2024)</strong> - Full Stack<br><strong>• CodeTechnology (2024)</strong> - Web Dev<br><strong>• MaTPO (2024)</strong> - Technical Training<br><strong>• Green Skills & AI (2024)</strong> - AI/ML<br><br>All software development focused! 💼';
+            } else if (lowerMessage.includes('contact') || lowerMessage.includes('email') || lowerMessage.includes('phone') || lowerMessage.includes('reach')) {
+                return 'Ready to connect? Here\'s how:<br><br><strong>📧 Email:</strong> bhupeshindurkar6@gmail.com<br><strong>📱 Phone:</strong> +91 95279 81395<br><strong>📍 Location:</strong> Nagpur, Maharashtra, India<br><strong>💼 LinkedIn:</strong> /bhupesh-indurkar-64865b321/<br><strong>💻 GitHub:</strong> /bhupeshindurkar<br><br>Use the contact form below! 📬';
+            } else if (lowerMessage.includes('education') || lowerMessage.includes('degree') || lowerMessage.includes('cgpa') || lowerMessage.includes('certificate')) {
+                return 'Bhupesh is pursuing <strong>B.Tech in Information Technology</strong>:<br><br><strong>🎓 CGPA:</strong> 9.14/10<br><strong>📊 Highest SGPA:</strong> 9.25<br><strong>📜 Certifications:</strong><br>• NPTEL (IIT/IISc)<br>• AICTE Internship<br><br>Strong in DSA & Software Engineering! 🎓';
+            } else if (lowerMessage.includes('location') || lowerMessage.includes('where') || lowerMessage.includes('based')) {
+                return 'Bhupesh is based in <strong>Nagpur, Maharashtra, India</strong> 🇮🇳<br><br>Open to:<br>• Remote work worldwide 🌍<br>• On-site in major cities<br>• Hybrid arrangements<br>• Relocation<br><br>Time Zone: IST (UTC +5:30) 📍';
+            } else if (lowerMessage.includes('hire') || lowerMessage.includes('job') || lowerMessage.includes('opportunity') || lowerMessage.includes('available')) {
+                return 'Bhupesh is <strong>actively seeking</strong>:<br><br><strong>✅ Full-Time:</strong> Software Developer, Backend Engineer<br><strong>✅ Internships:</strong> Summer 2025<br><strong>✅ Projects:</strong> Freelance<br><br><strong>Availability:</strong> Immediate<br><strong>Work Mode:</strong> Remote/Hybrid/On-site<br><br>Contact him! 🤝';
+            } else {
+                return 'I can help you learn about:<br><br><strong>💻 Skills</strong> - Java, Python, React, Databases<br><strong>🚀 Projects</strong> - CareerHub, TGPCET<br><strong>💼 Experience</strong> - 6+ Internships<br><strong>🎓 Education</strong> - B.Tech, 9.14 CGPA<br><strong>📧 Contact</strong> - Get in touch<br><br>What would you like to know? 🤔';
+            }
+        }
+
+        // Event listeners
+        chatSendBtn.addEventListener('click', sendMessage);
+        chatInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') sendMessage();
+        });
+
+        // Quick chips / question buttons
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('quick-question')) {
+                // ── Block if not registered yet ──
+                if (!userRegistered) {
+                    addMessage(e.target.textContent, 'user');
+                    showTypingThenReply('🙏 Please introduce yourself first!<br><br><strong>What is your name?</strong>');
+                    registrationStep = 'name';
+                    return;
+                }
+                const question = e.target.textContent.replace(/^[\p{Emoji}\s]+/u, '').trim();
+                addMessage(question, 'user');
+                showTypingThenReply(getAIResponse(question));
             }
         });
     </script>
