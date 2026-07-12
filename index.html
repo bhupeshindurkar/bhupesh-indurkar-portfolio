@@ -192,6 +192,101 @@
         }
     </style>
 
+    <!-- ===== Certificate & Project Preview Modal ===== -->
+    <div id="modalBackdrop" class="modal-backdrop-custom">
+        <div class="modal-box-custom">
+            <button id="modalClose" class="modal-close-custom" aria-label="Close Modal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <style>
+        /* ── Modal Backdrop ── */
+        .modal-backdrop-custom {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.75);
+            backdrop-filter: blur(6px);
+            z-index: 99999;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+        }
+        .modal-backdrop-custom.active {
+            display: flex;
+            animation: fadeInModal 0.25s ease;
+        }
+        @keyframes fadeInModal {
+            from { opacity: 0; }
+            to   { opacity: 1; }
+        }
+
+        /* ── Modal Box ── */
+        .modal-box-custom {
+            position: relative;
+            background: rgba(14, 14, 30, 0.97);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 20px;
+            padding: 2rem 2rem 1.5rem;
+            width: 100%;
+            max-width: 720px;
+            max-height: 88vh;
+            overflow-y: auto;
+            box-shadow: 0 30px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(102,126,234,0.15);
+            animation: slideUpModal 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @keyframes slideUpModal {
+            from { transform: translateY(30px); opacity: 0; }
+            to   { transform: translateY(0);    opacity: 1; }
+        }
+
+        /* ── Close Button ── */
+        .modal-close-custom {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255,255,255,0.07);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: #fff;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: background 0.2s, transform 0.2s;
+        }
+        .modal-close-custom:hover {
+            background: rgba(102, 126, 234, 0.3);
+            transform: rotate(90deg);
+        }
+
+        /* ── Modal Image / PDF content ── */
+        #modalContent img {
+            max-width: 100%;
+            border-radius: 10px;
+            display: block;
+            margin: 0 auto 1.2rem;
+        }
+        #modalContent iframe {
+            width: 100%;
+            height: 60vh;
+            border: none;
+            border-radius: 10px;
+            margin-bottom: 1.2rem;
+        }
+        #modalContent h2 {
+            color: #fff;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+    </style>
+
     <!-- Background neon spotlight glows -->
     <div class="bg-glows">
         <div class="glow-1"></div>
@@ -1086,7 +1181,7 @@
                                 <div class="contact-detail-icon"><i class="fas fa-phone-alt"></i></div>
                                 <div class="contact-detail-texts">
                                     <h4>Call Me</h4>
-                                    <p>+91 95279 81395</p>
+                                    <p>+91 87669 03403</p>
                                 </div>
                             </div>
                             <div class="contact-detail-item">
@@ -1118,12 +1213,12 @@
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="contactName">Your Name</label>
-                                    <input type="text" id="contactName" name="name" placeholder="John Doe" required
+                                    <input type="text" id="contactName" name="name" placeholder="" required
                                         style="width: 100%; padding: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); border-radius: 8px; color: #fff; font-size: 14px;">
                                 </div>
                                 <div class="form-group">
                                     <label for="contactEmail">Your Email</label>
-                                    <input type="email" id="contactEmail" name="email" placeholder="john@example.com"
+                                    <input type="email" id="contactEmail" name="email" placeholder=""
                                         required
                                         style="width: 100%; padding: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); border-radius: 8px; color: #fff; font-size: 14px;">
                                 </div>
@@ -1131,13 +1226,13 @@
                             <div class="form-group">
                                 <label for="contactSubject">Subject</label>
                                 <input type="text" id="contactSubject" name="subject"
-                                    placeholder="Internship Inquiry / Project Collaboration" required
+                                    placeholder="" required
                                     style="width: 100%; padding: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); border-radius: 8px; color: #fff; font-size: 14px;">
                             </div>
                             <div class="form-group">
                                 <label for="contactMessage">Message</label>
                                 <textarea id="contactMessage" name="message" rows="5"
-                                    placeholder="Tell me about your project or opportunity..." required
+                                    placeholder="" required
                                     style="width: 100%; padding: 12px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.05); border-radius: 8px; color: #fff; font-size: 14px; resize: vertical;"></textarea>
                             </div>
                             <button type="submit" class="btn-submit" id="submitBtn"
@@ -1726,6 +1821,29 @@
                 transform: scale(1);
             }
         }
+
+        /* Responsive Chatbot Styles for Mobile */
+        @media (max-width: 576px) {
+            #ai-chatbot-widget {
+                bottom: 12px;
+                right: 12px;
+            }
+            #chat-window {
+                width: calc(100vw - 24px);
+                height: 72vh;
+                max-height: 520px;
+                bottom: 70px;
+                right: 0;
+                transform-origin: bottom right;
+            }
+            .chip-btn {
+                padding: 4px 10px;
+                font-size: 10.5px;
+            }
+            .msg-content-wrap {
+                max-width: 85%;
+            }
+        }
     </style>
 
     <script>
@@ -1849,7 +1967,7 @@
 
             'experience': 'Bhupesh has completed 6+ professional internships:<br><br><strong>• SkillCraft Technology (2026)</strong> - Software Development<br><strong>• CodeAlpha (2024)</strong> - Java & Spring Boot Development<br><strong>• InternPe (2024)</strong> - Full Stack Development<br><strong>• CodeTechnology (2024)</strong> - Web Development<br><strong>• MaTPO (2024)</strong> - Technical Training<br><strong>• Green Skills & AI (2024)</strong> - AI/ML Projects<br><br>All focused on software development and modern web technologies! 💼',
 
-            'contact': 'Ready to connect? Here\'s how to reach Bhupesh:<br><br><strong>📧 Email:</strong> bhupeshindurkar6@gmail.com<br><strong>📱 Phone:</strong> +91 95279 81395<br><strong>📍 Location:</strong> Nagpur, Maharashtra, India<br><strong>💼 LinkedIn:</strong> /bhupesh-indurkar-64865b321/<br><strong>💻 GitHub:</strong> /bhupeshindurkar<br><br>Feel free to use the contact form below to send a message! �',
+            'contact': 'Ready to connect? Here\'s how to reach Bhupesh:<br><br><strong>📧 Email:</strong> bhupeshindurkar6@gmail.com<br><strong>📱 Phone:</strong> +91 87669 03403<br><strong>📍 Location:</strong> Nagpur, Maharashtra, India<br><strong>💼 LinkedIn:</strong> /bhupesh-indurkar-64865b321/<br><strong>💻 GitHub:</strong> /bhupeshindurkar<br><br>Feel free to use the contact form below to send a message! ',
 
             'education': 'Bhupesh is pursuing <strong>B.Tech in Information Technology</strong> with excellent academic performance:<br><br><strong>🎓 Current SGPA:</strong> 9.50/10<br><strong>📊 Highest SGPA:</strong> 9.50 (6th Sem)<br><strong>📜 Certifications:</strong><br>• NPTEL (IIT/IISc) - Advanced Algorithms<br>• AICTE Internship - Government of India<br><br>Strong foundation in Data Structures, Algorithms, and Software Engineering! 🎓',
 
@@ -2023,7 +2141,7 @@
             } else if (lowerMessage.includes('experience') || lowerMessage.includes('internship')) {
                 return 'Bhupesh has completed 6+ professional internships:<br><br><strong>• SkillCraft Technology (2026)</strong> - Software Development<br><strong>• CodeAlpha (2024)</strong> - Java & Spring Boot<br><strong>• InternPe (2024)</strong> - Full Stack<br><strong>• CodeTechnology (2024)</strong> - Web Dev<br><strong>• MaTPO (2024)</strong> - Technical Training<br><strong>• Green Skills & AI (2024)</strong> - AI/ML<br><br>All software development focused! 💼';
             } else if (lowerMessage.includes('contact') || lowerMessage.includes('email') || lowerMessage.includes('phone') || lowerMessage.includes('reach')) {
-                return 'Ready to connect? Here\'s how:<br><br><strong>📧 Email:</strong> bhupeshindurkar6@gmail.com<br><strong>📱 Phone:</strong> +91 95279 81395<br><strong>📍 Location:</strong> Nagpur, Maharashtra, India<br><strong>💼 LinkedIn:</strong> /bhupesh-indurkar-64865b321/<br><strong>💻 GitHub:</strong> /bhupeshindurkar<br><br>Use the contact form below! 📬';
+                return 'Ready to connect? Here\'s how:<br><br><strong>📧 Email:</strong> bhupeshindurkar6@gmail.com<br><strong>📱 Phone:</strong> +91 87669 03403<br><strong>📍 Location:</strong> Nagpur, Maharashtra, India<br><strong>💼 LinkedIn:</strong> /bhupesh-indurkar-64865b321/<br><strong>💻 GitHub:</strong> /bhupeshindurkar<br><br>Use the contact form below! 📬';
             } else if (lowerMessage.includes('education') || lowerMessage.includes('degree') || lowerMessage.includes('cgpa') || lowerMessage.includes('certificate')) {
                 return 'Bhupesh is pursuing <strong>B.Tech in Information Technology</strong>:<br><br><strong>🎓 SGPA:</strong> 9.50/10<br><strong>📊 Highest SGPA:</strong> 9.50<br><strong>📜 Certifications:</strong><br>• NPTEL (IIT/IISc)<br>• AICTE Internship<br><br>Strong in DSA & Software Engineering! 🎓';
             } else if (lowerMessage.includes('location') || lowerMessage.includes('where') || lowerMessage.includes('based')) {
