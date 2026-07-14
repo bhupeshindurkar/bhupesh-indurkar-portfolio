@@ -129,6 +129,7 @@
             letter-spacing: 1.5px;
             background: linear-gradient(135deg, #fff 20%, #a0b4f7 50%, #764ba2 100%);
             -webkit-background-clip: text;
+            background-clip: text;
             -webkit-text-fill-color: transparent;
             margin-bottom: 8px;
         }
@@ -368,6 +369,10 @@
                         <a href="https://www.youtube.com/@bhupeshindurkar159" target="_blank" class="social-link"
                             title="YouTube">
                             <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="https://www.instagram.com/bhupesh_exe/" target="_blank" class="social-link"
+                            title="Instagram">
+                            <i class="fab fa-instagram"></i>
                         </a>
                     </div>
                 </div>
@@ -1198,6 +1203,8 @@
                                 class="contact-social-btn github"><i class="fab fa-github"></i> GitHub</a>
                             <a href="https://www.linkedin.com/in/bhupesh-indurkar-64865b321/" target="_blank"
                                 class="contact-social-btn linkedin"><i class="fab fa-linkedin-in"></i> LinkedIn</a>
+                            <a href="https://www.instagram.com/bhupesh_exe/" target="_blank"
+                                class="contact-social-btn instagram"><i class="fab fa-instagram"></i> Instagram</a>
                         </div>
                     </div>
 
@@ -1243,6 +1250,12 @@
                     </div>
                 </div>
             </section>
+
+            <!-- Footer -->
+            <footer class="portfolio-footer-modern">
+                <p>Developed by <span>Bhupesh Indurkar</span> - Full Stack Developer</p>
+                <p class="copyright-text">&copy; 2026 All Rights Reserved.</p>
+            </footer>
 
         </main>
     </div>
@@ -1317,7 +1330,7 @@
                     </button>
                 </div>
                 <div class="chat-input-footer">
-                    <span>Powered by <strong>Portfolio AI</strong></span>
+                    <span>Powered by <strong>Bhupesh Indurkar</strong></span>
                     <span id="chat-char-count">0/300</span>
                 </div>
             </div>
@@ -1392,8 +1405,8 @@
             position: absolute;
             bottom: 75px;
             right: 0;
-            width: 380px;
-            height: 540px;
+            width: 340px;
+            height: 460px;
             background: rgba(10, 10, 20, 0.97);
             backdrop-filter: blur(24px);
             -webkit-backdrop-filter: blur(24px);
@@ -1875,45 +1888,108 @@
             setTimeout(updateProgress, 200);
         });
 
-        // ===== Professional Chatbot Engine =====
-        const chatToggleBtn = document.getElementById('chat-toggle-btn');
-        const chatWindow = document.getElementById('chat-window');
-        const chatCloseBtn = document.getElementById('chat-close-btn');
-        const chatMinimizeBtn = document.getElementById('chat-minimize-btn');
-        const chatMessages = document.getElementById('chat-messages');
-        const chatInput = document.getElementById('chat-input');
-        const chatSendBtn = document.getElementById('chat-send-btn');
-        const typingIndicator = document.getElementById('typing-indicator');
-        const charCount = document.getElementById('chat-char-count');
-        const notifBadge = document.getElementById('chat-notif-badge');
-        const toggleIcon = document.getElementById('chat-toggle-icon');
-        const toggleClose = document.getElementById('chat-toggle-close');
+        // ===== Gemini AI Powered Chatbot Engine =====
 
-        let chatOpen = false;
-        let userRegistered = false;
-        let userName = '';
-        let userEmail = '';
+        const GEMINI_API_KEY = 'AQ.Ab8RN6LaKd6aZXh9eBWjWvG3I5ucvKSsGepL1acMmxZzBgOarA';
+        const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_API_KEY}`;
+
+        const SYSTEM_PROMPT = `You are a friendly and intelligent AI assistant embedded on Bhupesh Indurkar's personal portfolio website. Your job is to represent Bhupesh professionally and help visitors learn about him.
+
+== ABOUT BHUPESH INDURKAR ==
+- Full Stack Developer based in Nagpur, Maharashtra, India
+- Pursuing B.Tech in Information Technology with 9.50 SGPA (current semester)
+- 6+ professional internships completed
+- Passionate about Java, Spring Boot, and modern web technologies
+
+== SKILLS ==
+Languages: Java (90%), JavaScript ES6+ (85%), Python (80%), HTML5/CSS3 (90%)
+Frameworks: Spring Boot (85%), React.js (80%), Node.js/Express (80%), Flask (75%)
+Databases: MySQL/PostgreSQL (85%), MongoDB (80%)
+Tools: Git/GitHub (90%), Docker (75%), Maven, REST APIs, JWT, Swagger
+
+== PROJECTS ==
+1. CareerHub Job Portal — MERN stack, full recruitment platform. Live: https://careerhub-portal-job.vercel.app
+2. TGPCET IT Department Website — HTML/CSS/JS college portal. Live: https://tgpcet-it-department.vercel.app
+3. Language Translator — Python Flask + NLP APIs for real-time multi-language translation
+4. AI Chatbot — Node.js chatbot with NLP intent matching and MongoDB context storage
+5. Task Manager — Java Spring Boot + Thymeleaf + MySQL productivity app
+6. E-Commerce Platform — MERN stack shopping app with payment gateway
+7. RESTful API Server — Spring Boot + JWT + Swagger documentation
+8. Full-Stack Web App — Spring Boot + JPA + MySQL + Bootstrap dashboard
+
+== INTERNSHIPS ==
+- SkillCraft Technology (2026): Software Development Intern
+- CodeAlpha (2024): Java & Spring Boot Development Intern
+- InternPe (2024): Full Stack Development Intern
+- CodeTechnology (2024): Web Development Intern
+- MaTPO (2024): Technical Intern
+- Green Skills & AI (2024): AI/ML Intern
+
+== CERTIFICATIONS ==
+- NPTEL Certificate (IIT/IISc) — Advanced Algorithms & Data Structures
+- AICTE Internship Certificate — Government of India
+
+== CONTACT ==
+Email: bhupeshindurkar6@gmail.com
+Phone: +91 87669 03403
+GitHub: https://github.com/bhupeshindurkar
+LinkedIn: https://www.linkedin.com/in/bhupesh-indurkar-64865b321/
+Instagram: https://www.instagram.com/bhupesh_exe/
+YouTube: https://www.youtube.com/@bhupeshindurkar159
+Location: Nagpur, Maharashtra, India
+
+== AVAILABILITY ==
+Actively looking for Full-Time roles, Internships, and Freelance projects. Open to Remote, Hybrid, or On-site work. Immediate availability.
+
+== YOUR BEHAVIOR ==
+- Be warm, friendly, conversational, and professional
+- Use emojis occasionally to keep the tone lively
+- For questions about Bhupesh: give accurate, enthusiastic answers
+- For general questions (coding, tech, life, etc.): answer them helpfully — you are a general AI assistant too
+- Keep responses concise (3-5 sentences max for most answers, unless detail is needed)
+- Format with line breaks for readability — avoid walls of text
+- If asked about hiring, warmly encourage using the contact form
+- Never make up facts about Bhupesh beyond what's listed above
+- Speak in the language the user uses (Hindi, English, Hinglish — match their style)`;
+
+        // DOM References
+        const chatToggleBtn = document.getElementById('chat-toggle-btn');
+        const chatWindow    = document.getElementById('chat-window');
+        const chatCloseBtn  = document.getElementById('chat-close-btn');
+        const chatMinimizeBtn = document.getElementById('chat-minimize-btn');
+        const chatMessages  = document.getElementById('chat-messages');
+        const chatInput     = document.getElementById('chat-input');
+        const chatSendBtn   = document.getElementById('chat-send-btn');
+        const typingIndicator = document.getElementById('typing-indicator');
+        const charCount     = document.getElementById('chat-char-count');
+        const notifBadge    = document.getElementById('chat-notif-badge');
+        const toggleIcon    = document.getElementById('chat-toggle-icon');
+        const toggleClose   = document.getElementById('chat-toggle-close');
+
+        let chatOpen        = false;
+        let firstOpen       = true;
+        let conversationHistory = []; // stores {role, parts} for Gemini
+        let isWaitingForReply = false;
+
+        // Registration state
+        let userRegistered  = false;
+        let userName        = '';
+        let userEmail       = '';
         let registrationStep = 'name';
+        const NOTIFY_EMAIL  = 'bhupeshindurkar6@gmail.com';
 
         function getTime() {
-            const now = new Date();
-            return now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            return new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
         }
 
-        // ===== FormSubmit.co — No API key needed! =====
-        // Emails will go to: bhupeshindurkar6@gmail.com
-        const NOTIFY_EMAIL = 'bhupeshindurkar6@gmail.com';
-
-        // Toggle open/close — on first open, start registration
-        let firstOpen = true;
+        // ── Toggle Chat Open/Close ──
         chatToggleBtn.addEventListener('click', () => {
             chatOpen = !chatOpen;
             if (chatOpen) {
                 chatWindow.classList.add('chat-open');
-                toggleIcon.style.display = 'none';
+                toggleIcon.style.display  = 'none';
                 toggleClose.style.display = 'flex';
-                notifBadge.style.display = 'none';
-                // On very first open, ask for name immediately
+                notifBadge.style.display  = 'none';
                 if (firstOpen) {
                     firstOpen = false;
                     setTimeout(() => {
@@ -1922,7 +1998,7 @@
                 }
             } else {
                 chatWindow.classList.remove('chat-open');
-                toggleIcon.style.display = 'flex';
+                toggleIcon.style.display  = 'flex';
                 toggleClose.style.display = 'none';
             }
         });
@@ -1930,13 +2006,14 @@
         chatCloseBtn.addEventListener('click', () => {
             chatOpen = false;
             chatWindow.classList.remove('chat-open');
-            toggleIcon.style.display = 'flex';
+            toggleIcon.style.display  = 'flex';
             toggleClose.style.display = 'none';
         });
+
         chatMinimizeBtn.addEventListener('click', () => {
             chatOpen = false;
             chatWindow.classList.remove('chat-open');
-            toggleIcon.style.display = 'flex';
+            toggleIcon.style.display  = 'flex';
             toggleClose.style.display = 'none';
         });
 
@@ -1945,210 +2022,328 @@
             charCount.textContent = chatInput.value.length + '/300';
         });
 
-        // AI Responses Database
-        const aiResponses = {
-            'skills': 'Bhupesh is proficient in:<br><br><strong>Languages:</strong> Java, Python, JavaScript, SQL<br><strong>Backend:</strong> Spring Boot, Node.js, Express.js, Flask<br><strong>Frontend:</strong> React.js, HTML5, CSS3, Bootstrap<br><strong>Databases:</strong> MySQL, PostgreSQL, MongoDB<br><strong>Tools:</strong> Git, Maven, REST APIs, JWT Authentication<br><br>He specializes in building scalable full-stack applications! 💻',
-
-            'projects': 'Bhupesh has built several impressive projects:<br><br><strong>1. CareerHub Job Portal</strong> - MERN stack job recruitment platform with real-time application tracking<br><strong>2. TGPCET IT Department Website</strong> - College portal with faculty profiles and student resources<br><strong>3. Language Translator</strong> - Python Flask app with NLP API integration<br><strong>4. AI Chatbot</strong> - Node.js chatbot with NLP and context awareness<br><strong>5. Task Manager</strong> - Java Spring Boot productivity tool<br><strong>6. E-Commerce Platform</strong> - Full-stack shopping application<br><br>Check the Projects section for details! 🚀',
-
-            'experience': 'Bhupesh has completed 6+ professional internships:<br><br><strong>• SkillCraft Technology (2026)</strong> - Software Development<br><strong>• CodeAlpha (2024)</strong> - Java & Spring Boot Development<br><strong>• InternPe (2024)</strong> - Full Stack Development<br><strong>• CodeTechnology (2024)</strong> - Web Development<br><strong>• MaTPO (2024)</strong> - Technical Training<br><strong>• Green Skills & AI (2024)</strong> - AI/ML Projects<br><br>All focused on software development and modern web technologies! 💼',
-
-            'contact': 'Ready to connect? Here\'s how to reach Bhupesh:<br><br><strong>📧 Email:</strong> bhupeshindurkar6@gmail.com<br><strong>📱 Phone:</strong> +91 87669 03403<br><strong>📍 Location:</strong> Nagpur, Maharashtra, India<br><strong>💼 LinkedIn:</strong> /bhupesh-indurkar-64865b321/<br><strong>💻 GitHub:</strong> /bhupeshindurkar<br><br>Feel free to use the contact form below to send a message! ',
-
-            'education': 'Bhupesh is pursuing <strong>B.Tech in Information Technology</strong> with excellent academic performance:<br><br><strong>🎓 Current SGPA:</strong> 9.50/10<br><strong>📊 Highest SGPA:</strong> 9.50 (6th Sem)<br><strong>📜 Certifications:</strong><br>• NPTEL (IIT/IISc) - Advanced Algorithms<br>• AICTE Internship - Government of India<br><br>Strong foundation in Data Structures, Algorithms, and Software Engineering! 🎓',
-
-            'java': 'Bhupesh has strong expertise in <strong>Java</strong>:<br><br><strong>Core Java:</strong> OOP, Collections, Exception Handling, Multithreading<br><strong>Spring Framework:</strong> Spring Boot, Spring MVC, Spring Security, Spring Data JPA<br><strong>Database:</strong> Hibernate ORM, JDBC, MySQL integration<br><strong>APIs:</strong> RESTful services, JWT authentication<br><strong>Tools:</strong> Maven, Git<br><br>He builds enterprise-grade backend applications with Java! ☕',
-
-            'python': 'Bhupesh works extensively with <strong>Python</strong>:<br><br><strong>Web Development:</strong> Flask, Django basics<br><strong>AI/ML:</strong> NLP libraries, Data Analysis<br><strong>APIs:</strong> REST API integration, Microservices<br><strong>Tools:</strong> Pandas, NumPy basics<br><br>Perfect for AI projects and rapid prototyping! 🐍',
-
-            'react': 'Bhupesh develops modern UIs with <strong>React.js</strong>:<br><br><strong>Core:</strong> Components, Hooks (useState, useEffect), Props<br><strong>Routing:</strong> React Router<br><strong>State:</strong> Context API, Redux basics<br><strong>Styling:</strong> CSS3, Bootstrap, Material-UI<br><strong>Projects:</strong> CareerHub Portal, E-Commerce Platform<br><br>Creates responsive, interactive web applications! ⚛️',
-
-            'database': 'Bhupesh is skilled in multiple databases:<br><br><strong>Relational (SQL):</strong><br>• MySQL - Primary database for projects<br>• PostgreSQL - Advanced querying<br>• Complex joins, indexes, transactions<br><br><strong>NoSQL:</strong><br>• MongoDB - Document-based storage<br>• Mongoose ORM<br><br>Expertise in schema design and optimization! 🗄️',
-
-            'hire': 'Bhupesh is <strong>actively seeking</strong>:<br><br><strong>✅ Full-Time Roles:</strong> Software Developer, Backend Engineer, Full Stack Developer<br><strong>✅ Internships:</strong> Summer 2025, Part-time opportunities<br><strong>✅ Projects:</strong> Freelance, Collaborations<br><br><strong>Availability:</strong> Immediate to 1 month notice<br><strong>Work Mode:</strong> Remote, Hybrid, or On-site<br><br>Use the contact form to discuss opportunities! 🤝',
-
-            'location': 'Bhupesh is based in <strong>Nagpur, Maharashtra, India</strong> 🇮🇳<br><br>Open to:<br>• Remote work opportunities worldwide 🌍<br>• On-site roles in major Indian cities<br>• Hybrid work arrangements<br>• Relocation for the right opportunity<br><br>Time Zone: IST (UTC +5:30) 📍',
-
-            'careerhub': 'CareerHub Job Portal is Bhupesh\'s flagship project! 🌟<br><br><strong>Tech Stack:</strong> MERN (MongoDB, Express, React, Node.js)<br><strong>Features:</strong><br>• Job posting and browsing<br>• Resume upload & management<br>• Real-time application tracking<br>• User authentication & profiles<br>• Admin dashboard<br><br><strong>Live Demo:</strong> <a href="https://careerhub-portal-job.vercel.app" target="_blank" style="color:#667eea;">Visit CareerHub</a><br><br>A complete recruitment platform! 💼',
-
-            'tgpcet': 'TGPCET IT Department Website is a professional college portal! 🎓<br><br><strong>Tech Stack:</strong> HTML, CSS, JavaScript<br><strong>Features:</strong><br>• Faculty profiles & info<br>• Student resources<br>• Academic announcements<br>• Responsive design<br><br><strong>Live Demo:</strong> <a href="https://tgpcet-it-department.vercel.app" target="_blank" style="color:#667eea;">Visit TGPCET</a><br><br>Serving the IT department community! 🏫',
-
-            'certificates': 'Bhupesh holds multiple professional certifications:<br><br><strong>📜 NPTEL Certification</strong><br>• Issued by: IIT/IISc<br>• Topic: Advanced Algorithms & Data Structures<br><br><strong>📜 AICTE Internship</strong><br>• Issued by: Government of India<br>• National technical validation program<br><br>Check the Credentials section for all certificates! 🏆',
-
-            'default': 'I can help you learn about:<br><br><strong>💻 Technical Skills</strong> - Java, Python, React, Databases<br><strong>🚀 Projects</strong> - CareerHub, TGPCET, and more<br><strong>💼 Experience</strong> - 6+ Internships<br><strong>🎓 Education</strong> - B.Tech, 9.50 SGPA<br><strong>📧 Contact</strong> - Get in touch<br><strong>💼 Hiring</strong> - Availability & roles<br><br>What would you like to know? 🤔'
-        };
-
-        // Send message function
-        function sendMessage() {
-            const message = chatInput.value.trim();
-            if (!message) return;
-
-            addMessage(message, 'user');
-            chatInput.value = '';
-            charCount.textContent = '0/300';
-
-            // ── Registration Flow ──
-            if (!userRegistered) {
-                if (registrationStep === 'name') {
-                    // Validate: must be at least 2 chars, no numbers
-                    if (message.length < 2) {
-                        showTypingThenReply('Hmm, that seems too short! Please enter your <strong>full name</strong>. 😊');
-                        return;
-                    }
-                    userName = message;
-                    registrationStep = 'email';
-                    showTypingThenReply(`Great to meet you, <strong>${userName}</strong>! 😊<br><br>Now, could you share your <strong>email address</strong>?<br><small style="color:rgba(255,255,255,0.5);">This helps Bhupesh reach out to you directly.</small>`);
-                    return;
-                } else if (registrationStep === 'email') {
-                    // Basic email validation
-                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-                    if (!emailRegex.test(message)) {
-                        showTypingThenReply('That doesn\'t look like a valid email. Please enter a correct <strong>email address</strong> (e.g. name@gmail.com). 📧');
-                        return;
-                    }
-                    userEmail = message;
-                    userRegistered = true;
-                    registrationStep = 'complete';
-
-                    // Send email via EmailJS
-                    sendRegistrationEmail(userName, userEmail);
-
-                    showTypingThenReply(`✅ Perfect, <strong>${userName}</strong>! You're all set.<br><br>You can now explore everything about Bhupesh! Use the quick buttons above or just ask me anything. 🚀`);
-                    return;
-                }
-            }
-
-            showTypingThenReply(getAIResponse(message));
-        }
-
-        // ── Send registration email via FormSubmit.co (No API key needed) ──
-        function sendRegistrationEmail(name, email) {
-            const visitTime = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
-            fetch(`https://formsubmit.co/ajax/${NOTIFY_EMAIL}`, {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json',
-                    'Accept': 'application/json'
-                },
-                body: JSON.stringify({
-                    _subject: '\uD83D\uDD14 New Portfolio Visitor: ' + name,
-                    visitor_name: name,
-                    visitor_email: email,
-                    visit_time: visitTime,
-                    portfolio_url: window.location.href,
-                    _template: 'table'
-                })
-            })
-                .then(res => res.json())
-                .then(data => {
-                    console.log('[ChatBot] Email sent via FormSubmit:', data);
-                })
-                .catch(err => {
-                    console.warn('[ChatBot] Email send failed:', err);
-                });
-        }
-
-        function showTypingThenReply(text) {
-            typingIndicator.style.display = 'flex';
-            chatMessages.scrollTop = chatMessages.scrollHeight;
-            const delay = 600 + Math.min(text.length * 1.5, 900);
-            setTimeout(() => {
-                typingIndicator.style.display = 'none';
-                addMessage(text, 'bot');
-            }, delay);
-        }
-
-        // Add message to chat
+        // ── Add message bubble ──
         function addMessage(text, sender) {
             const row = document.createElement('div');
             row.className = 'chat-msg-row ' + (sender === 'bot' ? 'bot-row' : 'user-row');
-
             const time = getTime();
-
             if (sender === 'bot') {
                 row.innerHTML = `
                     <div class="msg-avatar"><i class="fas fa-robot"></i></div>
                     <div class="msg-content-wrap">
                         <div class="msg-bubble bot-bubble"><span>${text}</span></div>
                         <div class="msg-time">${time}</div>
-                    </div>
-                `;
+                    </div>`;
             } else {
                 row.innerHTML = `
                     <div class="msg-content-wrap user-content-wrap">
                         <div class="msg-bubble user-bubble"><span>${text}</span></div>
                         <div class="msg-time user-time">${time}</div>
                     </div>
-                    <div class="msg-avatar" style="background: linear-gradient(135deg, #2ed573, #1e90ff);"><i class="fas fa-user"></i></div>
-                `;
+                    <div class="msg-avatar" style="background:linear-gradient(135deg,#2ed573,#1e90ff);"><i class="fas fa-user"></i></div>`;
             }
-
             chatMessages.appendChild(row);
             chatMessages.scrollTop = chatMessages.scrollHeight;
         }
 
-        // Get AI response based on keywords
-        function getAIResponse(message) {
-            const lowerMessage = message.toLowerCase();
+        // ── Streaming Typewriter Message Effect (Gemini Style) ──
+        function typeMessage(text, sender) {
+            if (sender !== 'bot') {
+                addMessage(text, sender);
+                return;
+            }
 
-            // Greetings - trigger registration
-            if (lowerMessage.includes('hello') || lowerMessage.includes('hi') || lowerMessage.includes('hey') || lowerMessage.includes('hii')) {
-                if (!userRegistered) {
-                    registrationStep = 'name';
-                    return 'Hello! 👋 Welcome to Bhupesh\'s portfolio! Before we begin, I\'d love to know who I\'m talking to.<br><br><strong>May I have your name?</strong>';
+            const row = document.createElement('div');
+            row.className = 'chat-msg-row bot-row';
+            const time = getTime();
+            row.innerHTML = `
+                <div class="msg-avatar"><i class="fas fa-robot"></i></div>
+                <div class="msg-content-wrap">
+                    <div class="msg-bubble bot-bubble"><span></span></div>
+                    <div class="msg-time">${time}</div>
+                </div>`;
+            chatMessages.appendChild(row);
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            const bubbleSpan = row.querySelector('.bot-bubble span');
+            
+            // Regex to split by spaces and HTML tags, keeping tags intact so they render instantly
+            const words = text.split(/(\s+|<[^>]+>)/g).filter(Boolean);
+            let currentWordIndex = 0;
+
+            // Lock user input and scroll behavior during active generation/typing
+            chatInput.disabled = true;
+            chatSendBtn.disabled = true;
+            chatSendBtn.style.opacity = '0.5';
+
+            function typeNextWord() {
+                if (currentWordIndex < words.length) {
+                    bubbleSpan.innerHTML += words[currentWordIndex];
+                    currentWordIndex++;
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                    
+                    // Instant rendering for HTML tags (0ms), standard word-typing speed of 25-35ms for text
+                    const isHtmlTag = words[currentWordIndex - 1].startsWith('<');
+                    setTimeout(typeNextWord, isHtmlTag ? 0 : 30);
                 } else {
-                    return `Hello again, <strong>${userName}</strong>! 👋 How can I assist you today?`;
+                    // Unlock user input
+                    chatInput.disabled = false;
+                    chatSendBtn.disabled = false;
+                    chatSendBtn.style.opacity = '1';
+                    chatInput.focus();
+                    isWaitingForReply = false;
                 }
             }
 
-            // Programming language specific
+            typeNextWord();
+        }
+
+        // ── Show typing indicator then bot reply ──
+        function showTypingThenReply(text) {
+            typingIndicator.style.display = 'flex';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+            const delay = 400 + Math.min(text.length * 0.8, 800);
+            setTimeout(() => {
+                typingIndicator.style.display = 'none';
+                typeMessage(text, 'bot');
+            }, delay);
+        }
+
+        // ── AI Responses Database (used by the local fallback responder) ──
+        const aiResponses = {
+            'skills': 'Bhupesh is proficient in:<br><br><strong>Languages:</strong> Java, Python, JavaScript, SQL<br><strong>Backend:</strong> Spring Boot, Node.js, Express.js, Flask<br><strong>Frontend:</strong> React.js, HTML5, CSS3, Bootstrap<br><strong>Databases:</strong> MySQL, PostgreSQL, MongoDB<br><strong>Tools:</strong> Git, Maven, REST APIs, JWT Authentication<br><br>He specializes in building scalable full-stack applications! 💻',
+            'projects': 'Bhupesh has built several impressive projects:<br><br><strong>1. CareerHub Job Portal</strong> - MERN stack job recruitment platform with real-time application tracking<br><strong>2. TGPCET IT Department Website</strong> - College portal with faculty profiles and student resources<br><strong>3. Language Translator</strong> - Python Flask app with NLP API integration<br><strong>4. AI Chatbot</strong> - Node.js chatbot with NLP and context awareness<br><strong>5. Task Manager</strong> - Java Spring Boot productivity tool<br><strong>6. E-Commerce Platform</strong> - Full-stack shopping application<br><br>Check the Projects section for details! 🚀',
+            'experience': 'Bhupesh has completed 6+ professional internships:<br><br><strong>• SkillCraft Technology (2026)</strong> - Software Development<br><strong>• CodeAlpha (2024)</strong> - Java & Spring Boot Development<br><strong>• InternPe (2024)</strong> - Full Stack Development<br><strong>• CodeTechnology (2024)</strong> - Web Development<br><strong>• MaTPO (2024)</strong> - Technical Training<br><strong>• Green Skills & AI (2024)</strong> - AI/ML Projects<br><br>All focused on software development and modern web technologies! 💼',
+            'contact': 'Ready to connect? Here\'s how to reach Bhupesh:<br><br><strong>📧 Email:</strong> bhupeshindurkar6@gmail.com<br><strong>📱 Phone:</strong> +91 87669 03403<br><strong>📍 Location:</strong> Nagpur, Maharashtra, India<br><strong>💼 LinkedIn:</strong> /bhupesh-indurkar-64865b321/<br><strong>💻 GitHub:</strong> /bhupeshindurkar<br><br>Feel free to use the contact form below! 📬',
+            'education': 'Bhupesh is pursuing <strong>B.Tech in Information Technology</strong> with excellent academic performance:<br><br><strong>🎓 Current SGPA:</strong> 9.50/10<br><strong>📊 Highest SGPA:</strong> 9.50 (6th Sem)<br><strong>📜 Certifications:</strong><br>• NPTEL (IIT/IISc) - Advanced Algorithms<br>• AICTE Internship - Government of India<br><br>Strong foundation in Data Structures, Algorithms, and Software Engineering! 🎓',
+            'java': 'Bhupesh has strong expertise in <strong>Java</strong>:<br><br><strong>Core Java:</strong> OOP, Collections, Exception Handling, Multithreading<br><strong>Spring Framework:</strong> Spring Boot, Spring MVC, Spring Security, Spring Data JPA<br><strong>Database:</strong> Hibernate ORM, JDBC, MySQL integration<br><strong>APIs:</strong> RESTful services, JWT authentication<br><strong>Tools:</strong> Maven, Git<br><br>He builds enterprise-grade backend applications with Java! ☕',
+            'python': 'Bhupesh works extensively with <strong>Python</strong>:<br><br><strong>Web Development:</strong> Flask, Django basics<br><strong>AI/ML:</strong> NLP libraries, Data Analysis<br><strong>APIs:</strong> REST API integration, Microservices<br><strong>Tools:</strong> Pandas, NumPy basics<br><br>Perfect for AI projects and rapid prototyping! 🐍',
+            'react': 'Bhupesh develops modern UIs with <strong>React.js</strong>:<br><br><strong>Core:</strong> Components, Hooks (useState, useEffect), Props<br><strong>Routing:</strong> React Router<br><strong>State:</strong> Context API, Redux basics<br><strong>Styling:</strong> CSS3, Bootstrap, Material-UI<br><strong>Projects:</strong> CareerHub Portal, E-Commerce Platform<br><br>Creates responsive, interactive web applications! ⚛️',
+            'database': 'Bhupesh is skilled in multiple databases:<br><br><strong>Relational (SQL):</strong><br>• MySQL - Primary database for projects<br>• PostgreSQL - Advanced querying<br>• Complex joins, indexes, transactions<br><br><strong>NoSQL:</strong><br>• MongoDB - Document-based storage<br>• Mongoose ORM<br><br>Expertise in schema design and optimization! 🗄️',
+            'hire': 'Bhupesh is <strong>actively seeking</strong>:<br><br><strong>✅ Full-Time Roles:</strong> Software Developer, Backend Engineer, Full Stack Developer<br><strong>✅ Internships:</strong> Summer 2025, Part-time opportunities<br><strong>✅ Projects:</strong> Freelance, Collaborations<br><br><strong>Availability:</strong> Immediate to 1 month notice<br><strong>Work Mode:</strong> Remote, Hybrid, or On-site<br><br>Use the contact form to discuss opportunities! 🤝',
+            'location': 'Bhupesh is based in <strong>Nagpur, Maharashtra, India</strong> 🇮🇳<br><br>Open to:<br>• Remote work opportunities worldwide 🌍<br>• On-site roles in major Indian cities<br>• Hybrid work arrangements<br>• Relocation for the right opportunity<br><br>Time Zone: IST (UTC +5:30) 📍',
+            'careerhub': 'CareerHub Job Portal is Bhupesh\'s flagship project! 🌟<br><br><strong>Tech Stack:</strong> MERN (MongoDB, Express, React, Node.js)<br><strong>Features:</strong><br>• Job posting and browsing<br>• Resume upload & management<br>• Real-time application tracking<br>• User authentication & profiles<br>• Admin dashboard<br><br><strong>Live Demo:</strong> <a href="https://careerhub-portal-job.vercel.app" target="_blank" style="color:#667eea;">Visit CareerHub</a><br><br>A complete recruitment platform! 💼',
+            'tgpcet': 'TGPCET IT Department Website is a professional college portal! 🎓<br><br><strong>Tech Stack:</strong> HTML, CSS, JavaScript<br><strong>Features:</strong><br>• Faculty profiles & info<br>• Student resources<br>• Academic announcements<br>• Responsive design<br><br><strong>Live Demo:</strong> <a href="https://tgpcet-it-department.vercel.app" target="_blank" style="color:#667eea;">Visit TGPCET</a><br><br>Serving the IT department community! 🏫',
+            'certificates': 'Bhupesh holds multiple professional certifications:<br><br><strong>📜 NPTEL Certification</strong><br>• Issued by: IIT/IISc<br>• Topic: Advanced Algorithms & Data Structures<br><br><strong>📜 AICTE Internship</strong><br>• Issued by: Government of India<br>• National technical validation program<br><br>Check the Credentials section for all certificates! 🏆',
+            'default': 'I can help you learn about:<br><br><strong>💻 Technical Skills</strong> - Java, Python, React, Databases<br><strong>🚀 Projects</strong> - CareerHub, TGPCET, and more<br><strong>💼 Experience</strong> - 6+ Internships<br><strong>🎓 Education</strong> - B.Tech, 9.50 SGPA<br><strong>📧 Contact</strong> - Get in touch<br><strong>💼 Hiring</strong> - Availability & roles<br><br>What would you like to know? 🤔'
+        };
+
+        // ── Smart Offline / Invalid API Key Local Fallback ──
+        function getLocalFallbackResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
             if (lowerMessage.includes('java') && !lowerMessage.includes('javascript')) {
-                return 'Bhupesh has strong expertise in <strong>Java</strong>:<br><br><strong>Core Java:</strong> OOP, Collections, Exception Handling, Multithreading<br><strong>Spring Framework:</strong> Spring Boot, Spring MVC, Spring Security, Spring Data JPA<br><strong>Database:</strong> Hibernate ORM, JDBC, MySQL integration<br><strong>APIs:</strong> RESTful services, JWT authentication<br><strong>Tools:</strong> Maven, Git<br><br>He builds enterprise-grade backend applications with Java! ☕';
-            } else if (lowerMessage.includes('python')) {
-                return 'Bhupesh works extensively with <strong>Python</strong>:<br><br><strong>Web Development:</strong> Flask, Django basics<br><strong>AI/ML:</strong> NLP libraries, Data Analysis<br><strong>APIs:</strong> REST API integration, Microservices<br><strong>Tools:</strong> Pandas, NumPy basics<br><br>Perfect for AI projects and rapid prototyping! 🐍';
-            } else if (lowerMessage.includes('react')) {
-                return 'Bhupesh develops modern UIs with <strong>React.js</strong>:<br><br><strong>Core:</strong> Components, Hooks (useState, useEffect), Props<br><strong>Routing:</strong> React Router<br><strong>State:</strong> Context API, Redux basics<br><strong>Styling:</strong> CSS3, Bootstrap, Material-UI<br><strong>Projects:</strong> CareerHub Portal, E-Commerce Platform<br><br>Creates responsive, interactive web applications! ⚛️';
-            } else if (lowerMessage.includes('database') || lowerMessage.includes('sql') || lowerMessage.includes('mongodb') || lowerMessage.includes('mysql')) {
-                return 'Bhupesh is skilled in multiple databases:<br><br><strong>Relational (SQL):</strong><br>• MySQL - Primary database for projects<br>• PostgreSQL - Advanced querying<br>• Complex joins, indexes, transactions<br><br><strong>NoSQL:</strong><br>• MongoDB - Document-based storage<br>• Mongoose ORM<br><br>Expertise in schema design and optimization! 🗄️';
+                return aiResponses['java'] || aiResponses['skills'];
             }
-
-            // Project specific
-            else if (lowerMessage.includes('careerhub') || lowerMessage.includes('job portal')) {
-                return 'CareerHub Job Portal is Bhupesh\'s flagship project! 🌟<br><br><strong>Tech Stack:</strong> MERN (MongoDB, Express, React, Node.js)<br><strong>Features:</strong><br>• Job posting and browsing<br>• Resume upload & management<br>• Real-time application tracking<br>• User authentication & profiles<br>• Admin dashboard<br><br><strong>Live Demo:</strong> <a href="https://careerhub-portal-job.vercel.app" target="_blank" style="color:#667eea;">Visit CareerHub</a><br><br>A complete recruitment platform! 💼';
-            } else if (lowerMessage.includes('tgpcet') || lowerMessage.includes('college')) {
-                return 'TGPCET IT Department Website is a professional college portal! 🎓<br><br><strong>Tech Stack:</strong> HTML, CSS, JavaScript<br><strong>Features:</strong><br>• Faculty profiles & info<br>• Student resources<br>• Academic announcements<br>• Responsive design<br><br><strong>Live Demo:</strong> <a href="https://tgpcet-it-department.vercel.app" target="_blank" style="color:#667eea;">Visit TGPCET</a><br><br>Serving the IT department community! 🏫';
+            if (lowerMessage.includes('python')) {
+                return aiResponses['python'] || aiResponses['skills'];
             }
+            if (lowerMessage.includes('react')) {
+                return aiResponses['react'] || aiResponses['skills'];
+            }
+            if (lowerMessage.includes('database') || lowerMessage.includes('sql') || lowerMessage.includes('mongodb') || lowerMessage.includes('mysql')) {
+                return aiResponses['database'] || aiResponses['skills'];
+            }
+            if (lowerMessage.includes('careerhub') || lowerMessage.includes('job portal')) {
+                return aiResponses['careerhub'] || aiResponses['projects'];
+            }
+            if (lowerMessage.includes('tgpcet') || lowerMessage.includes('college') || lowerMessage.includes('tulsiramji')) {
+                return aiResponses['tgpcet'] || aiResponses['projects'];
+            }
+            if (lowerMessage.includes('skill') || lowerMessage.includes('technology') || lowerMessage.includes('stack') || lowerMessage.includes('language')) {
+                return aiResponses['skills'];
+            }
+            if (lowerMessage.includes('project') || lowerMessage.includes('work') || lowerMessage.includes('portfolio')) {
+                return aiResponses['projects'];
+            }
+            if (lowerMessage.includes('experience') || lowerMessage.includes('internship') || lowerMessage.includes('work')) {
+                return aiResponses['experience'];
+            }
+            if (lowerMessage.includes('contact') || lowerMessage.includes('email') || lowerMessage.includes('phone') || lowerMessage.includes('reach')) {
+                return aiResponses['contact'];
+            }
+            if (lowerMessage.includes('education') || lowerMessage.includes('degree') || lowerMessage.includes('cgpa') || lowerMessage.includes('sgpa') || lowerMessage.includes('college') || lowerMessage.includes('certificate')) {
+                if (lowerMessage.includes('certificate') || lowerMessage.includes('certification')) {
+                    return aiResponses['certificates'];
+                }
+                return aiResponses['education'];
+            }
+            if (lowerMessage.includes('location') || lowerMessage.includes('where') || lowerMessage.includes('based') || lowerMessage.includes('live')) {
+                return aiResponses['location'];
+            }
+            if (lowerMessage.includes('hire') || lowerMessage.includes('job') || lowerMessage.includes('opportunity') || lowerMessage.includes('available')) {
+                return aiResponses['hire'];
+            }
+            
+            // General greeting / small talk
+            if (lowerMessage.includes('how are you') || lowerMessage.includes('kaise ho') || lowerMessage.includes('kaisa')) {
+                return `I'm doing great, thanks for asking! 😊 I'm Bhupesh's AI Assistant, always ready to help. What would you like to know about Bhupesh today?`;
+            }
+            if (lowerMessage.includes('who are you') || lowerMessage.includes('what are you') || lowerMessage.includes('introduce')) {
+                return `I'm the AI assistant on Bhupesh Indurkar's portfolio! 🤖<br><br>I can tell you all about:<br>• 💻 <strong>Skills</strong> - Java, Python, React, Spring Boot<br>• 🚀 <strong>Projects</strong> - CareerHub, TGPCET portal &amp; more<br>• 💼 <strong>Experience</strong> - 6+ internships<br>• 🎓 <strong>Education</strong> - B.Tech IT, 9.50 SGPA<br>• 📧 <strong>Contact</strong> - How to reach Bhupesh<br><br>What would you like to know? 😊`;
+            }
+            if (lowerMessage.includes('thank') || lowerMessage.includes('shukriya') || lowerMessage.includes('dhanyavad')) {
+                return `You're welcome! 😊 Feel free to ask anything else about Bhupesh's skills, projects, or how to contact him!`;
+            }
+            if (lowerMessage.includes('bye') || lowerMessage.includes('goodbye') || lowerMessage.includes('alvida')) {
+                return `Goodbye! 👋 It was great chatting with you. Don't forget to check out Bhupesh's projects and feel free to reach out via the contact section! 😊`;
+            }
+            
+            // General smart fallback — no mention of "offline"
+            return `Great question! 😊 I can help you learn about Bhupesh Indurkar — a passionate Full Stack Developer from Nagpur.<br><br>Try asking about:<br>• 💻 <strong>Skills</strong> — Java, Python, React, Spring Boot<br>• 🚀 <strong>Projects</strong> — CareerHub, TGPCET website<br>• 💼 <strong>Experience</strong> — 6+ internships at top companies<br>• 🎓 <strong>Education</strong> — B.Tech IT with 9.50 SGPA<br>• 📧 <strong>Contact</strong> — Email, LinkedIn, GitHub<br>• 📍 <strong>Location &amp; Availability</strong><br><br>What would you like to know? 🤔`;
+        }
 
-            // General topics
-            else if (lowerMessage.includes('skill') || lowerMessage.includes('technology') || lowerMessage.includes('stack') || lowerMessage.includes('language')) {
-                return 'Bhupesh is proficient in:<br><br><strong>Languages:</strong> Java, Python, JavaScript, SQL<br><strong>Backend:</strong> Spring Boot, Node.js, Express.js, Flask<br><strong>Frontend:</strong> React.js, HTML5, CSS3, Bootstrap<br><strong>Databases:</strong> MySQL, PostgreSQL, MongoDB<br><strong>Tools:</strong> Git, Maven, REST APIs, JWT Authentication<br><br>He specializes in building scalable full-stack applications! 💻';
-            } else if (lowerMessage.includes('project') || lowerMessage.includes('work') || lowerMessage.includes('portfolio')) {
-                return 'Bhupesh has built several impressive projects:<br><br><strong>1. CareerHub Job Portal</strong> - MERN stack job recruitment platform<br><strong>2. TGPCET IT Department</strong> - College portal<br><strong>3. Language Translator</strong> - Python Flask app<br><strong>4. AI Chatbot</strong> - Node.js NLP chatbot<br><strong>5. Task Manager</strong> - Java Spring Boot<br><strong>6. E-Commerce Platform</strong><br><br>Check the Projects section! 🚀';
-            } else if (lowerMessage.includes('experience') || lowerMessage.includes('internship')) {
-                return 'Bhupesh has completed 6+ professional internships:<br><br><strong>• SkillCraft Technology (2026)</strong> - Software Development<br><strong>• CodeAlpha (2024)</strong> - Java & Spring Boot<br><strong>• InternPe (2024)</strong> - Full Stack<br><strong>• CodeTechnology (2024)</strong> - Web Dev<br><strong>• MaTPO (2024)</strong> - Technical Training<br><strong>• Green Skills & AI (2024)</strong> - AI/ML<br><br>All software development focused! 💼';
-            } else if (lowerMessage.includes('contact') || lowerMessage.includes('email') || lowerMessage.includes('phone') || lowerMessage.includes('reach')) {
-                return 'Ready to connect? Here\'s how:<br><br><strong>📧 Email:</strong> bhupeshindurkar6@gmail.com<br><strong>📱 Phone:</strong> +91 87669 03403<br><strong>📍 Location:</strong> Nagpur, Maharashtra, India<br><strong>💼 LinkedIn:</strong> /bhupesh-indurkar-64865b321/<br><strong>💻 GitHub:</strong> /bhupeshindurkar<br><br>Use the contact form below! 📬';
-            } else if (lowerMessage.includes('education') || lowerMessage.includes('degree') || lowerMessage.includes('cgpa') || lowerMessage.includes('certificate')) {
-                return 'Bhupesh is pursuing <strong>B.Tech in Information Technology</strong>:<br><br><strong>🎓 SGPA:</strong> 9.50/10<br><strong>📊 Highest SGPA:</strong> 9.50<br><strong>📜 Certifications:</strong><br>• NPTEL (IIT/IISc)<br>• AICTE Internship<br><br>Strong in DSA & Software Engineering! 🎓';
-            } else if (lowerMessage.includes('location') || lowerMessage.includes('where') || lowerMessage.includes('based')) {
-                return 'Bhupesh is based in <strong>Nagpur, Maharashtra, India</strong> 🇮🇳<br><br>Open to:<br>• Remote work worldwide 🌍<br>• On-site in major cities<br>• Hybrid arrangements<br>• Relocation<br><br>Time Zone: IST (UTC +5:30) 📍';
-            } else if (lowerMessage.includes('hire') || lowerMessage.includes('job') || lowerMessage.includes('opportunity') || lowerMessage.includes('available')) {
-                return 'Bhupesh is <strong>actively seeking</strong>:<br><br><strong>✅ Full-Time:</strong> Software Developer, Backend Engineer<br><strong>✅ Internships:</strong> Summer 2025<br><strong>✅ Projects:</strong> Freelance<br><br><strong>Availability:</strong> Immediate<br><strong>Work Mode:</strong> Remote/Hybrid/On-site<br><br>Contact him! 🤝';
-            } else {
-                return 'I can help you learn about:<br><br><strong>💻 Skills</strong> - Java, Python, React, Databases<br><strong>🚀 Projects</strong> - CareerHub, TGPCET<br><strong>💼 Experience</strong> - 6+ Internships<br><strong>🎓 Education</strong> - B.Tech, 9.50 SGPA<br><strong>📧 Contact</strong> - Get in touch<br><br>What would you like to know? 🤔';
+        // ── Gemini API Call ──
+        async function askGemini(userMessage) {
+            // Push user message into history
+            conversationHistory.push({
+                role: 'user',
+                parts: [{ text: userMessage }]
+            });
+
+            const requestBody = {
+                system_instruction: {
+                    parts: [{ text: SYSTEM_PROMPT }]
+                },
+                contents: conversationHistory,
+                generationConfig: {
+                    temperature: 0.8,
+                    maxOutputTokens: 512,
+                    topP: 0.95
+                }
+            };
+
+            try {
+                const response = await fetch(GEMINI_API_URL, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(requestBody)
+                });
+
+                if (!response.ok) {
+                    const errData = await response.json();
+                    console.error('Gemini API Error:', errData);
+                    throw new Error(errData?.error?.message || 'API error');
+                }
+
+                const data = await response.json();
+                const botReply = data?.candidates?.[0]?.content?.parts?.[0]?.text || 'Sorry, I could not generate a response. Please try again!';
+
+                // Push model reply into history for context
+                conversationHistory.push({
+                    role: 'model',
+                    parts: [{ text: botReply }]
+                });
+
+                // Limit history to last 20 messages to avoid token overflow
+                if (conversationHistory.length > 20) {
+                    conversationHistory = conversationHistory.slice(-20);
+                }
+
+                // Convert markdown-like formatting to HTML
+                const formattedReply = botReply
+                    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+                    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+                    .replace(/\n/g, '<br>');
+
+                return formattedReply;
+
+            } catch (error) {
+                console.error('Gemini API query failed. Falling back to local responder.', error);
+                conversationHistory.pop(); // remove failed user message from memory history
+                return getLocalFallbackResponse(userMessage);
             }
         }
 
-        // Event listeners
+        // ── Send Registration Email ──
+        function sendRegistrationEmail(name, email) {
+            const visitTime = new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' });
+            fetch(`https://formsubmit.co/ajax/${NOTIFY_EMAIL}`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+                body: JSON.stringify({
+                    _subject: '🔔 New Portfolio Visitor: ' + name,
+                    visitor_name: name,
+                    visitor_email: email,
+                    visit_time: visitTime,
+                    portfolio_url: window.location.href,
+                    _template: 'table'
+                })
+            }).then(res => res.json())
+              .then(data => console.log('[ChatBot] Email sent:', data))
+              .catch(err => console.warn('[ChatBot] Email failed:', err));
+        }
+
+        // ── Main Send Message ──
+        async function sendMessage() {
+            const message = chatInput.value.trim();
+            if (!message || isWaitingForReply) return;
+
+            addMessage(message, 'user');
+            chatInput.value = '';
+            charCount.textContent = '0/300';
+            isWaitingForReply = true;
+
+            // ── Registration Flow ──
+            if (!userRegistered) {
+                if (registrationStep === 'name') {
+                    if (message.length < 2) {
+                        showTypingThenReply('Hmm, that seems too short! Please enter your <strong>full name</strong>. 😊');
+                        isWaitingForReply = false;
+                        return;
+                    }
+                    userName = message;
+                    registrationStep = 'email';
+                    showTypingThenReply(`Great to meet you, <strong>${userName}</strong>! 😊<br><br>Could you share your <strong>email address</strong>?<br><small style="color:rgba(255,255,255,0.5);">This helps Bhupesh reach out to you directly.</small>`);
+                    return;
+                } else if (registrationStep === 'email') {
+                    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                    if (!emailRegex.test(message)) {
+                        showTypingThenReply('That doesn\'t look like a valid email. Please enter a correct <strong>email address</strong> (e.g. name@gmail.com). 📧');
+                        isWaitingForReply = false;
+                        return;
+                    }
+                    userEmail = message;
+                    userRegistered = true;
+                    registrationStep = 'complete';
+                    sendRegistrationEmail(userName, userEmail);
+
+                    // Inject user info into Gemini conversation context
+                    conversationHistory.push({
+                        role: 'user',
+                        parts: [{ text: `My name is ${userName} and my email is ${userEmail}. Please greet me and start helping.` }]
+                    });
+
+                    typingIndicator.style.display = 'flex';
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                    const reply = await askGemini(`User registered. Name: ${userName}, Email: ${userEmail}. Greet them warmly and tell them you're ready to answer any questions about Bhupesh or anything else.`);
+                    typingIndicator.style.display = 'none';
+                    typeMessage(reply, 'bot');
+                    return;
+                }
+            }
+
+            // ── Normal Gemini AI response ──
+            typingIndicator.style.display = 'flex';
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+
+            const reply = await askGemini(message);
+            typingIndicator.style.display = 'none';
+            typeMessage(reply, 'bot');
+        }
+
+        // ── Event Listeners ──
         chatSendBtn.addEventListener('click', sendMessage);
         chatInput.addEventListener('keypress', (e) => {
-            if (e.key === 'Enter') sendMessage();
+            if (e.key === 'Enter' && !e.shiftKey) sendMessage();
         });
 
-        // Quick chips / question buttons
+        // Quick chips
         document.addEventListener('click', (e) => {
             if (e.target.classList.contains('quick-question')) {
-                // ── Block if not registered yet ──
+                if (isWaitingForReply) return;
+                
                 if (!userRegistered) {
                     addMessage(e.target.textContent, 'user');
                     showTypingThenReply('🙏 Please introduce yourself first!<br><br><strong>What is your name?</strong>');
@@ -2156,11 +2351,13 @@
                     return;
                 }
                 const question = e.target.textContent.replace(/^[\p{Emoji}\s]+/u, '').trim();
-                addMessage(question, 'user');
-                showTypingThenReply(getAIResponse(question));
+                chatInput.value = question;
+                sendMessage();
             }
         });
+
+        // Redundant duplicate script removed. The active script above contains the updated typewriter and fallback logic.
     </script>
 </body>
 
-</html>
+</html> 

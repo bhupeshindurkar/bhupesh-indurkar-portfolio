@@ -1842,3 +1842,28 @@ textarea.form-control-modern {
     }
 }
 
+/* --- Footer Styles --- */
+.portfolio-footer-modern {
+    text-align: center;
+    margin-top: 5rem;
+    padding: 2.5rem 0;
+    border-top: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    font-family: var(--font-heading);
+}
+
+.portfolio-footer-modern span {
+    background: var(--gradient-purple-blue);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    font-weight: 700;
+}
+
+.portfolio-footer-modern .copyright-text {
+    color: var(--text-muted);
+    font-size: 0.75rem;
+    margin-top: 0.5rem;
+    letter-spacing: 0.5px;
+}
+
+
