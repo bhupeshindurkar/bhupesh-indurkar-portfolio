@@ -1,0 +1,17 @@
+{
+  "name": "bhupesh-portfollio",
+  "version": "1.0.0",
+  "description": "Bhupesh Indurkar - Portfolio Website",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.0.0"
+  },
+  "dependencies": {
+    "firebase": "^12.16.0"
+  }
+}

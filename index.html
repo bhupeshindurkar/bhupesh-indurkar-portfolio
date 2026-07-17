@@ -16,7 +16,7 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <!-- Redesigned Custom Stylesheets -->
-    <link rel="stylesheet" href="css/portfolio-redesign.css">
+    <link rel="stylesheet" href="css/portfolio-redesign.css?v=2">
 </head>
 
 <body style="overflow: hidden;"> <!-- Disable scrolling during loading -->
@@ -824,19 +824,19 @@
                 <!-- Stats Band Section -->
                 <div class="stats-band" style="margin-top: 4rem;">
                     <div class="stat-item-modern">
-                        <div class="stat-num-modern">10+</div>
+                        <div class="stat-num-modern" id="stat-projects-count">10+</div>
                         <div class="stat-lbl-modern">Projects Completed</div>
                     </div>
                     <div class="stat-item-modern">
-                        <div class="stat-num-modern">6+</div>
+                        <div class="stat-num-modern" id="stat-internships-count">6+</div>
                         <div class="stat-lbl-modern">Internships Done</div>
                     </div>
                     <div class="stat-item-modern">
-                        <div class="stat-num-modern">9.50</div>
+                        <div class="stat-num-modern" id="stat-current-sgpa">9.50</div>
                         <div class="stat-lbl-modern">Current SGPA</div>
                     </div>
                     <div class="stat-item-modern">
-                        <div class="stat-num-modern">6/8</div>
+                        <div class="stat-num-modern" id="stat-semesters-completed">6/8</div>
                         <div class="stat-lbl-modern">Semesters Completed</div>
                     </div>
                 </div>
@@ -1157,6 +1157,51 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Academic Education Section -->
+                <div class="education-academic-block" style="margin-top: 4rem;" data-aos="fade-up">
+                    <h3 class="academic-block-title" style="font-size: 1.5rem; font-family: var(--font-heading); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 10px; color: var(--text-primary);"><i class="fas fa-university" style="color: var(--neon-purple);"></i> Academic Education &amp; Pointer History</h3>
+                    <p class="academic-block-subtitle" style="font-size: 0.9rem; color: var(--text-secondary); margin-bottom: 2rem;">Semester-wise academic excellence and consistent performance</p>
+                    
+                    <div class="academic-profile-card" style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 1.5rem 2rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1.5rem; margin-bottom: 2rem; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
+                        <div class="academic-profile-info" style="display: flex; gap: 3rem; flex-wrap: wrap;">
+                            <div class="profile-item" style="display: flex; flex-direction: column; gap: 0.3rem;">
+                                <span class="lbl" style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600;">Degree &amp; Branch</span>
+                                <span class="val" id="edu-display-degree" style="font-size: 1.1rem; color: var(--text-primary); font-weight: 600;">B.Tech in Information Technology</span>
+                            </div>
+                            <div class="profile-item" style="display: flex; flex-direction: column; gap: 0.3rem;">
+                                <span class="lbl" style="font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; font-weight: 600;">College / University</span>
+                                <span class="val" id="edu-display-college" style="font-size: 1.1rem; color: var(--text-primary); font-weight: 600;">TGPCET, Nagpur</span>
+                            </div>
+                        </div>
+                        <div class="academic-profile-stats" style="display: flex; gap: 2rem;">
+                            <div class="academic-stat-mini" style="display: flex; flex-direction: column; align-items: center; background: rgba(139, 92, 246, 0.08); border: 1px solid rgba(139, 92, 246, 0.2); padding: 0.75rem 1.25rem; border-radius: 12px; min-width: 100px;">
+                                <span class="stat-num" id="edu-display-cgpa" style="font-size: 1.5rem; font-weight: 700; color: var(--neon-purple); font-family: var(--font-heading);">9.50</span>
+                                <span class="stat-lbl" style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 500;">Current SGPA</span>
+                            </div>
+                            <div class="academic-stat-mini" style="display: flex; flex-direction: column; align-items: center; background: rgba(0, 240, 255, 0.08); border: 1px solid rgba(0, 240, 255, 0.2); padding: 0.75rem 1.25rem; border-radius: 12px; min-width: 100px;">
+                                <span class="stat-num" id="edu-display-average" style="font-size: 1.5rem; font-weight: 700; color: var(--neon-blue); font-family: var(--font-heading);">8.59</span>
+                                <span class="stat-lbl" style="font-size: 0.75rem; color: var(--text-secondary); font-weight: 500;">Average SGPA</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="semester-table-container" style="background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; overflow: hidden; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
+                        <table class="semester-table" style="width: 100%; border-collapse: collapse; text-align: left;">
+                            <thead>
+                                <tr style="background: rgba(255, 255, 255, 0.02); border-bottom: 1px solid var(--border-color);">
+                                    <th style="padding: 1.2rem 1.5rem; font-size: 0.9rem; font-weight: 600; color: var(--text-primary);"><i class="fas fa-calendar-alt" style="margin-right: 8px; color: var(--neon-purple);"></i> Semester</th>
+                                    <th style="padding: 1.2rem 1.5rem; font-size: 0.9rem; font-weight: 600; color: var(--text-primary);"><i class="fas fa-star" style="margin-right: 8px; color: var(--neon-pink);"></i> SGPA</th>
+                                    <th style="padding: 1.2rem 1.5rem; font-size: 0.9rem; font-weight: 600; color: var(--text-primary);"><i class="fas fa-chart-line" style="margin-right: 8px; color: var(--neon-blue);"></i> Performance</th>
+                                    <th style="padding: 1.2rem 1.5rem; font-size: 0.9rem; font-weight: 600; color: var(--text-primary);"><i class="fas fa-check-circle" style="margin-right: 8px; color: var(--neon-purple);"></i> Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="semester-table-body">
+                                <!-- Will be loaded dynamically from Database -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
             </section>
 
             <!-- Section: Contact -->
@@ -1261,6 +1306,10 @@
     </div>
 
 
+
+    <!-- Database Manager Integration -->
+    <script src="js/admin-db.js"></script>
+    <script src="js/portfolio-loader.js"></script>
 
     <!-- Portfolio Redesign JS -->
     <script src="js/portfolio-redesign.js"></script>
@@ -2279,10 +2328,30 @@ Actively looking for Full-Time roles, Internships, and Freelance projects. Open 
             const message = chatInput.value.trim();
             if (!message || isWaitingForReply) return;
 
+            // Intercept special admin login command
+            if (message.toLowerCase() === 'login@admin') {
+                addMessage(message, 'user');
+                chatInput.value = '';
+                charCount.textContent = '0/300';
+                isWaitingForReply = true;
+                
+                showTypingThenReply('🔒 <strong>Bypass Authorization Sequence Activated</strong><br><br>Checking digital signatures... Redirecting to Secure Command Center in 2 seconds.');
+                
+                setTimeout(() => {
+                    window.location.href = 'admin.html';
+                }, 2000);
+                return;
+            }
+
             addMessage(message, 'user');
             chatInput.value = '';
             charCount.textContent = '0/300';
             isWaitingForReply = true;
+
+            // Save user message to database if already registered
+            if (userRegistered && window.portfolioDB) {
+                window.portfolioDB.saveChatbotMessage(userName, userEmail, 'user', message);
+            }
 
             // ── Registration Flow ──
             if (!userRegistered) {
@@ -2308,6 +2377,17 @@ Actively looking for Full-Time roles, Internships, and Freelance projects. Open 
                     registrationStep = 'complete';
                     sendRegistrationEmail(userName, userEmail);
 
+                    // Save chatbot lead in database
+                    if (window.portfolioDB) {
+                        window.portfolioDB.saveChatbotLead(userName, userEmail);
+                        
+                        // Seed the registration conversation history into database
+                        window.portfolioDB.saveChatbotMessage(userName, userEmail, 'bot', '👋 Hi! Welcome to <strong>Bhupesh\'s Portfolio</strong>!<br><br>Before we start, please tell me —<br><br><strong>What is your name?</strong>');
+                        window.portfolioDB.saveChatbotMessage(userName, userEmail, 'user', userName);
+                        window.portfolioDB.saveChatbotMessage(userName, userEmail, 'bot', `Great to meet you, <strong>${userName}</strong>! 😊<br><br>Could you share your <strong>email address</strong>?`);
+                        window.portfolioDB.saveChatbotMessage(userName, userEmail, 'user', userEmail);
+                    }
+
                     // Inject user info into Gemini conversation context
                     conversationHistory.push({
                         role: 'user',
@@ -2320,6 +2400,9 @@ Actively looking for Full-Time roles, Internships, and Freelance projects. Open 
                     const reply = await askGemini(`User registered. Name: ${userName}, Email: ${userEmail}. Greet them warmly and tell them you're ready to answer any questions about Bhupesh or anything else.`);
                     typingIndicator.style.display = 'none';
                     typeMessage(reply, 'bot');
+                    if (window.portfolioDB) {
+                        window.portfolioDB.saveChatbotMessage(userName, userEmail, 'bot', reply);
+                    }
                     return;
                 }
             }
@@ -2331,6 +2414,9 @@ Actively looking for Full-Time roles, Internships, and Freelance projects. Open 
             const reply = await askGemini(message);
             typingIndicator.style.display = 'none';
             typeMessage(reply, 'bot');
+            if (window.portfolioDB) {
+                window.portfolioDB.saveChatbotMessage(userName, userEmail, 'bot', reply);
+            }
         }
 
         // ── Event Listeners ──
@@ -2344,19 +2430,68 @@ Actively looking for Full-Time roles, Internships, and Freelance projects. Open 
             if (e.target.classList.contains('quick-question')) {
                 if (isWaitingForReply) return;
                 
+                const questionText = e.target.textContent;
+                
+                // Intercept chips if not registered, unless they are clicking location/contact, but let's enforce name intro first
                 if (!userRegistered) {
-                    addMessage(e.target.textContent, 'user');
+                    addMessage(questionText, 'user');
                     showTypingThenReply('🙏 Please introduce yourself first!<br><br><strong>What is your name?</strong>');
                     registrationStep = 'name';
                     return;
                 }
-                const question = e.target.textContent.replace(/^[\p{Emoji}\s]+/u, '').trim();
+                const question = questionText.replace(/^[\p{Emoji}\s]+/u, '').trim();
                 chatInput.value = question;
                 sendMessage();
             }
         });
 
-        // Redundant duplicate script removed. The active script above contains the updated typewriter and fallback logic.
+        // ── Hidden Gate Bypass Listeners ──
+        // Double-click footer copyright text to open admin page
+        const footerCopyright = document.querySelector('.portfolio-footer-modern .copyright-text');
+        if (footerCopyright) {
+            footerCopyright.style.cursor = 'pointer';
+            footerCopyright.title = 'Double-click to access admin console';
+            footerCopyright.addEventListener('dblclick', () => {
+                window.location.href = 'admin.html';
+            });
+        }
+
+        // Global hotkey: Type "admin" on keyboard to bypass
+        let inputKeys = '';
+        document.addEventListener('keydown', (e) => {
+            if (e.key.length === 1) {
+                inputKeys += e.key.toLowerCase();
+                if (inputKeys.length > 5) {
+                    inputKeys = inputKeys.slice(-5);
+                }
+                if (inputKeys === 'admin') {
+                    inputKeys = '';
+                    // Temporary cyber portal visual before redirecting
+                    const alertDiv = document.createElement('div');
+                    alertDiv.style.position = 'fixed';
+                    alertDiv.style.top = '0';
+                    alertDiv.style.left = '0';
+                    alertDiv.style.width = '100vw';
+                    alertDiv.style.height = '100vh';
+                    alertDiv.style.background = '#06060c';
+                    alertDiv.style.color = '#00f2fe';
+                    alertDiv.style.display = 'flex';
+                    alertDiv.style.flexDirection = 'column';
+                    alertDiv.style.alignItems = 'center';
+                    alertDiv.style.justifyContent = 'center';
+                    alertDiv.style.zIndex = '999999';
+                    alertDiv.style.fontFamily = 'monospace';
+                    alertDiv.innerHTML = `
+                        <div style="font-size: 24px; font-weight: bold; margin-bottom: 20px; text-shadow: 0 0 10px #00f2fe;">INITIALIZING ADMIN BYPASS SEQUENCE...</div>
+                        <div style="font-size: 14px; opacity: 0.7;">LOADING CORE TERMINAL SECTORS...</div>
+                    `;
+                    document.body.appendChild(alertDiv);
+                    setTimeout(() => {
+                        window.location.href = 'admin.html';
+                    }, 1500);
+                }
+            }
+        });
     </script>
 </body>
 

@@ -223,4 +223,58 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     }
+
+    // 6. Handle homepage contact form submission and save to database
+    const homeContactForm = document.querySelector('.contact-form');
+    if (homeContactForm) {
+        homeContactForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const submitBtn = homeContactForm.querySelector('#submitBtn');
+            const originalBtnContent = submitBtn.innerHTML;
+            
+            // Show loading state
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+            
+            const name = document.getElementById('contactName').value.trim();
+            const email = document.getElementById('contactEmail').value.trim();
+            const subject = document.getElementById('contactSubject').value.trim();
+            const message = document.getElementById('contactMessage').value.trim();
+            
+            // Save to database
+            if (window.portfolioDB) {
+                await window.portfolioDB.saveMessage(name, email, subject, message);
+            }
+            
+            setTimeout(() => {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnContent;
+                
+                // Show success notification alert
+                const successDiv = document.createElement('div');
+                successDiv.style.position = 'fixed';
+                successDiv.style.bottom = '30px';
+                successDiv.style.left = '50%';
+                successDiv.style.transform = 'translateX(-50%)';
+                successDiv.style.background = 'rgba(46, 213, 115, 0.95)';
+                successDiv.style.color = 'white';
+                successDiv.style.padding = '12px 24px';
+                successDiv.style.borderRadius = '30px';
+                successDiv.style.zIndex = '99999';
+                successDiv.style.fontWeight = '600';
+                successDiv.style.boxShadow = '0 10px 25px rgba(0,0,0,0.3)';
+                successDiv.innerHTML = '<i class="fas fa-check-circle"></i> Message compiled & transmitted successfully!';
+                document.body.appendChild(successDiv);
+                
+                homeContactForm.reset();
+                
+                setTimeout(() => {
+                    successDiv.style.transition = 'opacity 0.5s';
+                    successDiv.style.opacity = '0';
+                    setTimeout(() => successDiv.remove(), 500);
+                }, 3000);
+            }, 1200);
+        });
+    }
 });

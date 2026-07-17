@@ -1,0 +1,13 @@
+node_modules/
+.firebase/
+.vscode/
+.tempmediaStorage/
+*.log
+.system_generated/
+click_feedback/
+/dist
+/build
+.env
+.env.local
+.DS_Store
+Thumbs.db

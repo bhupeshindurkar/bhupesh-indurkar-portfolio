@@ -1,0 +1,2156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Command Center - Bhupesh Indurkar Portfolio</title>
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Custom Admin Dashboard Styling -->
+    <link rel="stylesheet" href="css/admin-dashboard.css">
+
+</head>
+
+<body>
+    <!-- Background glow elements -->
+    <div class="cyber-glows">
+        <div class="cyber-glow-1"></div>
+        <div class="cyber-glow-2"></div>
+    </div>
+
+    <!-- ==========================================================================
+       1. LOCK SCREEN AUTHENTICATION GATE
+       ========================================================================== -->
+    <div id="auth-gate-container">
+        <div class="auth-card">
+            <div class="auth-header">
+                <div class="auth-shield">
+                    <i class="fas fa-user-shield"></i>
+                </div>
+                <h1 class="auth-title">Admin Login Gate</h1>
+                <p class="auth-subtitle">Bhupesh Indurkar Console</p>
+            </div>
+
+            <div class="auth-error" id="auth-error-banner" style="display: none;">
+                <i class="fas fa-exclamation-triangle"></i>
+                <span id="auth-error-msg">Access Denied: Invalid credentials.</span>
+            </div>
+
+            <form id="admin-login-form" onsubmit="event.preventDefault();" style="display: flex; flex-direction: column; gap: 15px;">
+                <div class="auth-input-group">
+                    <label for="admin-email">Admin Email</label>
+                    <div class="auth-input-wrapper">
+                        <i class="fas fa-envelope"></i>
+                        <input type="email" id="admin-email" class="auth-input" placeholder="admin@example.com" required>
+                    </div>
+                </div>
+
+                <div class="auth-input-group">
+                    <label for="admin-password">Console Password</label>
+                    <div class="auth-input-wrapper">
+                        <i class="fas fa-key"></i>
+                        <input type="password" id="admin-password" class="auth-input" placeholder="••••••••" required>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn-auth btn-auth-primary" id="btn-admin-signin" style="margin-top: 15px;">
+                    <i class="fas fa-sign-in-alt"></i> Sign In to Console
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       2. ADMIN DASHBOARD CONTROL CENTER
+       ========================================================================== -->
+    <div id="admin-dashboard-container" style="display: none;">
+        <div class="app-wrapper">
+
+            <!-- Sidebar Navigation -->
+            <aside class="sidebar">
+                <div class="sidebar-top-section">
+                    <div class="sidebar-header">
+                        <div class="logo-box">B</div>
+                        <div class="logo-text">
+                            <h2>Bhupesh I.</h2>
+                            <p>Admin Console</p>
+                        </div>
+                    </div>
+
+                    <ul class="sidebar-menu">
+                        <li class="menu-item active" data-tab="overview">
+                            <button><i class="fas fa-chart-line"></i><span>Overview</span></button>
+                        </li>
+                        <li class="menu-item" data-tab="messages">
+                            <button><i class="fas fa-envelope"></i><span>Messages</span></button>
+                        </li>
+                        <li class="menu-item" data-tab="add-project">
+                            <button><i class="fas fa-folder-plus"></i><span>Add Project</span></button>
+                        </li>
+                        <li class="menu-item" data-tab="leads">
+                            <button><i class="fas fa-users-cog"></i><span>Chatbot Leads</span></button>
+                        </li>
+                        <li class="menu-item" data-tab="livechat" style="position: relative;">
+                            <button><i class="fas fa-comments"></i><span>Live Chatbot Monitor</span></button>
+                            <span id="chat-notif-dot" style="display:none; position:absolute; top:8px; right:8px; width:8px; height:8px; background:var(--neon-pink); border-radius:50%; box-shadow:0 0 8px var(--neon-pink);"></span>
+                        </li>
+                        <li class="menu-item" data-tab="content">
+                            <button><i class="fas fa-edit"></i><span>Edit Portfolio</span></button>
+                        </li>
+                        <li class="menu-item" data-tab="config">
+                            <button><i class="fas fa-sliders-h"></i><span>System Config</span></button>
+                        </li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-footer">
+                    <div class="admin-profile">
+                        <img src="data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23667eea'><circle cx='12' cy='12' r='12' fill='%23667eea'/><circle cx='12' cy='8' r='4' fill='%23ffffff'/><path d='M12 14c-4 0-6 2-6 3.5V19h12v-1.5c0-1.5-2-3.5-6-3.5z' fill='%23ffffff'/></svg>"
+                            alt="Admin Avatar" class="admin-avatar" id="admin-avatar-img">
+                        <div class="admin-info">
+                            <h4 id="admin-display-name">Bhupesh Indurkar</h4>
+                            <p id="admin-display-email">bhupeshindurkar6@gmail.com</p>
+                        </div>
+                    </div>
+                    <button class="btn-logout" id="btn-console-logout">
+                        <i class="fas fa-sign-out-alt"></i> Log Out Console
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Viewport -->
+            <main class="main-viewport">
+
+                <!-- Dynamic Viewport Header -->
+                <header class="dashboard-header">
+                    <div class="header-left">
+                        <h1 id="viewport-title">Overview Dashboard</h1>
+                        <p id="viewport-subtitle">Real-time portfolio activities and communication logs</p>
+                    </div>
+                    <div class="header-right">
+                        <span class="mode-badge local" id="db-mode-badge">
+                            <i class="fas fa-database"></i> Local Storage
+                        </span>
+                    </div>
+                </header>
+
+                <!-- ── TAB: OVERVIEW ── -->
+                <div class="dashboard-tab-panel active" id="tab-overview">
+                    <div class="overview-metrics-grid">
+                        <div class="metric-card total">
+                            <div class="metric-info">
+                                <h3>Total Messages</h3>
+                                <div class="number" id="metric-total-messages">0</div>
+                            </div>
+                            <div class="metric-icon">
+                                <i class="fas fa-envelope"></i>
+                            </div>
+                        </div>
+
+                        <div class="metric-card unread">
+                            <div class="metric-info">
+                                <h3>Unread Inbox</h3>
+                                <div class="number" id="metric-unread-messages">0</div>
+                            </div>
+                            <div class="metric-icon">
+                                <i class="fas fa-envelope-open-text"></i>
+                            </div>
+                        </div>
+
+                        <div class="metric-card leads">
+                            <div class="metric-info">
+                                <h3>Chatbot Leads</h3>
+                                <div class="number" id="metric-total-leads">0</div>
+                            </div>
+                            <div class="metric-icon">
+                                <i class="fas fa-user-check"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic SVG chart of message logs -->
+                    <div class="dashboard-graph-section">
+                        <div class="graph-header" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+                            <div>
+                                <h2>Visitor Communication Activity</h2>
+                                <span style="font-size:12px; color:var(--text-secondary);">Last 7 Days Activity</span>
+                            </div>
+                            <button id="btn-seed-data" class="btn-action reply" style="padding: 6px 12px; font-size: 12px; display: flex; align-items: center; gap: 6px;" title="Seed Sample Activity Data">
+                                <i class="fas fa-magic"></i> Seed Demo Data
+                            </button>
+                        </div>
+                        <div class="graph-canvas-container" id="chart-container">
+                            <!-- SVG chart will be dynamically injected here -->
+                        </div>
+                    </div>
+
+                    <!-- Activity timeline logs -->
+                    <div class="activity-log-box">
+                        <h2>System Security & Operations Log</h2>
+                        <div class="log-timeline" id="system-logs-container">
+                            <div class="log-item">
+                                <div class="log-indicator info"></div>
+                                <div class="log-content">
+                                    <div class="log-text">Admin console initialized.</div>
+                                    <div class="log-time">Just now</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── TAB: MESSAGES ── -->
+                <div class="dashboard-tab-panel" id="tab-messages">
+                    <div class="table-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" class="search-input" id="search-messages"
+                                placeholder="Search by name, email, message...">
+                        </div>
+                        <div class="filter-controls">
+                            <button class="btn-filter active" data-filter="all">All</button>
+                            <button class="btn-filter" data-filter="unread">Unread</button>
+                            <button class="btn-filter" data-filter="read">Read</button>
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Sender</th>
+                                    <th>Subject & Message</th>
+                                    <th>Date Submitted</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="messages-table-body">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ── TAB: ADD PROJECT ── -->
+                <div class="dashboard-tab-panel" id="tab-add-project">
+                    <div class="config-card">
+                        <h2>Add New Project to Cloud</h2>
+                        <p class="intro-text">This form will save project details directly into your live Firestore 'projects' collection.</p>
+                        
+                        <form class="config-form" id="firebase-add-project-form" onsubmit="event.preventDefault();">
+                            <div class="config-form-group">
+                                <label for="proj-cloud-title">Project Title</label>
+                                <input type="text" id="proj-cloud-title" required placeholder="e.g. E-Commerce Platform">
+                            </div>
+                            <div class="config-form-group">
+                                <label for="proj-cloud-desc">Description</label>
+                                <textarea id="proj-cloud-desc" rows="4" required placeholder="Describe what the project does..."></textarea>
+                            </div>
+                            <div class="config-form-group">
+                                <label for="proj-cloud-tech">Tech Stack Used (comma-separated)</label>
+                                <input type="text" id="proj-cloud-tech" required placeholder="e.g. Java, Spring Boot, React, MySQL">
+                            </div>
+                            <div class="config-form-group">
+                                <label for="proj-cloud-link">Project Link</label>
+                                <input type="url" id="proj-cloud-link" required placeholder="https://github.com/... or live URL">
+                            </div>
+                            
+                            <button type="submit" class="btn-config-save" id="btn-cloud-save-project">
+                                <i class="fas fa-plus-circle"></i> Save Project to Cloud
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ── TAB: LEADS ── -->
+                <div class="dashboard-tab-panel" id="tab-leads">
+                    <div class="table-controls">
+                        <div class="search-box">
+                            <i class="fas fa-search"></i>
+                            <input type="text" class="search-input" id="search-leads"
+                                placeholder="Search leads by name or email...">
+                        </div>
+                    </div>
+
+                    <div class="table-responsive">
+                        <table class="admin-table">
+                            <thead>
+                                <tr>
+                                    <th>Lead Name</th>
+                                    <th>Email Address</th>
+                                    <th>Registration Timestamp</th>
+                                    <th>Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="leads-table-body">
+                                <!-- Loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- ── TAB: LIVE CHAT MONITOR ── -->
+                <div class="dashboard-tab-panel" id="tab-livechat">
+                    <div class="chat-monitor-container" style="display: flex; gap: 20px; height: calc(100vh - 200px); min-height: 550px;">
+                        
+                        <!-- Left: Sessions Sidebar -->
+                        <div class="chat-sessions-sidebar" style="flex: 0 0 320px; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; padding: 20px; display: flex; flex-direction: column; gap: 15px; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);">
+                            <h3 style="font-size: 15px; font-weight: 700; color: white; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid var(--border-color); padding-bottom: 10px;">
+                                <i class="fas fa-users" style="color: var(--neon-purple);"></i> Active Sessions
+                            </h3>
+                            <div id="chat-sessions-list" style="flex-grow: 1; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding-right: 5px;">
+                                <div style="text-align: center; color: var(--text-muted); margin-top: 40px; font-size: 13px;">No active chat sessions.</div>
+                            </div>
+                        </div>
+
+                        <!-- Right: Active Chat Window -->
+                        <div class="chat-conversation-window" style="flex: 1; background: var(--card-bg); border: 1px solid var(--border-color); border-radius: 16px; display: flex; flex-direction: column; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); overflow: hidden;">
+                            <!-- Header -->
+                            <div class="chat-conversation-header" style="padding: 20px; border-bottom: 1px solid var(--border-color); display: flex; align-items: center; justify-content: space-between; background: rgba(255,255,255,0.01);">
+                                <div>
+                                    <h3 id="chat-active-name" style="font-size: 16px; font-weight: 700; color: white;">Select a Conversation</h3>
+                                    <span id="chat-active-email" style="font-size: 12px; color: var(--text-secondary);">Choose a visitor from the left to view live chat history</span>
+                                </div>
+                                <div style="display: flex; align-items: center; gap: 10px;">
+                                    <span id="chat-live-status-pill" style="display: none; background: rgba(52, 211, 153, 0.12); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.2); padding: 4px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; text-transform: uppercase;">
+                                        ● Live Connect
+                                    </span>
+                                </div>
+                            </div>
+                            
+                            <!-- Messages bubbles container -->
+                            <div id="chat-monitor-messages" style="flex-grow: 1; overflow-y: auto; padding: 20px; display: flex; flex-direction: column; gap: 15px; background: rgba(0,0,0,0.15);">
+                                <div style="text-align: center; color: var(--text-muted); margin-top: 80px;">
+                                    <i class="fas fa-comments" style="font-size: 40px; color: rgba(255,255,255,0.05); margin-bottom: 15px; display: block;"></i>
+                                    Waiting for live visitor message log...
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ── TAB: CONFIG ── -->
+                <div class="dashboard-tab-panel" id="tab-config">
+                    <div class="config-card">
+                        <h2>Firebase Service Integration</h2>
+                        <p class="intro-text">
+                            Connecting your portfolio to your live Google Firebase database lets you store messages
+                            securely in the cloud. New submissions will sync automatically, and you can view them from
+                            any device!
+                        </p>
+
+                        <form class="config-form" id="config-setup-form" onsubmit="event.preventDefault();">
+                            <div class="config-form-group">
+                                <label for="cfg-apiKey">API Key (apiKey)</label>
+                                <input type="text" id="cfg-apiKey" required placeholder="e.g. AIzaSyA3...">
+                            </div>
+                            <div class="config-form-row"
+                                style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div class="config-form-group">
+                                    <label for="cfg-projectId">Project ID (projectId)</label>
+                                    <input type="text" id="cfg-projectId" required placeholder="e.g. portfolio-db-123">
+                                </div>
+                                <div class="config-form-group">
+                                    <label for="cfg-authDomain">Auth Domain (authDomain)</label>
+                                    <input type="text" id="cfg-authDomain" required
+                                        placeholder="e.g. portfolio-db-123.firebaseapp.com">
+                                </div>
+                            </div>
+                            <div class="config-form-row"
+                                style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                                <div class="config-form-group">
+                                    <label for="cfg-storageBucket">Storage Bucket (storageBucket)</label>
+                                    <input type="text" id="cfg-storageBucket"
+                                        placeholder="e.g. portfolio-db-123.appspot.com">
+                                </div>
+                                <div class="config-form-group">
+                                    <label for="cfg-appId">App ID (appId)</label>
+                                    <input type="text" id="cfg-appId" required placeholder="e.g. 1:12345:web:abcd...">
+                                </div>
+                            </div>
+
+                            <div class="config-buttons">
+                                <button type="submit" class="btn-config-save" id="btn-save-firebase-config">
+                                    <i class="fas fa-save"></i> Save & Connect Cloud
+                                </button>
+                                <button type="button" class="btn-config-clear" id="btn-clear-firebase-config">
+                                    <i class="fas fa-trash-alt"></i> Disconnect Cloud
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <!-- ── TAB: CONTENT EDITOR ── -->
+                <div class="dashboard-tab-panel" id="tab-content">
+                    <div class="cms-subtabs">
+                        <button class="btn-subtab active" data-subpanel="profile">Profile &amp; Bio</button>
+                        <button class="btn-subtab" data-subpanel="skills">Technical Skills</button>
+                        <button class="btn-subtab" data-subpanel="projects">Featured Projects</button>
+                        <button class="btn-subtab" data-subpanel="credentials">Credentials &amp; Internships</button>
+                        <button class="btn-subtab" data-subpanel="education">Academic Education</button>
+                    </div>
+
+                    <!-- Panel: Profile & Bio -->
+                    <div class="cms-section-panel active" id="panel-profile">
+                        <div class="cms-section-card">
+                            <h3>Hero Banner &amp; Sidebar Details</h3>
+                            <form class="config-form" id="cms-profile-form" onsubmit="event.preventDefault();">
+                                <div class="form-grid-2">
+                                    <div class="config-form-group">
+                                        <label for="cms-name">Full Name</label>
+                                        <input type="text" id="cms-name" placeholder="Bhupesh Indurkar">
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label for="cms-specialty">Specialty Badge Title</label>
+                                        <input type="text" id="cms-specialty" placeholder="e.g. Full Stack Development">
+                                    </div>
+                                </div>
+                                <div class="form-grid-3">
+                                    <div class="config-form-group">
+                                        <label for="cms-sidebar-icon">Sidebar Logo Letter</label>
+                                        <input type="text" id="cms-sidebar-icon" maxlength="2" placeholder="e.g. B">
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label for="cms-sidebar-logo">Sidebar Header Name</label>
+                                        <input type="text" id="cms-sidebar-logo" placeholder="e.g. Bhupesh I.">
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label for="cms-sidebar-subtitle">Sidebar Header Subtitle</label>
+                                        <input type="text" id="cms-sidebar-subtitle"
+                                            placeholder="e.g. Full Stack Developer">
+                                    </div>
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="config-form-group">
+                                        <label for="cms-availability">Availability Banner Text</label>
+                                        <input type="text" id="cms-availability" placeholder="e.g. Open for Roles...">
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label for="cms-resume-url">Resume File URL (PDF)</label>
+                                        <input type="text" id="cms-resume-url" placeholder="e.g. assets/Resume.pdf">
+                                    </div>
+                                </div>
+                                <div class="config-form-group">
+                                    <label for="cms-hero-desc">Hero Intro Description (HTML Allowed)</label>
+                                    <textarea id="cms-hero-desc" rows="4"
+                                        placeholder="Brief introduction text..."></textarea>
+                                </div>
+                            </form>
+                        </div>
+
+                        <div class="cms-section-card">
+                            <h3>Social Profiles</h3>
+                            <form class="config-form" id="cms-socials-form" onsubmit="event.preventDefault();">
+                                <div class="form-grid-2">
+                                    <div class="config-form-group">
+                                        <label for="cms-github"><i class="fab fa-github"></i> GitHub URL</label>
+                                        <input type="url" id="cms-github" placeholder="https://github.com/...">
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label for="cms-linkedin"><i class="fab fa-linkedin"></i> LinkedIn URL</label>
+                                        <input type="url" id="cms-linkedin" placeholder="https://linkedin.com/in/...">
+                                    </div>
+                                </div>
+                                <div class="form-grid-2">
+                                    <div class="config-form-group">
+                                        <label for="cms-youtube"><i class="fab fa-youtube"></i> YouTube Channel
+                                            URL</label>
+                                        <input type="url" id="cms-youtube" placeholder="https://youtube.com/...">
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label for="cms-instagram"><i class="fab fa-instagram"></i> Instagram
+                                            URL</label>
+                                        <input type="url" id="cms-instagram" placeholder="https://instagram.com/...">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Panel: Skills -->
+                    <div class="cms-section-panel" id="panel-skills">
+                        <div class="cms-section-card">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h3>Technical Skills List</h3>
+                                <button class="btn-add-item" onclick="window.openCmsItemEditor('skill')">
+                                    <i class="fas fa-plus"></i> Add New Skill
+                                </button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Skill Name</th>
+                                            <th>Category</th>
+                                            <th>Proficiency Progress</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cms-skills-table-body">
+                                        <!-- Loaded dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel: Projects -->
+                    <div class="cms-section-panel" id="panel-projects">
+                        <div class="cms-section-card">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h3>Featured Projects</h3>
+                                <button class="btn-add-item" onclick="window.openCmsItemEditor('project')">
+                                    <i class="fas fa-plus"></i> Add New Project
+                                </button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Thumbnail &amp; Title</th>
+                                            <th>Category &amp; Badges</th>
+                                            <th>Short Description</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cms-projects-table-body">
+                                        <!-- Loaded dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel: Credentials -->
+                    <div class="cms-section-panel" id="panel-credentials">
+                        <div class="cms-section-card">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h3>Certifications Grid</h3>
+                                <button class="btn-add-item" onclick="window.openCmsItemEditor('certification')">
+                                    <i class="fas fa-plus"></i> Add Certification
+                                </button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Certificate Title</th>
+                                            <th>Issuing Authority</th>
+                                            <th>Description</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cms-certs-table-body">
+                                        <!-- Loaded dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <div class="cms-section-card">
+                            <div style="display:flex; justify-content:space-between; align-items:center;">
+                                <h3>Professional Internships</h3>
+                                <button class="btn-add-item" onclick="window.openCmsItemEditor('internship')">
+                                    <i class="fas fa-plus"></i> Add Internship
+                                </button>
+                            </div>
+                            <div class="table-responsive">
+                                <table class="admin-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Job Title</th>
+                                            <th>Organization &amp; Tenure</th>
+                                            <th>Responsibilities</th>
+                                            <th>Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="cms-interns-table-body">
+                                        <!-- Loaded dynamically -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panel: Education -->
+                    <div class="cms-section-panel" id="panel-education">
+                        <div class="cms-section-card">
+                            <h3>Academic Profile</h3>
+                            <form class="config-form" id="cms-education-form" onsubmit="event.preventDefault();">
+                                <div class="form-grid-2">
+                                    <div class="config-form-group">
+                                        <label for="cms-edu-college">College / University Name</label>
+                                        <input type="text" id="cms-edu-college" placeholder="e.g. TGPCET, Nagpur">
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label for="cms-edu-degree">Degree &amp; Branch</label>
+                                        <input type="text" id="cms-edu-degree" placeholder="e.g. B.Tech in Information Technology">
+                                    </div>
+                                </div>
+                                <div class="form-grid-3">
+                                    <div class="config-form-group">
+                                        <label for="cms-edu-cgpa">Current SGPA / CGPA</label>
+                                        <input type="text" id="cms-edu-cgpa" placeholder="e.g. 9.50">
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label for="cms-edu-semesters">Semesters Completed</label>
+                                        <input type="text" id="cms-edu-semesters" placeholder="e.g. 6/8">
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label for="cms-edu-average">Average SGPA</label>
+                                        <input type="text" id="cms-edu-average" placeholder="e.g. 8.59">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                        <div class="cms-section-card">
+                            <h3>Semester-Wise SGPA Pointers</h3>
+                            <form class="config-form" id="cms-semester-pointers-form" onsubmit="event.preventDefault();">
+                                <div class="form-grid-4">
+                                    <div class="config-form-group">
+                                        <label for="cms-sem1">Semester 1 SGPA</label>
+                                        <input type="text" id="cms-sem1" placeholder="e.g. 7.75">
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label for="cms-sem2">Semester 2 SGPA</label>
+                                        <input type="text" id="cms-sem2" placeholder="e.g. 8.19">
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label for="cms-sem3">Semester 3 SGPA</label>
+                                        <input type="text" id="cms-sem3" placeholder="e.g. 7.75">
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label for="cms-sem4">Semester 4 SGPA</label>
+                                        <input type="text" id="cms-sem4" placeholder="e.g. 9.25">
+                                    </div>
+                                </div>
+                                <div class="form-grid-4" style="margin-top: 15px;">
+                                    <div class="config-form-group">
+                                        <label for="cms-sem5">Semester 5 SGPA</label>
+                                        <input type="text" id="cms-sem5" placeholder="e.g. 9.14">
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label for="cms-sem6">Semester 6 SGPA</label>
+                                        <input type="text" id="cms-sem6" placeholder="e.g. 9.50">
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label for="cms-sem7">Semester 7 SGPA (e.g. Pending)</label>
+                                        <input type="text" id="cms-sem7" placeholder="e.g. Pending">
+                                    </div>
+                                    <div class="config-form-group">
+                                        <label for="cms-sem8">Semester 8 SGPA (e.g. Pending)</label>
+                                        <input type="text" id="cms-sem8" placeholder="e.g. Pending">
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+
+                    <!-- Floated Save Button -->
+                    <button class="btn-save-all-cms" id="btn-save-cms-changes">
+                        <i class="fas fa-cloud-upload-alt"></i> Save All Changes
+                    </button>
+                </div>
+
+                <!-- ── EDITOR MODAL FOR DYNAMIC ENTRIES ── -->
+                <div id="editor-modal"
+                    style="display:none; position:fixed; inset:0; background:rgba(6, 6, 12, 0.85); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); z-index:100000; align-items:center; justify-content:center; padding: 20px;">
+                    <div
+                        style="width: 100%; max-width: 550px; background: rgba(14, 14, 30, 0.95); border: 1px solid var(--border-color); border-radius: 16px; padding: 30px; box-shadow: 0 20px 60px rgba(0,0,0,0.5); text-align: left; position: relative;">
+                        <button id="btn-close-editor-modal"
+                            style="position:absolute; top:15px; right:15px; background:transparent; border:none; color:var(--text-secondary); cursor:pointer; font-size:18px;"><i
+                                class="fas fa-times"></i></button>
+                        <h2 id="editor-modal-title"
+                            style="font-size: 20px; font-weight: 700; margin-bottom: 20px; color:white;">Add New Item
+                        </h2>
+
+                        <form id="editor-modal-form" onsubmit="event.preventDefault();"
+                            style="display: flex; flex-direction: column; gap: 15px;">
+                            <div id="editor-modal-inputs" style="display: flex; flex-direction: column; gap: 15px;">
+                                <!-- Contextual inputs loaded dynamically -->
+                            </div>
+                            <button type="submit" class="btn-config-save" style="margin-top: 10px;">
+                                <i class="fas fa-check-circle"></i> Save Item to Memory
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- ==========================================================================
+       3. CLIENT JS LOGIC
+       ========================================================================== -->
+    <!-- type="module" integration for Firebase v10+ ES Modules -->
+    <script type="module">
+        import { auth, db } from "./js/firebase-config.js";
+        import { 
+            signInWithEmailAndPassword, 
+            signOut, 
+            onAuthStateChanged 
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-auth.js";
+        import { 
+            collection, 
+            doc, 
+            addDoc, 
+            getDocs, 
+            getDoc, 
+            setDoc, 
+            updateDoc, 
+            deleteDoc, 
+            query, 
+            orderBy, 
+            serverTimestamp,
+            onSnapshot,
+            limit
+        } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js";
+
+        // Modern modular portfolioDB object mimicking the legacy global dbManager
+        const portfolioDB = {
+            getMessages: async () => {
+                try {
+                    const q = query(collection(db, "messages"), orderBy("timestamp", "desc"));
+                    const snapshot = await getDocs(q);
+                    const messages = [];
+                    snapshot.forEach(docSnap => {
+                        const data = docSnap.data();
+                        let ts = new Date().toISOString();
+                        if (data.timestamp) {
+                            ts = data.timestamp.toDate ? data.timestamp.toDate().toISOString() : new Date(data.timestamp).toISOString();
+                        }
+                        messages.push({ id: docSnap.id, ...data, timestamp: ts });
+                    });
+                    return messages;
+                } catch (e) {
+                    console.error("Failed to load messages from Firestore:", e);
+                    // Fallback to local storage
+                    return JSON.parse(localStorage.getItem('portfolio_messages') || '[]');
+                }
+            },
+            getChatbotLeads: async () => {
+                try {
+                    const q = query(collection(db, "leads"), orderBy("timestamp", "desc"));
+                    const snapshot = await getDocs(q);
+                    const leads = [];
+                    snapshot.forEach(docSnap => {
+                        const data = docSnap.data();
+                        let ts = new Date().toISOString();
+                        if (data.timestamp) {
+                            ts = data.timestamp.toDate ? data.timestamp.toDate().toISOString() : new Date(data.timestamp).toISOString();
+                        }
+                        leads.push({ id: docSnap.id, ...data, timestamp: ts });
+                    });
+                    return leads;
+                } catch (e) {
+                    console.error("Failed to load chatbot leads from Firestore:", e);
+                    return JSON.parse(localStorage.getItem('portfolio_chatbot_leads') || '[]');
+                }
+            },
+            markMessageAsRead: async (id) => {
+                try {
+                    const docRef = doc(db, "messages", id);
+                    await updateDoc(docRef, { status: "read" });
+                } catch (e) {
+                    console.error("Failed to update message status:", e);
+                }
+            },
+            deleteMessage: async (id) => {
+                try {
+                    const docRef = doc(db, "messages", id);
+                    await deleteDoc(docRef);
+                } catch (e) {
+                    console.error("Failed to delete message document:", e);
+                }
+            },
+            getPortfolioData: async () => {
+                try {
+                    const docRef = doc(db, "content", "portfolio");
+                    const docSnap = await getDoc(docRef);
+                    if (docSnap.exists()) {
+                        return docSnap.data();
+                    }
+                } catch (e) {
+                    console.error("Failed to fetch portfolio content data:", e);
+                }
+                const localData = localStorage.getItem('portfolio_content_data');
+                return localData ? JSON.parse(localData) : null;
+            },
+            savePortfolioData: async (data) => {
+                try {
+                    const docRef = doc(db, "content", "portfolio");
+                    await setDoc(docRef, data);
+                } catch (e) {
+                    console.error("Failed to save portfolio content data:", e);
+                }
+            }
+        };
+
+        // UI Toast Notification Helper
+        function showToastNotification(message, type = 'success') {
+            const toast = document.createElement('div');
+            toast.className = `admin-notification-toast ${type}`;
+            toast.innerHTML = `<i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i> <span>${message}</span>`;
+            document.body.appendChild(toast);
+
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(10px)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3500);
+        }
+
+        // System Operation Logs Helper
+        function addSystemLog(text, level = 'info') {
+            const container = document.getElementById('system-logs-container');
+            if (!container) return;
+            const log = document.createElement('div');
+            log.className = 'log-item';
+            log.innerHTML = `
+                <div class="log-indicator ${level}"></div>
+                <div class="log-content">
+                    <div class="log-text">${escapeHtml(text)}</div>
+                    <div class="log-time">Just now</div>
+                </div>
+            `;
+            container.prepend(log);
+        }
+
+        // HTML Sanitization utility
+        function escapeHtml(unsafe) {
+            if (!unsafe) return '';
+            return unsafe
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#039;");
+        }
+
+        // Listen for Authentication State
+        onAuthStateChanged(auth, async (user) => {
+            if (user) {
+                // Admin Authenticated
+                const adminUser = {
+                    email: user.email,
+                    name: user.displayName || 'Bhupesh Indurkar',
+                    photo: user.photoURL || "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23667eea'><circle cx='12' cy='12' r='12' fill='%23667eea'/><circle cx='12' cy='8' r='4' fill='%23ffffff'/><path d='M12 14c-4 0-6 2-6 3.5V19h12v-1.5c0-1.5-2-3.5-6-3.5z' fill='%23ffffff'/></svg>"
+                };
+                initializeDashboard(adminUser);
+            } else {
+                // Lock Console, Show Auth Gate
+                document.getElementById('auth-gate-container').style.display = 'flex';
+                document.getElementById('admin-dashboard-container').style.display = 'none';
+            }
+        });
+
+        // Login Handler
+        document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('admin-email').value.trim();
+            const password = document.getElementById('admin-password').value;
+            const errorBanner = document.getElementById('auth-error-banner');
+            const errorMsg = document.getElementById('auth-error-msg');
+            const submitBtn = document.getElementById('btn-admin-signin');
+            
+            errorBanner.style.display = 'none';
+            submitBtn.disabled = true;
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Authenticating...';
+
+            try {
+                const userCredential = await signInWithEmailAndPassword(auth, email, password);
+                showToastNotification('Access Granted! Welcome back Admin.', 'success');
+            } catch (err) {
+                console.error("Sign In Error:", err);
+                errorMsg.textContent = `Access Denied: ${err.message}`;
+                errorBanner.style.display = 'flex';
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalBtnText;
+            }
+        });
+
+        // Logout Handler
+        document.getElementById('btn-console-logout').addEventListener('click', async () => {
+            try {
+                await signOut(auth);
+                showToastNotification('Logged out successfully. Console Locked.', 'info');
+            } catch (e) {
+                console.error("Logout Error:", e);
+                showToastNotification('Failed to logout cleanly.', 'error');
+            }
+        });
+
+        // Add Project to Cloud Handler
+        document.getElementById('firebase-add-project-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const saveBtn = document.getElementById('btn-cloud-save-project');
+            const originalText = saveBtn.innerHTML;
+
+            saveBtn.disabled = true;
+            saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving to Cloud...';
+
+            const title = document.getElementById('proj-cloud-title').value.trim();
+            const description = document.getElementById('proj-cloud-desc').value.trim();
+            const tech = document.getElementById('proj-cloud-tech').value.trim();
+            const link = document.getElementById('proj-cloud-link').value.trim();
+
+            try {
+                await addDoc(collection(db, "projects"), {
+                    title: title,
+                    description: description,
+                    techStack: tech.split(',').map(s => s.trim()).filter(Boolean),
+                    link: link,
+                    timestamp: serverTimestamp()
+                });
+
+                showToastNotification('Project saved successfully to Firebase!', 'success');
+                addSystemLog(`Cloud Project Added: ${title}`, 'success');
+                document.getElementById('firebase-add-project-form').reset();
+            } catch (error) {
+                console.error("Failed to save project:", error);
+                showToastNotification('Save failed: ' + error.message, 'error');
+            } finally {
+                saveBtn.disabled = false;
+                saveBtn.innerHTML = originalText;
+            }
+        });
+
+        // ── LIVE CHATBOT MONITOR LOGIC & REAL-TIME STATE ──
+        let activeChatEmail = null;
+        let chatbotMessagesList = [];
+        let chatListenerUnsubscribe = null;
+
+        function playChatNotificationSound() {
+            try {
+                const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                
+                // Beep 1
+                const osc1 = audioCtx.createOscillator();
+                const gain1 = audioCtx.createGain();
+                osc1.connect(gain1);
+                gain1.connect(audioCtx.destination);
+                osc1.type = 'sine';
+                osc1.frequency.setValueAtTime(587.33, audioCtx.currentTime); // D5
+                gain1.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                gain1.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.15);
+                osc1.start(audioCtx.currentTime);
+                osc1.stop(audioCtx.currentTime + 0.15);
+
+                // Beep 2
+                setTimeout(() => {
+                    const osc2 = audioCtx.createOscillator();
+                    const gain2 = audioCtx.createGain();
+                    osc2.connect(gain2);
+                    gain2.connect(audioCtx.destination);
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(880.00, audioCtx.currentTime); // A5
+                    gain2.gain.setValueAtTime(0.1, audioCtx.currentTime);
+                    gain2.gain.exponentialRampToValueAtTime(0.01, audioCtx.currentTime + 0.3);
+                    osc2.start(audioCtx.currentTime);
+                    osc2.stop(audioCtx.currentTime + 0.3);
+                }, 100);
+            } catch (e) {
+                console.warn("Could not play synthesized chat notification sound:", e);
+            }
+        }
+
+        function startChatbotMessagesListener() {
+            if (chatListenerUnsubscribe) {
+                chatListenerUnsubscribe();
+            }
+
+            const q = query(collection(db, "chatbot_messages"), orderBy("timestamp", "asc"));
+            chatListenerUnsubscribe = onSnapshot(q, (snapshot) => {
+                const newMessages = [];
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    let ts = new Date().toISOString();
+                    if (data.timestamp) {
+                        ts = data.timestamp.toDate ? data.timestamp.toDate().toISOString() : new Date(data.timestamp).toISOString();
+                    }
+                    newMessages.push({ id: docSnap.id, ...data, timestamp: ts });
+                });
+
+                const prevLen = chatbotMessagesList.length;
+                chatbotMessagesList = newMessages;
+
+                if (newMessages.length > prevLen && prevLen > 0) {
+                    const lastMsg = newMessages[newMessages.length - 1];
+                    if (lastMsg.sender === 'user') {
+                        playChatNotificationSound();
+                        const notifDot = document.getElementById('chat-notif-dot');
+                        const activeTab = document.querySelector('.sidebar-menu .menu-item.active');
+                        if (notifDot && (!activeTab || activeTab.getAttribute('data-tab') !== 'livechat')) {
+                            notifDot.style.display = 'block';
+                        }
+                    }
+                }
+
+                renderChatSessions();
+                renderActiveConversation();
+            }, (err) => {
+                console.error("Live chatbot listener error:", err);
+            });
+        }
+
+        function renderChatSessions() {
+            const listContainer = document.getElementById('chat-sessions-list');
+            if (!listContainer) return;
+
+            const sessionsMap = {};
+            chatbotMessagesList.forEach(m => {
+                const email = m.email || 'anonymous@visitor.com';
+                if (!sessionsMap[email]) {
+                    sessionsMap[email] = {
+                        name: m.name || 'Anonymous',
+                        email: email,
+                        messages: [],
+                        lastTimestamp: m.timestamp
+                    };
+                }
+                sessionsMap[email].messages.push(m);
+                if (new Date(m.timestamp) > new Date(sessionsMap[email].lastTimestamp)) {
+                    sessionsMap[email].lastTimestamp = m.timestamp;
+                }
+            });
+
+            const sessions = Object.values(sessionsMap).sort((a, b) => new Date(b.lastTimestamp) - new Date(a.lastTimestamp));
+
+            listContainer.innerHTML = '';
+            if (sessions.length === 0) {
+                listContainer.innerHTML = '<div style="text-align: center; color: var(--text-muted); margin-top: 40px; font-size: 13px;">No active chat sessions.</div>';
+                return;
+            }
+
+            sessions.forEach(sess => {
+                const item = document.createElement('div');
+                const isActive = activeChatEmail === sess.email;
+                const lastMsg = sess.messages[sess.messages.length - 1];
+                const lastText = lastMsg ? lastMsg.text : '';
+                const timeText = lastMsg ? new Date(sess.lastTimestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
+
+                item.className = `chat-session-item ${isActive ? 'active' : ''}`;
+                item.style.cssText = `
+                    padding: 12px 15px;
+                    border-radius: 12px;
+                    background: ${isActive ? 'rgba(139, 92, 246, 0.12)' : 'rgba(255, 255, 255, 0.02)'};
+                    border: 1px solid ${isActive ? 'rgba(139, 92, 246, 0.3)' : 'var(--border-color)'};
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    margin-bottom: 8px;
+                `;
+
+                item.addEventListener('mouseenter', () => {
+                    if (!isActive) {
+                        item.style.background = 'rgba(255, 255, 255, 0.05)';
+                        item.style.borderColor = 'rgba(255,255,255,0.1)';
+                    }
+                });
+                item.addEventListener('mouseleave', () => {
+                    if (!isActive) {
+                        item.style.background = 'rgba(255, 255, 255, 0.02)';
+                        item.style.borderColor = 'var(--border-color)';
+                    }
+                });
+
+                item.addEventListener('click', () => {
+                    activeChatEmail = sess.email;
+                    const notifDot = document.getElementById('chat-notif-dot');
+                    if (notifDot) notifDot.style.display = 'none';
+
+                    renderChatSessions();
+                    renderActiveConversation();
+                });
+
+                item.innerHTML = `
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+                        <strong style="color:white; font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:180px;">${escapeHtml(sess.name)}</strong>
+                        <span style="font-size:10px; color:var(--text-secondary);">${timeText}</span>
+                    </div>
+                    <div style="font-size:11px; color:var(--text-muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; margin-bottom:4px;">${escapeHtml(sess.email)}</div>
+                    <div style="font-size:12px; color:var(--text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; font-style: ${lastMsg && lastMsg.sender === 'bot' ? 'italic' : 'normal'}">${lastMsg && lastMsg.sender === 'bot' ? 'Bot: ' : ''}${escapeHtml(lastText)}</div>
+                `;
+
+                listContainer.appendChild(item);
+            });
+        }
+
+        function renderActiveConversation() {
+            const container = document.getElementById('chat-monitor-messages');
+            const nameHeader = document.getElementById('chat-active-name');
+            const emailHeader = document.getElementById('chat-active-email');
+            const statusPill = document.getElementById('chat-live-status-pill');
+
+            if (!container) return;
+
+            if (!activeChatEmail) {
+                nameHeader.textContent = 'Select a Conversation';
+                emailHeader.textContent = 'Choose a visitor from the left to view live chat history';
+                statusPill.style.display = 'none';
+                container.innerHTML = `
+                    <div style="text-align: center; color: var(--text-muted); margin-top: 80px;">
+                        <i class="fas fa-comments" style="font-size: 40px; color: rgba(255,255,255,0.05); margin-bottom: 15px; display: block;"></i>
+                        Waiting for live visitor message log...
+                    </div>
+                `;
+                return;
+            }
+
+            const activeMsgs = chatbotMessagesList.filter(m => (m.email || 'anonymous@visitor.com') === activeChatEmail);
+            const visitorName = activeMsgs.length > 0 ? activeMsgs[0].name : 'Visitor';
+
+            nameHeader.textContent = visitorName;
+            emailHeader.textContent = activeChatEmail;
+            statusPill.style.display = 'inline-block';
+
+            container.innerHTML = '';
+            if (activeMsgs.length === 0) {
+                container.innerHTML = '<div style="text-align: center; color: var(--text-muted); margin-top: 80px;">No messages in this conversation.</div>';
+                return;
+            }
+
+            activeMsgs.forEach(m => {
+                const bubbleRow = document.createElement('div');
+                const isBot = m.sender === 'bot';
+                const timeText = new Date(m.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+
+                bubbleRow.style.cssText = `
+                    display: flex;
+                    flex-direction: column;
+                    align-items: ${isBot ? 'flex-start' : 'flex-end'};
+                    margin-bottom: 15px;
+                    width: 100%;
+                `;
+
+                const bubble = document.createElement('div');
+                bubble.style.cssText = `
+                    max-width: 70%;
+                    padding: 10px 14px;
+                    border-radius: 14px;
+                    font-size: 13.5px;
+                    line-height: 1.45;
+                    word-wrap: break-word;
+                    background: ${isBot ? 'rgba(255,255,255,0.06)' : 'linear-gradient(135deg, var(--primary), var(--neon-purple))'};
+                    color: white;
+                    border: 1px solid ${isBot ? 'var(--border-color)' : 'rgba(139, 92, 246, 0.2)'};
+                    border-bottom-left-radius: ${isBot ? '3px' : '14px'};
+                    border-bottom-right-radius: ${isBot ? '14px' : '3px'};
+                `;
+                bubble.innerHTML = m.text;
+
+                const timeLbl = document.createElement('span');
+                timeLbl.style.cssText = `
+                    font-size: 10px;
+                    color: var(--text-muted);
+                    margin-top: 4px;
+                    padding: 0 4px;
+                `;
+                timeLbl.textContent = `${isBot ? 'AI Assistant' : 'Visitor'} • ${timeText}`;
+
+                bubbleRow.appendChild(bubble);
+                bubbleRow.appendChild(timeLbl);
+                container.appendChild(bubbleRow);
+            });
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        // ── REAL-TIME DATABASE LISTENERS FOR MESSAGES & LEADS ──
+        let messagesListenerUnsubscribe = null;
+        let leadsListenerUnsubscribe = null;
+
+        function startRealtimeDatabaseListeners() {
+            // 1. Messages Real-Time Listener
+            if (messagesListenerUnsubscribe) messagesListenerUnsubscribe();
+            const mq = query(collection(db, "messages"), orderBy("timestamp", "desc"));
+            messagesListenerUnsubscribe = onSnapshot(mq, (snapshot) => {
+                const messages = [];
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    let ts = new Date().toISOString();
+                    if (data.timestamp) {
+                        ts = data.timestamp.toDate ? data.timestamp.toDate().toISOString() : new Date(data.timestamp).toISOString();
+                    }
+                    messages.push({ id: docSnap.id, ...data, timestamp: ts });
+                });
+                dbMessages = messages;
+                
+                // Re-render UI
+                renderMetrics();
+                renderMessagesTable();
+                renderSvgChart();
+            }, (err) => {
+                console.error("Live messages listener error:", err);
+            });
+
+            // 2. Leads Real-Time Listener
+            if (leadsListenerUnsubscribe) leadsListenerUnsubscribe();
+            const lq = query(collection(db, "leads"), orderBy("timestamp", "desc"));
+            leadsListenerUnsubscribe = onSnapshot(lq, (snapshot) => {
+                const leads = [];
+                snapshot.forEach(docSnap => {
+                    const data = docSnap.data();
+                    let ts = new Date().toISOString();
+                    if (data.timestamp) {
+                        ts = data.timestamp.toDate ? data.timestamp.toDate().toISOString() : new Date(data.timestamp).toISOString();
+                    }
+                    leads.push({ id: docSnap.id, ...data, timestamp: ts });
+                });
+                dbLeads = leads;
+
+                // Re-render UI
+                renderMetrics();
+                renderLeadsTable();
+                renderSvgChart();
+            }, (err) => {
+                console.error("Live leads listener error:", err);
+            });
+        }
+
+        // Main Dashboard Initialization Routine
+        let dbMessages = [];
+        let dbLeads = [];
+
+        async function initializeDashboard(adminUser) {
+            document.getElementById('auth-gate-container').style.display = 'none';
+            document.getElementById('admin-dashboard-container').style.display = 'block';
+
+            document.getElementById('admin-display-name').textContent = adminUser.name;
+            document.getElementById('admin-display-email').textContent = adminUser.email;
+            if (adminUser.photo) {
+                document.getElementById('admin-avatar-img').src = adminUser.photo;
+            }
+
+            const dbBadge = document.getElementById('db-mode-badge');
+            dbBadge.className = 'mode-badge cloud';
+            dbBadge.innerHTML = '<i class="fas fa-cloud"></i> Firebase Cloud Connected';
+
+            // Show active connection keys
+            document.getElementById('cfg-apiKey').value = auth.config?.apiKey || '🔒 Connected';
+            document.getElementById('cfg-projectId').value = db.type === 'firestore' ? 'bhupesh-portfolio-cace7' : 'bhupesh-portfolio-cace7';
+            document.getElementById('cfg-authDomain').value = 'bhupesh-portfolio-cace7.firebaseapp.com';
+            document.getElementById('cfg-storageBucket').value = 'bhupesh-portfolio-cace7.firebasestorage.app';
+            document.getElementById('cfg-appId').value = '🔒 Connected';
+
+            startRealtimeDatabaseListeners();
+            startChatbotMessagesListener();
+            await loadCmsPortfolioContent();
+        }
+
+        // Fetch Data and Update View
+        async function fetchAndRenderData() {
+            try {
+                dbMessages = await portfolioDB.getMessages();
+                dbLeads = await portfolioDB.getChatbotLeads();
+
+                renderMetrics();
+                renderMessagesTable();
+                renderLeadsTable();
+                renderSvgChart();
+            } catch (err) {
+                console.error('Failed to load portfolio database records:', err);
+            }
+        }
+
+        // Render stats boxes
+        function renderMetrics() {
+            const totalMessages = dbMessages.length;
+            const unreadMessages = dbMessages.filter(m => m.status === 'unread').length;
+            const totalLeads = dbLeads.length;
+
+            document.getElementById('metric-total-messages').textContent = totalMessages;
+            document.getElementById('metric-unread-messages').textContent = unreadMessages;
+            document.getElementById('metric-total-leads').textContent = totalLeads;
+        }
+
+        // Render messages table
+        function renderMessagesTable(filter = 'all', searchQuery = '') {
+            const tbody = document.getElementById('messages-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            let filtered = [...dbMessages];
+
+            if (filter === 'unread') {
+                filtered = filtered.filter(m => m.status === 'unread');
+            } else if (filter === 'read') {
+                filtered = filtered.filter(m => m.status === 'read');
+            }
+
+            if (searchQuery) {
+                const q = searchQuery.toLowerCase();
+                filtered = filtered.filter(m => 
+                    m.name.toLowerCase().includes(q) || 
+                    m.email.toLowerCase().includes(q) || 
+                    m.subject.toLowerCase().includes(q) || 
+                    m.message.toLowerCase().includes(q)
+                );
+            }
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="5">
+                            <div class="table-empty-state">
+                                <i class="fas fa-folder-open"></i>
+                                <p>No messages match your current filter query.</p>
+                            </div>
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            filtered.forEach(msg => {
+                const tr = document.createElement('tr');
+                if (msg.status === 'unread') {
+                    tr.classList.add('unread-row');
+                }
+
+                const dateString = new Date(msg.timestamp).toLocaleString('en-IN', {
+                    dateStyle: 'medium',
+                    timeStyle: 'short'
+                });
+
+                tr.innerHTML = `
+                    <td>
+                        <div><strong>${escapeHtml(msg.name)}</strong></div>
+                        <div style="font-size:11.5px; color:var(--text-secondary);">${escapeHtml(msg.email)}</div>
+                    </td>
+                    <td>
+                        <div style="font-size:13px; font-weight:600; margin-bottom:4px;">${escapeHtml(msg.subject)}</div>
+                        <div style="font-size:12.5px; color:var(--text-secondary); max-width: 450px; white-space: pre-wrap;">${escapeHtml(msg.message)}</div>
+                    </td>
+                    <td style="color:var(--text-secondary); font-size:12.5px;">${dateString}</td>
+                    <td>
+                        <span class="${msg.status === 'unread' ? 'badge-unread' : 'badge-read'}">${msg.status}</span>
+                    </td>
+                    <td>
+                        <div class="action-buttons">
+                            ${msg.status === 'unread' ? `
+                            <button class="btn-action read" onclick="window.markMessageRead('${msg.id}')" title="Mark as Read">
+                                <i class="fas fa-check"></i>
+                            </button>` : ''}
+                            <a href="mailto:${msg.email}?subject=Re: ${encodeURIComponent(msg.subject)}" class="btn-action reply" title="Reply via Email">
+                                <i class="fas fa-reply"></i>
+                            </a>
+                            <button class="btn-action delete" onclick="window.deleteMessage('${msg.id}')" title="Delete Message">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Render chatbot leads table
+        function renderLeadsTable(searchQuery = '') {
+            const tbody = document.getElementById('leads-table-body');
+            if (!tbody) return;
+            tbody.innerHTML = '';
+
+            let filtered = [...dbLeads];
+
+            if (searchQuery) {
+                const q = searchQuery.toLowerCase();
+                filtered = filtered.filter(l => 
+                    l.name.toLowerCase().includes(q) || 
+                    l.email.toLowerCase().includes(q)
+                );
+            }
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="4">
+                            <div class="table-empty-state">
+                                <i class="fas fa-users-slash"></i>
+                                <p>No chatbot leads logged at the moment.</p>
+                            </div>
+                        </td>
+                    </tr>`;
+                return;
+            }
+
+            filtered.forEach(lead => {
+                const tr = document.createElement('tr');
+                const dateString = new Date(lead.timestamp).toLocaleString('en-IN', {
+                    dateStyle: 'medium',
+                    timeStyle: 'short'
+                });
+
+                tr.innerHTML = `
+                    <td><strong>${escapeHtml(lead.name)}</strong></td>
+                    <td><a href="mailto:${lead.email}" style="color:var(--primary); text-decoration:none;">${escapeHtml(lead.email)}</a></td>
+                    <td style="color:var(--text-secondary); font-size:12.5px;">${dateString}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <a href="mailto:${lead.email}?subject=Connecting from Bhupesh's Portfolio" class="btn-action reply" title="Email Lead">
+                                <i class="fas fa-envelope"></i>
+                            </a>
+                            <button class="btn-action delete" onclick="window.deleteLead('${lead.id}')" title="Delete Lead">
+                                <i class="fas fa-trash-alt"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Render SVG Line Chart
+        function renderSvgChart() {
+            const container = document.getElementById('chart-container');
+            if (!container) return;
+            container.innerHTML = '';
+
+            const days = [];
+            const counts = [];
+            for (let i = 6; i >= 0; i--) {
+                const date = new Date();
+                date.setDate(date.getDate() - i);
+                days.push(date.toLocaleDateString('en-IN', { weekday: 'short' }));
+
+                const dayStart = new Date(date.setHours(0,0,0,0)).getTime();
+                const dayEnd = new Date(date.setHours(23,59,59,999)).getTime();
+
+                const msgsCount = dbMessages.filter(m => {
+                    const t = new Date(m.timestamp).getTime();
+                    return t >= dayStart && t <= dayEnd;
+                }).length;
+
+                const leadsCount = dbLeads.filter(l => {
+                    const t = new Date(l.timestamp).getTime();
+                    return t >= dayStart && t <= dayEnd;
+                }).length;
+
+                counts.push(msgsCount + leadsCount);
+            }
+
+            const maxVal = Math.max(...counts, 5);
+            const width = container.clientWidth || 800;
+            const height = 220;
+            const padding = 35;
+            const chartHeight = height - padding * 2;
+            const chartWidth = width - padding * 2;
+
+            const points = [];
+            counts.forEach((val, idx) => {
+                const x = padding + (idx * (chartWidth / (counts.length - 1)));
+                const y = height - padding - ((val / maxVal) * chartHeight);
+                points.push({ x, y, val });
+            });
+
+            const linePath = points.map((p, i) => `${i === 0 ? 'M' : 'L'} ${p.x} ${p.y}`).join(' ');
+            const areaPath = `${linePath} L ${points[points.length-1].x} ${height - padding} L ${points[0].x} ${height - padding} Z`;
+
+            let gridLines = '';
+            for (let i = 0; i <= 4; i++) {
+                const y = padding + (i * (chartHeight / 4));
+                gridLines += `<line x1="${padding}" y1="${y}" x2="${width - padding}" y2="${y}" class="grid-line" />`;
+            }
+
+            let xLabels = '';
+            points.forEach((p, idx) => {
+                xLabels += `<text x="${p.x}" y="${height - 12}" fill="var(--text-secondary)" font-size="11" text-anchor="middle">${days[idx]}</text>`;
+            });
+
+            let dots = '';
+            points.forEach(p => {
+                dots += `
+                    <circle cx="${p.x}" cy="${p.y}" class="graph-dot" />
+                    <text x="${p.x}" y="${p.y - 12}" fill="white" font-size="10.5" font-weight="600" text-anchor="middle">${p.val}</text>
+                `;
+            });
+
+            const svg = `
+                <svg viewBox="0 0 ${width} ${height}" class="graph-svg" width="100%" height="100%">
+                    <defs>
+                        <linearGradient id="chart-gradient" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="var(--accent-cyan)" />
+                            <stop offset="100%" stop-color="var(--primary)" />
+                        </linearGradient>
+                        <linearGradient id="area-gradient" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="var(--primary)" stop-opacity="0.25" />
+                            <stop offset="100%" stop-color="var(--primary)" stop-opacity="0.0" />
+                        </linearGradient>
+                    </defs>
+                    ${gridLines}
+                    <path d="${areaPath}" class="graph-area" />
+                    <path d="${linePath}" class="graph-line" />
+                    ${xLabels}
+                    ${dots}
+                </svg>
+            `;
+
+            container.innerHTML = svg;
+        }
+
+        // Expose table actions globally so HTML onclick triggers work
+        window.markMessageRead = async function (id) {
+            await portfolioDB.markMessageAsRead(id);
+            addSystemLog(`Message status read: ${id}`, 'info');
+            showToastNotification('Message marked as read.', 'success');
+            await fetchAndRenderData();
+        };
+
+        window.deleteMessage = async function (id) {
+            if (confirm('Are you sure you want to permanently delete this message record?')) {
+                await portfolioDB.deleteMessage(id);
+                addSystemLog(`Message purged: ${id}`, 'warning');
+                showToastNotification('Message deleted successfully.', 'success');
+                await fetchAndRenderData();
+            }
+        };
+
+        window.deleteLead = async function (id) {
+            if (confirm('Are you sure you want to permanently delete this chatbot lead?')) {
+                try {
+                    const docRef = doc(db, "leads", id);
+                    await deleteDoc(docRef);
+                    addSystemLog(`Chatbot lead purged: ${id}`, 'warning');
+                    showToastNotification('Lead deleted successfully.', 'success');
+                } catch (e) {
+                    console.error("Failed to delete lead:", e);
+                    showToastNotification('Failed to delete lead.', 'error');
+                }
+            }
+        };
+
+        // Tab panels switching
+        const menuItems = document.querySelectorAll('.sidebar-menu .menu-item');
+        const tabPanels = document.querySelectorAll('.dashboard-tab-panel');
+
+        menuItems.forEach(item => {
+            item.addEventListener('click', () => {
+                const tabName = item.getAttribute('data-tab');
+
+                if (tabName === 'livechat') {
+                    const notifDot = document.getElementById('chat-notif-dot');
+                    if (notifDot) notifDot.style.display = 'none';
+                }
+
+                menuItems.forEach(i => i.classList.remove('active'));
+                tabPanels.forEach(p => p.classList.remove('active'));
+
+                item.classList.add('active');
+                document.getElementById(`tab-${tabName}`).classList.add('active');
+
+                const titleText = item.querySelector('span').textContent;
+                document.getElementById('viewport-title').textContent = titleText;
+                document.getElementById('viewport-subtitle').textContent = `Manage and view ${titleText.toLowerCase()} records`;
+
+                fetchAndRenderData();
+            });
+        });
+
+        // Filter and Search
+        const filterButtons = document.querySelectorAll('.filter-controls .btn-filter');
+        filterButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+                const query = document.getElementById('search-messages').value;
+                renderMessagesTable(filter, query);
+            });
+        });
+
+        document.getElementById('search-messages').addEventListener('input', (e) => {
+            const activeFilterBtn = document.querySelector('.filter-controls .btn-filter.active');
+            const filter = activeFilterBtn ? activeFilterBtn.getAttribute('data-filter') : 'all';
+            renderMessagesTable(filter, e.target.value);
+        });
+
+        document.getElementById('search-leads').addEventListener('input', (e) => {
+            renderLeadsTable(e.target.value);
+        });
+
+        // Portfolio CMS Operations
+        let cmsPortfolioContent = null;
+        let currentEditType = null;
+        let currentEditId = null;
+
+        async function loadCmsPortfolioContent() {
+            try {
+                cmsPortfolioContent = await portfolioDB.getPortfolioData();
+                if (!cmsPortfolioContent) {
+                    cmsPortfolioContent = {
+                        profile: { name: 'Bhupesh Indurkar', specialty: 'Full Stack Development', heroDesc: '', resumeUrl: '', socials: {} },
+                        skills: [],
+                        projects: [],
+                        certifications: [],
+                        internships: [],
+                        education: {
+                            college: 'TGPCET, Nagpur',
+                            degree: 'B.Tech in Information Technology',
+                            currentCgpa: '9.50',
+                            semesters: '6/8',
+                            averageSgpa: '8.59',
+                            semestersList: {
+                                sem1: '7.75',
+                                sem2: '8.19',
+                                sem3: '7.75',
+                                sem4: '9.25',
+                                sem5: '9.14',
+                                sem6: '9.50',
+                                sem7: 'Pending',
+                                sem8: 'Pending'
+                            }
+                        }
+                    };
+                }
+                if (!cmsPortfolioContent.education) {
+                    cmsPortfolioContent.education = {
+                        college: 'TGPCET, Nagpur',
+                        degree: 'B.Tech in Information Technology',
+                        currentCgpa: '9.50',
+                        semesters: '6/8',
+                        averageSgpa: '8.59',
+                        semestersList: {
+                            sem1: '7.75',
+                            sem2: '8.19',
+                            sem3: '7.75',
+                            sem4: '9.25',
+                            sem5: '9.14',
+                            sem6: '9.50',
+                            sem7: 'Pending',
+                            sem8: 'Pending'
+                        }
+                    };
+                }
+                populateCmsForms();
+                renderCmsTables();
+            } catch (e) {
+                console.error('[PortfolioCMS] Failed loading profile data:', e);
+            }
+        }
+
+        function populateCmsForms() {
+            if (!cmsPortfolioContent || !cmsPortfolioContent.profile) return;
+            const p = cmsPortfolioContent.profile;
+            document.getElementById('cms-name').value = p.name || '';
+            document.getElementById('cms-specialty').value = p.specialty || '';
+            document.getElementById('cms-sidebar-icon').value = p.sidebarLogoIcon || '';
+            document.getElementById('cms-sidebar-logo').value = p.sidebarLogoText || '';
+            document.getElementById('cms-sidebar-subtitle').value = p.sidebarSubtitle || '';
+            document.getElementById('cms-availability').value = p.availability || '';
+            document.getElementById('cms-resume-url').value = p.resumeUrl || '';
+            document.getElementById('cms-hero-desc').value = p.heroDesc || '';
+
+            if (p.socials) {
+                document.getElementById('cms-github').value = p.socials.github || '';
+                document.getElementById('cms-linkedin').value = p.socials.linkedin || '';
+                document.getElementById('cms-youtube').value = p.socials.youtube || '';
+                document.getElementById('cms-instagram').value = p.socials.instagram || '';
+            }
+
+            const edu = cmsPortfolioContent.education || {};
+            document.getElementById('cms-edu-college').value = edu.college || '';
+            document.getElementById('cms-edu-degree').value = edu.degree || '';
+            document.getElementById('cms-edu-cgpa').value = edu.currentCgpa || '';
+            document.getElementById('cms-edu-semesters').value = edu.semesters || '';
+            document.getElementById('cms-edu-average').value = edu.averageSgpa || '';
+
+            const semList = edu.semestersList || {};
+            document.getElementById('cms-sem1').value = semList.sem1 || '';
+            document.getElementById('cms-sem2').value = semList.sem2 || '';
+            document.getElementById('cms-sem3').value = semList.sem3 || '';
+            document.getElementById('cms-sem4').value = semList.sem4 || '';
+            document.getElementById('cms-sem5').value = semList.sem5 || '';
+            document.getElementById('cms-sem6').value = semList.sem6 || '';
+            document.getElementById('cms-sem7').value = semList.sem7 || '';
+            document.getElementById('cms-sem8').value = semList.sem8 || '';
+        }
+
+        function renderCmsTables() {
+            if (!cmsPortfolioContent) return;
+
+            // 1. Render Skills
+            const skillsBody = document.getElementById('cms-skills-table-body');
+            if (skillsBody) {
+                skillsBody.innerHTML = '';
+                if (cmsPortfolioContent.skills.length === 0) {
+                    skillsBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No technical skills defined yet.</td></tr>';
+                } else {
+                    cmsPortfolioContent.skills.forEach(skill => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><strong>${escapeHtml(skill.name)}</strong></td>
+                            <td><span class="badge-tech" style="background:rgba(102, 126, 234, 0.12); color:#a5b4fc; border:1px solid rgba(165,180,252,0.2);">${escapeHtml(skill.category)}</span></td>
+                            <td>
+                                <div style="display:flex; align-items:center; gap:10px;">
+                                    <div style="flex-grow:1; background:rgba(255,255,255,0.05); height:6px; border-radius:3px; overflow:hidden;">
+                                        <div style="width:${skill.percentage}; height:100%; background:var(--primary);"></div>
+                                    </div>
+                                    <span style="font-size:12px; font-weight:600;">${skill.percentage}</span>
+                                </div>
+                            </td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action reply" onclick="window.openCmsItemEditor('skill', '${skill.id}')" title="Edit Skill"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action delete" onclick="window.deleteCmsItem('skill', '${skill.id}')" title="Delete Skill"><i class="fas fa-trash-alt"></i></button>
+                                </div>
+                            </td>
+                        `;
+                        skillsBody.appendChild(tr);
+                    });
+                }
+            }
+
+            // 2. Render Projects
+            const projBody = document.getElementById('cms-projects-table-body');
+            if (projBody) {
+                projBody.innerHTML = '';
+                if (cmsPortfolioContent.projects.length === 0) {
+                    projBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No projects added yet.</td></tr>';
+                } else {
+                    cmsPortfolioContent.projects.forEach(proj => {
+                        const tr = document.createElement('tr');
+                        const techBadges = proj.badges.map(b => `<span class="badge-tech">${escapeHtml(b)}</span>`).join(' ');
+                        tr.innerHTML = `
+                            <td>
+                                <div style="display:flex; align-items:center; gap:12px;">
+                                    <img src="${proj.image}" style="width:50px; height:35px; border-radius:4px; object-fit:cover; border:1px solid rgba(255,255,255,0.1);">
+                                    <div>
+                                        <div style="font-weight:600; font-size:13.5px;">${escapeHtml(proj.title)}</div>
+                                        <div style="font-size:11px; color:var(--text-secondary);">${escapeHtml(proj.catTag)}</div>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>
+                                <div style="font-size:11px; color:var(--accent-cyan); margin-bottom:4px; text-transform:uppercase; font-weight:600;">Filter: ${escapeHtml(proj.category)}</div>
+                                <div style="display:flex; flex-wrap:wrap; gap:3px;">${techBadges}</div>
+                            </td>
+                            <td style="font-size:12.5px; color:var(--text-secondary); max-width:250px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(proj.shortDesc)}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action reply" onclick="window.openCmsItemEditor('project', '${proj.id}')" title="Edit Project"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action delete" onclick="window.deleteCmsItem('project', '${proj.id}')" title="Delete Project"><i class="fas fa-trash-alt"></i></button>
+                                </div>
+                            </td>
+                        `;
+                        projBody.appendChild(tr);
+                    });
+                }
+            }
+
+            // 3. Render Certifications
+            const certBody = document.getElementById('cms-certs-table-body');
+            if (certBody) {
+                certBody.innerHTML = '';
+                if (cmsPortfolioContent.certifications.length === 0) {
+                    certBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No certifications defined.</td></tr>';
+                } else {
+                    cmsPortfolioContent.certifications.forEach(cert => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><strong>${escapeHtml(cert.title)}</strong></td>
+                            <td><div style="font-size:12.5px; font-weight:500;"><i class="fas fa-university" style="margin-right:5px; color:var(--primary);"></i>${escapeHtml(cert.organization)}</div></td>
+                            <td style="font-size:12.5px; color:var(--text-secondary); max-width:250px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(cert.desc)}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action reply" onclick="window.openCmsItemEditor('certification', '${cert.id}')" title="Edit Cert"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action delete" onclick="window.deleteCmsItem('certification', '${cert.id}')" title="Delete Cert"><i class="fas fa-trash-alt"></i></button>
+                                </div>
+                            </td>
+                        `;
+                        certBody.appendChild(tr);
+                    });
+                }
+            }
+
+            // 4. Render Internships
+            const internBody = document.getElementById('cms-interns-table-body');
+            if (internBody) {
+                internBody.innerHTML = '';
+                if (cmsPortfolioContent.internships.length === 0) {
+                    internBody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No internships defined.</td></tr>';
+                } else {
+                    cmsPortfolioContent.internships.forEach(intern => {
+                        const tr = document.createElement('tr');
+                        tr.innerHTML = `
+                            <td><strong>${escapeHtml(intern.title)}</strong></td>
+                            <td><div style="font-size:12.5px; font-weight:500;"><i class="fas fa-building" style="margin-right:5px; color:var(--accent-cyan);"></i>${escapeHtml(intern.organization)}</div></td>
+                            <td style="font-size:12.5px; color:var(--text-secondary); max-width:250px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${escapeHtml(intern.desc)}</td>
+                            <td>
+                                <div class="action-buttons">
+                                    <button class="btn-action reply" onclick="window.openCmsItemEditor('internship', '${intern.id}')" title="Edit Internship"><i class="fas fa-edit"></i></button>
+                                    <button class="btn-action delete" onclick="window.deleteCmsItem('internship', '${intern.id}')" title="Delete Internship"><i class="fas fa-trash-alt"></i></button>
+                                </div>
+                            </td>
+                        `;
+                        internBody.appendChild(tr);
+                    });
+                }
+            }
+
+                const modal = document.getElementById('editor-modal');
+                const titleEl = document.getElementById('editor-modal-title');
+                const inputsContainer = document.getElementById('editor-modal-inputs');
+                inputsContainer.innerHTML = '';
+
+                let activeItem = null;
+                if (id) {
+                    const list = type === 'skill' ? cmsPortfolioContent.skills :
+                        type === 'project' ? cmsPortfolioContent.projects :
+                            type === 'certification' ? cmsPortfolioContent.certifications :
+                                cmsPortfolioContent.internships;
+                    activeItem = list.find(item => item.id === id);
+                    titleEl.textContent = `Edit Technical ${type.charAt(0).toUpperCase() + type.slice(1)}`;
+                } else {
+                    titleEl.textContent = `Add New ${type.charAt(0).toUpperCase() + type.slice(1)}`;
+                }
+
+                // Render dynamic inputs based on type
+                if (type === 'skill') {
+                    const nameVal = activeItem ? activeItem.name : '';
+                    const catVal = activeItem ? activeItem.category : 'Languages';
+                    const percentVal = activeItem ? activeItem.percentage : '80%';
+
+                    inputsContainer.innerHTML = `
+                        <div class="config-form-group">
+                            <label>Skill Name</label>
+                            <input type="text" id="edit-skill-name" required placeholder="e.g. Spring Boot" value="${escapeHtml(nameVal)}">
+                        </div>
+                        <div class="config-form-group">
+                            <label>Category</label>
+                            <select id="edit-skill-category" class="editor-select">
+                                <option value="Languages" ${catVal === 'Languages' ? 'selected' : ''}>Languages</option>
+                                <option value="Frameworks" ${catVal === 'Frameworks' ? 'selected' : ''}>Frameworks</option>
+                                <option value="Tools & DBs" ${catVal === 'Tools & DBs' ? 'selected' : ''}>Tools &amp; DBs</option>
+                            </select>
+                        </div>
+                        <div class="config-form-group">
+                            <label>Proficiency Percentage (include % symbol)</label>
+                            <input type="text" id="edit-skill-percent" required placeholder="e.g. 85%" value="${escapeHtml(percentVal)}">
+                        </div>
+                    `;
+                } else if (type === 'project') {
+                    const tVal = activeItem ? activeItem.title : '';
+                    const catVal = activeItem ? activeItem.category : 'web';
+                    const tagVal = activeItem ? activeItem.catTag : 'Full Stack';
+                    const imgVal = activeItem ? activeItem.image : 'assets/images/project-thumbs/default.png';
+                    const shortVal = activeItem ? activeItem.shortDesc : '';
+                    const fullVal = activeItem ? activeItem.fullDesc : '';
+                    const ghVal = activeItem ? activeItem.github : 'https://github.com/bhupeshindurkar';
+                    const demoVal = activeItem ? activeItem.demo : '#';
+                    const badgesVal = activeItem ? activeItem.badges.join(', ') : 'Java, Spring Boot';
+
+                    inputsContainer.innerHTML = `
+                        <div class="form-grid-2" style="margin-bottom:0;">
+                            <div class="config-form-group">
+                                <label>Project Title</label>
+                                <input type="text" id="edit-proj-title" required placeholder="e.g. Task Manager" value="${escapeHtml(tVal)}">
+                            </div>
+                            <div class="config-form-group">
+                                <label>Sub-Title Category Tag</label>
+                                <input type="text" id="edit-proj-tag" required placeholder="e.g. Job Portal" value="${escapeHtml(tagVal)}">
+                            </div>
+                        </div>
+                        <div class="form-grid-2" style="margin-bottom:0;">
+                            <div class="config-form-group">
+                                <label>Filter Category (space separated)</label>
+                                <input type="text" id="edit-proj-cat" required placeholder="e.g. java web" value="${escapeHtml(catVal)}">
+                            </div>
+                            <div class="config-form-group">
+                                <label>Thumbnail Image URL</label>
+                                <input type="text" id="edit-proj-image" required placeholder="assets/images/project-thumbs/..." value="${escapeHtml(imgVal)}">
+                            </div>
+                        </div>
+                        <div class="form-grid-2" style="margin-bottom:0;">
+                            <div class="config-form-group">
+                                <label>GitHub Repository Link</label>
+                                <input type="url" id="edit-proj-github" required placeholder="https://github.com/..." value="${escapeHtml(ghVal)}">
+                            </div>
+                            <div class="config-form-group">
+                                <label>Live Deployment Link (# if none)</label>
+                                <input type="text" id="edit-proj-demo" required placeholder="https://..." value="${escapeHtml(demoVal)}">
+                            </div>
+                        </div>
+                        <div class="config-form-group">
+                            <label>Tech Badges List (comma separated values)</label>
+                            <input type="text" id="edit-proj-badges" required placeholder="React, Spring Boot, MySQL" value="${escapeHtml(badgesVal)}">
+                        </div>
+                        <div class="config-form-group">
+                            <label>Short Description (displays in grid card)</label>
+                            <input type="text" id="edit-proj-short" required placeholder="Short brief of project" value="${escapeHtml(shortVal)}">
+                        </div>
+                        <div class="config-form-group">
+                            <label>Detailed Description (displays in details popup modal)</label>
+                            <textarea id="edit-proj-full" rows="3" required placeholder="Full technical explanation...">${escapeHtml(fullVal)}</textarea>
+                        </div>
+                    `;
+                } else if (type === 'certification' || type === 'internship') {
+                    const tVal = activeItem ? activeItem.title : '';
+                    const orgVal = activeItem ? activeItem.organization : '';
+                    const descVal = activeItem ? activeItem.desc : '';
+                    const fileVal = activeItem ? activeItem.fileUrl : 'assets/certificates/default.jpg';
+
+                    inputsContainer.innerHTML = `
+                        <div class="config-form-group">
+                            <label>${type === 'certification' ? 'Certification Title' : 'Job Title'}</label>
+                            <input type="text" id="edit-cred-title" required placeholder="e.g. AICTE Internship Certificate" value="${escapeHtml(tVal)}">
+                        </div>
+                        <div class="config-form-group">
+                            <label>${type === 'certification' ? 'Issuing Organization' : 'Employer & Tenure'}</label>
+                            <input type="text" id="edit-cred-org" required placeholder="e.g. IIT Kharagpur / Govt of India" value="${escapeHtml(orgVal)}">
+                        </div>
+                        <div class="config-form-group">
+                            <label>Credential/Certificate URL (Image or PDF)</label>
+                            <input type="text" id="edit-cred-file" required placeholder="assets/certificates/..." value="${escapeHtml(fileVal)}">
+                        </div>
+                        <div class="config-form-group">
+                            <label>Brief Description &amp; Responsibilities</label>
+                            <textarea id="edit-cred-desc" rows="3" required placeholder="Detail the achievements/tasks completed">${escapeHtml(descVal)}</textarea>
+                        </div>
+                    `;
+                }
+
+                modal.style.display = 'flex';
+            };
+
+            // Modal Close Handler
+            document.getElementById('btn-close-editor-modal').addEventListener('click', () => {
+                document.getElementById('editor-modal').style.display = 'none';
+            });
+
+            // Modal Save Handler
+            document.getElementById('editor-modal-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const type = currentEditType;
+                const id = currentEditId;
+
+                const list = type === 'skill' ? cmsPortfolioContent.skills :
+                    type === 'project' ? cmsPortfolioContent.projects :
+                        type === 'certification' ? cmsPortfolioContent.certifications :
+                            cmsPortfolioContent.internships;
+
+                let itemObj = {};
+                if (id) {
+                    itemObj = list.find(x => x.id === id);
+                } else {
+                    itemObj = {};
+                    itemObj.id = `${type}_${Date.now()}`;
+                }
+
+                // Gather inputs
+                if (type === 'skill') {
+                    itemObj.name = document.getElementById('edit-skill-name').value.trim();
+                    itemObj.category = document.getElementById('edit-skill-category').value;
+                    itemObj.percentage = document.getElementById('edit-skill-percent').value.trim();
+                } else if (type === 'project') {
+                    itemObj.title = document.getElementById('edit-proj-title').value.trim();
+                    itemObj.category = document.getElementById('edit-proj-cat').value.trim();
+                    itemObj.catTag = document.getElementById('edit-proj-tag').value.trim();
+                    itemObj.image = document.getElementById('edit-proj-image').value.trim();
+                    itemObj.github = document.getElementById('edit-proj-github').value.trim();
+                    itemObj.demo = document.getElementById('edit-proj-demo').value.trim();
+                    itemObj.shortDesc = document.getElementById('edit-proj-short').value.trim();
+                    itemObj.fullDesc = document.getElementById('edit-proj-full').value.trim();
+
+                    const badgesText = document.getElementById('edit-proj-badges').value;
+                    itemObj.badges = badgesText.split(',').map(s => s.trim()).filter(Boolean);
+                } else if (type === 'certification' || type === 'internship') {
+                    itemObj.title = document.getElementById('edit-cred-title').value.trim();
+                    itemObj.organization = document.getElementById('edit-cred-org').value.trim();
+                    itemObj.fileUrl = document.getElementById('edit-cred-file').value.trim();
+                    itemObj.desc = document.getElementById('edit-cred-desc').value.trim();
+                }
+
+                if (!id) {
+                    list.push(itemObj);
+                    addSystemLog(`Added new dynamic entry to ${type}: ${itemObj.title || itemObj.name}`, 'info');
+                } else {
+                    addSystemLog(`Modified dynamic entry in ${type}: ${itemObj.title || itemObj.name}`, 'info');
+                }
+
+                // Close and render
+                document.getElementById('editor-modal').style.display = 'none';
+                renderCmsTables();
+                autoSaveCmsData('saved');
+            });
+
+            // Delete Dynamic Entries handler
+            window.deleteCmsItem = function (type, id) {
+                if (!confirm(`Are you sure you want to permanently delete this ${type} item?`)) return;
+
+                if (type === 'skill') {
+                    cmsPortfolioContent.skills = cmsPortfolioContent.skills.filter(x => x.id !== id);
+                } else if (type === 'project') {
+                    cmsPortfolioContent.projects = cmsPortfolioContent.projects.filter(x => x.id !== id);
+                } else if (type === 'certification') {
+                    cmsPortfolioContent.certifications = cmsPortfolioContent.certifications.filter(x => x.id !== id);
+                } else if (type === 'internship') {
+                    cmsPortfolioContent.internships = cmsPortfolioContent.internships.filter(x => x.id !== id);
+                }
+
+                addSystemLog(`Deleted ${type} entry ID ${id}.`, 'warning');
+                renderCmsTables();
+                autoSaveCmsData('deleted');
+            };
+
+            async function autoSaveCmsData(actionType = 'updated') {
+                try {
+                    await portfolioDB.savePortfolioData(cmsPortfolioContent);
+                    addSystemLog(`Portfolio CMS: item ${actionType} and synchronized.`, 'success');
+                    showToastNotification(`Item ${actionType} and live on website!`, 'success');
+                } catch (e) {
+                    console.error('[PortfolioCMS] Auto-save failed:', e);
+                    showToastNotification('Failed to auto-save to cloud.', 'error');
+                }
+            }
+
+            // Save Master Changes to local & Firebase database
+            document.getElementById('btn-save-cms-changes').addEventListener('click', async () => {
+                const saveBtn = document.getElementById('btn-save-cms-changes');
+                const originalText = saveBtn.innerHTML;
+
+                saveBtn.disabled = true;
+                saveBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Saving...';
+
+                try {
+                    // Update Profile structure values
+                    cmsPortfolioContent.profile = {
+                        name: document.getElementById('cms-name').value.trim(),
+                        specialty: document.getElementById('cms-specialty').value.trim(),
+                        sidebarLogoIcon: document.getElementById('cms-sidebar-icon').value.trim(),
+                        sidebarLogoText: document.getElementById('cms-sidebar-logo').value.trim(),
+                        sidebarSubtitle: document.getElementById('cms-sidebar-subtitle').value.trim(),
+                        availability: document.getElementById('cms-availability').value.trim(),
+                        resumeUrl: document.getElementById('cms-resume-url').value.trim(),
+                        heroDesc: document.getElementById('cms-hero-desc').value.trim(),
+                        socials: {
+                            github: document.getElementById('cms-github').value.trim(),
+                            linkedin: document.getElementById('cms-linkedin').value.trim(),
+                            youtube: document.getElementById('cms-youtube').value.trim(),
+                            instagram: document.getElementById('cms-instagram').value.trim()
+                        }
+                    };
+
+                    // Update Education structure values
+                    cmsPortfolioContent.education = {
+                        college: document.getElementById('cms-edu-college').value.trim(),
+                        degree: document.getElementById('cms-edu-degree').value.trim(),
+                        currentCgpa: document.getElementById('cms-edu-cgpa').value.trim(),
+                        semesters: document.getElementById('cms-edu-semesters').value.trim(),
+                        averageSgpa: document.getElementById('cms-edu-average').value.trim(),
+                        semestersList: {
+                            sem1: document.getElementById('cms-sem1').value.trim(),
+                            sem2: document.getElementById('cms-sem2').value.trim(),
+                            sem3: document.getElementById('cms-sem3').value.trim(),
+                            sem4: document.getElementById('cms-sem4').value.trim(),
+                            sem5: document.getElementById('cms-sem5').value.trim(),
+                            sem6: document.getElementById('cms-sem6').value.trim(),
+                            sem7: document.getElementById('cms-sem7').value.trim(),
+                            sem8: document.getElementById('cms-sem8').value.trim()
+                        }
+                    };
+
+                    // Send payload to DB Managers
+                    await portfolioDB.savePortfolioData(cmsPortfolioContent);
+
+                    addSystemLog('Portfolio CMS configurations updated & synced.', 'success');
+                    showToastNotification('Portfolio CMS updated successfully!', 'success');
+                } catch (e) {
+                    console.error('[PortfolioCMS] Master save failed:', e);
+                    showToastNotification('Failed to save portfolio content.', 'error');
+                } finally {
+                    saveBtn.disabled = false;
+                    saveBtn.innerHTML = originalText;
+                }
+            });
+
+            // ── CMS SUBTAB PANEL SWITCHING ──
+            const subtabs = document.querySelectorAll('.btn-subtab');
+            const subpanels = document.querySelectorAll('.cms-section-panel');
+
+            subtabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    subtabs.forEach(t => t.classList.remove('active'));
+                    subpanels.forEach(p => p.classList.remove('active'));
+
+                    tab.classList.add('active');
+                    const activePanelId = `panel-${tab.getAttribute('data-subpanel')}`;
+                    document.getElementById(activePanelId).classList.add('active');
+                });
+            });
+
+            // Seeder Function for Demo Data
+            const seedBtn = document.getElementById('btn-seed-data');
+            if (seedBtn) {
+                seedBtn.addEventListener('click', async () => {
+                    if (!confirm('Are you sure you want to seed 8 sample messages & chatbot leads into Firestore? This will populate the 7-day activity graph.')) return;
+                    
+                    seedBtn.disabled = true;
+                    seedBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Seeding...';
+
+                    try {
+                        const { collection, addDoc } = await import("https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore.js");
+                        
+                        const now = new Date();
+                        const sampleMessages = [
+                            { name: 'John Doe', email: 'john@example.com', subject: 'Project Collaboration', message: 'Hey Bhupesh, love your portfolio! Let\'s collaborate on a Java Spring Boot project.', status: 'unread', offsetDays: 1 },
+                            { name: 'Jane Smith', email: 'jane@design.co', subject: 'UI/UX Design Offer', message: 'Your dark glassmorphism dashboard looks premium. Do you have availability for frontend contract work?', status: 'read', offsetDays: 3 },
+                            { name: 'Rohan Sharma', email: 'rohan.s@techcorp.in', subject: 'Interview Invitation', message: 'We reviewed your resume. We\'d like to schedule a technical round for the Java Backend position.', status: 'unread', offsetDays: 5 }
+                        ];
+
+                        const sampleLeads = [
+                            { name: 'Amit Verma', email: 'amit@gmail.com', offsetDays: 0 },
+                            { name: 'Sarah Connor', email: 'sarah.c@sky.net', offsetDays: 1 },
+                            { name: 'David Miller', email: 'david@miller.dev', offsetDays: 2 },
+                            { name: 'Priya Patel', email: 'priya@startup.co', offsetDays: 4 },
+                            { name: 'Chris Evans', email: 'chris@marvel.com', offsetDays: 6 }
+                        ];
+
+                        // Seed Messages
+                        for (const msg of sampleMessages) {
+                            const date = new Date();
+                            date.setDate(now.getDate() - msg.offsetDays);
+                            await addDoc(collection(db, 'messages'), {
+                                name: msg.name,
+                                email: msg.email,
+                                subject: msg.subject,
+                                message: msg.message,
+                                status: msg.status,
+                                timestamp: date.toISOString()
+                            });
+                        }
+
+                        // Seed Leads
+                        for (const lead of sampleLeads) {
+                            const date = new Date();
+                            date.setDate(now.getDate() - lead.offsetDays);
+                            await addDoc(collection(db, 'leads'), {
+                                name: lead.name,
+                                email: lead.email,
+                                timestamp: date.toISOString()
+                            });
+                        }
+
+                        addSystemLog('Seeded 8 database logs successfully.', 'success');
+                        showToastNotification('Sample data seeded successfully!', 'success');
+                        await fetchAndRenderData();
+                    } catch (e) {
+                        console.error('Failed to seed demo database entries:', e);
+                        showToastNotification('Failed to seed sample data.', 'error');
+                    } finally {
+                        seedBtn.disabled = false;
+                        seedBtn.innerHTML = '<i class="fas fa-magic"></i> Seed Demo Data';
+                    }
+                });
+            }
+
+    </script>
+</body>
+</html>

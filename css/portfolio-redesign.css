@@ -381,9 +381,18 @@ body {
 .hero-grid {
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
+    grid-template-areas: "left right";
     gap: 2rem;
     align-items: center;
     min-height: 80vh;
+}
+
+.hero-left {
+    grid-area: left;
+}
+
+.hero-right {
+    grid-area: right;
 }
 
 .hero-left .greeting {
@@ -1710,7 +1719,11 @@ textarea.form-control-modern {
     }
     
     .hero-grid {
+        display: grid;
         grid-template-columns: 1fr;
+        grid-template-areas: 
+            "right"
+            "left";
         text-align: center;
         gap: 3rem;
         padding-top: 2rem;
