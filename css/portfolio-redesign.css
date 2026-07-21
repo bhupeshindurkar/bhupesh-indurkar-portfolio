@@ -1719,14 +1719,22 @@ textarea.form-control-modern {
     }
     
     .hero-grid {
-        display: grid;
-        grid-template-columns: 1fr;
-        grid-template-areas: 
-            "right"
-            "left";
+        display: flex;
+        flex-direction: column;
         text-align: center;
-        gap: 3rem;
-        padding-top: 2rem;
+        gap: 2.5rem;
+        padding-top: 1.5rem;
+    }
+    
+    .hero-right {
+        order: 1;
+        margin-bottom: 0.5rem;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .hero-left {
+        order: 2;
     }
     
     .hero-left .desc {
@@ -1742,7 +1750,12 @@ textarea.form-control-modern {
     }
     
     .floating-exp-card {
-        right: 0;
+        position: relative;
+        bottom: auto;
+        right: auto;
+        margin-top: -22px;
+        z-index: 10;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(102, 126, 234, 0.25);
     }
     
     .about-layout {
@@ -1790,9 +1803,11 @@ textarea.form-control-modern {
         height: 220px;
     }
     .floating-exp-card {
-        bottom: 0;
-        right: 0;
-        padding: 0.6rem 1rem;
+        position: relative;
+        bottom: auto;
+        right: auto;
+        margin-top: -18px;
+        padding: 0.5rem 1rem;
     }
     .floating-exp-card .num {
         font-size: 1.6rem;
