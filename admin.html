@@ -1794,8 +1794,13 @@
                     });
                 }
             }
+        }
 
-                const modal = document.getElementById('editor-modal');
+        window.openCmsItemEditor = function (type, id) {
+            currentEditType = type;
+            currentEditId = id;
+
+            const modal = document.getElementById('editor-modal');
                 const titleEl = document.getElementById('editor-modal-title');
                 const inputsContainer = document.getElementById('editor-modal-inputs');
                 inputsContainer.innerHTML = '';
