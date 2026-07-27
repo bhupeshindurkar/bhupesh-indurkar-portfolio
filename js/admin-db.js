@@ -137,7 +137,11 @@
                     const docRef = doc(dbInstance, "content", "portfolio");
                     const docSnap = await getDoc(docRef);
                     if (docSnap.exists()) {
-                        return docSnap.data();
+                        const cloudData = docSnap.data();
+                        try {
+                            localStorage.setItem(DB_KEYS.PORTFOLIO_CONTENT, JSON.stringify(cloudData));
+                        } catch (err) {}
+                        return cloudData;
                     }
                 } catch (e) {
                     console.error("Failed to fetch portfolio content data from Firestore:", e);
