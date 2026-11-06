@@ -29,31 +29,90 @@
 <body>
 
   <!-- ==========================================================================
-       CINEMA FLASH INTRO SCREEN
+       CINEMA FLASH INTRO SCREEN (ULTRA-PROFESSIONAL TECH REDESIGN)
        ========================================================================== -->
   <div id="flash-intro-overlay">
-    <video class="flash-bg-video" autoplay muted loop playsinline>
-      <source src="assets/new_portfolio.mp4" type="video/mp4" />
-      <source src="assets/intro-video.mp4" type="video/mp4" />
-    </video>
-    <div class="flash-video-vignette"></div>
+    <!-- Ambient cyber spotlights inside splash -->
+    <div class="splash-ambient-glow"></div>
+    <div class="splash-ambient-glow-2"></div>
+    <div class="splash-grid-lines"></div>
 
-    <div class="flash-modal-card">
-      <div class="flash-avatar-pulse">
-        <i class="fas fa-terminal"></i>
+    <!-- Top Bar with status & skip button -->
+    <div class="splash-topbar">
+      <div class="splash-sys-status">
+        <span class="splash-status-dot"></span>
+        <span class="splash-status-txt">CORE SYSTEM INITIALIZATION // v2.6</span>
       </div>
-      <div class="flash-tagline">PORTFOLIO INITIALIZATION</div>
-      <h2 class="flash-hero-name">BHUPESH INDURKAR</h2>
-      <p class="flash-hero-role">Software Developer &amp; Full-Stack Engineer</p>
-
-      <div class="flash-progress-track">
-        <div class="flash-progress-bar" id="flash-progress"></div>
-      </div>
-      <div class="flash-status-text" id="flash-status">Booting system kernel...</div>
-
-      <button id="skip-flash-btn" class="btn-skip-flash">
-        Skip Intro <span style="opacity: 0.6; font-size: 0.75rem; margin-left: 4px;">[Esc]</span>
+      <button id="skip-flash-btn" class="splash-skip-btn">
+        <span>Skip Intro</span>
+        <kbd>Esc</kbd>
       </button>
+    </div>
+
+    <!-- Main Splash Container -->
+    <div class="splash-stage">
+      
+      <!-- Video Showcase Monitor Frame -->
+      <div class="splash-video-frame">
+        <div class="splash-frame-header">
+          <div class="frame-dots">
+            <span class="dot-red"></span>
+            <span class="dot-yellow"></span>
+            <span class="dot-green"></span>
+          </div>
+          <div class="frame-title">
+            <i class="fas fa-lock" style="font-size: 10px; opacity: 0.6;"></i>
+            bhupesh-indurkar.dev // preview
+          </div>
+          <div class="frame-tag">LIVE DEMO</div>
+        </div>
+        <div class="splash-video-wrapper">
+          <video id="splashVideo" class="splash-real-video" autoplay muted loop playsinline>
+            <source src="assets/new_portfolio.mp4" type="video/mp4" />
+            <source src="assets/intro-video.mp4" type="video/mp4" />
+          </video>
+          <div class="splash-video-glass-glare"></div>
+        </div>
+      </div>
+
+      <!-- Tech Identity & Diagnostic Progress Card -->
+      <div class="splash-info-card">
+        <div class="splash-badge-row">
+          <span class="splash-dev-badge">FULL-STACK ENGINEER</span>
+          <span class="splash-loc-badge"><i class="fas fa-map-marker-alt"></i> NAGPUR, IN</span>
+        </div>
+
+        <h1 class="splash-name-title">
+          BHUPESH INDURKAR
+        </h1>
+        <p class="splash-sub-role">
+          Crafting Scalable Backends, Fluid UI &amp; Modern Web Systems
+        </p>
+
+        <!-- Live Terminal Stream Logs -->
+        <div class="splash-terminal-logs" id="splashTerminal">
+          <div class="log-line">&gt; Connecting to Firebase Cloud Mesh...</div>
+          <div class="log-line">&gt; Loading 10+ Production Repositories...</div>
+          <div class="log-line">&gt; Compiling React, Node.js &amp; Python runtime...</div>
+        </div>
+
+        <!-- Progress Track & Percentage -->
+        <div class="splash-loader-section">
+          <div class="splash-loader-meta">
+            <span id="flash-status" class="splash-status-msg">Booting system kernel...</span>
+            <span id="splashPercent" class="splash-percent-num">0%</span>
+          </div>
+          <div class="splash-track">
+            <div class="splash-bar" id="flash-progress"></div>
+          </div>
+        </div>
+
+        <!-- Enter Action Button -->
+        <button id="enterPortalBtn" class="splash-enter-btn">
+          Enter Portfolio <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+
     </div>
   </div>
 

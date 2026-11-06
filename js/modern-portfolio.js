@@ -25,7 +25,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const flashOverlay = document.getElementById('flash-intro-overlay');
   const flashProgress = document.getElementById('flash-progress');
   const flashStatus = document.getElementById('flash-status');
+  const splashPercent = document.getElementById('splashPercent');
+  const splashTerminal = document.getElementById('splashTerminal');
   const skipBtn = document.getElementById('skip-flash-btn');
+  const enterPortalBtn = document.getElementById('enterPortalBtn');
 
   let flashDone = false;
   const dismissFlash = () => {
@@ -38,39 +41,50 @@ document.addEventListener('DOMContentLoaded', () => {
   if (flashOverlay) {
     document.body.style.overflow = 'hidden';
     let progress = 0;
-    const statuses = [
-      'Booting system kernel...',
-      'Initializing Neural Mesh...',
-      'Loading full-stack modules...',
-      'Connecting to Firebase DB...',
-      'Welcome to Bhupesh.dev'
+    const terminalLogs = [
+      '> Initializing React 18, Node.js & Python runtime...',
+      '> Synchronizing Firebase Cloud NoSQL instance...',
+      '> Validated 8x Verified Certifications (NPTEL, AICTE)...',
+      '> Compiling 10+ Production Repositories...',
+      '> Systems Online & Verified. Welcome to Bhupesh.dev'
     ];
-    let statusIdx = 0;
+    let logIndex = 0;
 
     const interval = setInterval(() => {
-      progress += Math.floor(Math.random() * 15) + 10;
+      progress += Math.floor(Math.random() * 14) + 8;
       if (progress > 100) progress = 100;
       
       if (flashProgress) flashProgress.style.width = `${progress}%`;
-      
-      const newIdx = Math.floor((progress / 100) * (statuses.length - 1));
-      if (newIdx !== statusIdx && statuses[newIdx]) {
-        statusIdx = newIdx;
-        if (flashStatus) flashStatus.textContent = statuses[statusIdx];
+      if (splashPercent) splashPercent.textContent = `${progress}%`;
+
+      const targetLogIdx = Math.floor((progress / 100) * (terminalLogs.length - 1));
+      if (targetLogIdx > logIndex && terminalLogs[targetLogIdx]) {
+        logIndex = targetLogIdx;
+        if (flashStatus) flashStatus.textContent = terminalLogs[logIndex].replace(/^>\s*/, '');
+        if (splashTerminal) {
+          const logDiv = document.createElement('div');
+          logDiv.className = 'log-line';
+          logDiv.textContent = terminalLogs[logIndex];
+          splashTerminal.appendChild(logDiv);
+          splashTerminal.scrollTop = splashTerminal.scrollHeight;
+        }
       }
 
       if (progress >= 100) {
         clearInterval(interval);
-        setTimeout(dismissFlash, 400);
+        if (enterPortalBtn) {
+          enterPortalBtn.style.boxShadow = '0 0 35px rgba(6, 182, 212, 0.8)';
+          enterPortalBtn.innerHTML = 'Enter Portfolio Now <i class="fas fa-check-circle" style="color:#10b981;"></i>';
+        }
+        setTimeout(dismissFlash, 800);
       }
-    }, 180);
+    }, 160);
 
-    if (skipBtn) {
-      skipBtn.addEventListener('click', dismissFlash);
-    }
+    if (skipBtn) skipBtn.addEventListener('click', dismissFlash);
+    if (enterPortalBtn) enterPortalBtn.addEventListener('click', dismissFlash);
 
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') dismissFlash();
+      if (e.key === 'Escape' || e.key === 'Enter') dismissFlash();
     });
   }
 
@@ -439,3 +453,4 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
 });
+

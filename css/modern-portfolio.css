@@ -1453,120 +1453,89 @@ body {
 }
 
 /* ==========================================================================
-   CINEMA FLASH INTRO SCREEN
+   CINEMA FLASH INTRO SCREEN (ULTRA-PROFESSIONAL TECH REDESIGN)
    ========================================================================== */
 #flash-intro-overlay {
   position: fixed;
   inset: 0;
-  background: #05060a;
+  background: #040509;
   z-index: 99999;
   display: flex;
-  align-items: center;
-  justify-content: center;
-  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 2rem 2.5rem;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1), visibility 0.8s;
   overflow: hidden;
 }
 #flash-intro-overlay.dismissed {
   opacity: 0;
+  transform: scale(1.05);
   visibility: hidden;
   pointer-events: none;
 }
 
-.flash-bg-video {
+.splash-ambient-glow {
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  opacity: 0.3;
-  filter: blur(8px) contrast(1.2);
+  top: -100px;
+  left: 25%;
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.18) 0%, rgba(99, 102, 241, 0) 70%);
+  filter: blur(100px);
+  pointer-events: none;
 }
-.flash-video-vignette {
+.splash-ambient-glow-2 {
+  position: absolute;
+  bottom: -100px;
+  right: 20%;
+  width: 650px;
+  height: 650px;
+  background: radial-gradient(circle, rgba(139, 92, 246, 0.15) 0%, rgba(6, 182, 212, 0) 70%);
+  filter: blur(110px);
+  pointer-events: none;
+}
+.splash-grid-lines {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at center, rgba(5, 6, 10, 0.6) 0%, rgba(5, 6, 10, 0.98) 80%);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.02) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(255, 255, 255, 0.02) 1px, transparent 1px);
+  background-size: 50px 50px;
+  pointer-events: none;
 }
 
-.flash-modal-card {
+/* Top Bar */
+.splash-topbar {
   position: relative;
   z-index: 10;
-  width: 90%;
-  max-width: 460px;
-  background: rgba(14, 17, 28, 0.85);
-  backdrop-filter: blur(25px);
-  -webkit-backdrop-filter: blur(25px);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 28px;
-  padding: 40px 32px;
-  text-align: center;
-  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 40px rgba(99, 102, 241, 0.25);
-  animation: cardEntrance 0.8s cubic-bezier(0.16, 1, 0.3, 1);
-}
-@keyframes cardEntrance {
-  from { opacity: 0; transform: scale(0.92) translateY(20px); }
-  to { opacity: 1; transform: scale(1) translateY(0); }
-}
-
-.flash-avatar-pulse {
-  width: 76px;
-  height: 76px;
-  border-radius: 50%;
-  background: var(--gradient-primary);
-  margin: 0 auto 20px auto;
   display: flex;
   align-items: center;
-  justify-content: center;
-  font-size: 2rem;
-  color: #fff;
-  box-shadow: 0 0 30px rgba(6, 182, 212, 0.6);
-  position: relative;
-}
-.flash-tagline {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  color: var(--accent-cyan);
-  margin-bottom: 6px;
-}
-.flash-hero-name {
-  font-family: 'Plus Jakarta Sans', sans-serif;
-  font-size: 1.8rem;
-  font-weight: 800;
-  color: #fff;
-  letter-spacing: -0.02em;
-  margin-bottom: 4px;
-}
-.flash-hero-role {
-  font-size: 0.95rem;
-  color: var(--text-muted);
-  margin-bottom: 24px;
-}
-
-.flash-progress-track {
+  justify-content: space-between;
   width: 100%;
-  height: 6px;
-  background: rgba(255, 255, 255, 0.08);
-  border-radius: var(--radius-full);
-  overflow: hidden;
-  margin-bottom: 12px;
+  max-width: 1200px;
+  margin: 0 auto;
 }
-.flash-progress-bar {
-  height: 100%;
-  width: 0%;
-  background: var(--gradient-primary);
-  border-radius: var(--radius-full);
-  transition: width 0.2s ease;
-  box-shadow: 0 0 10px var(--accent-cyan);
-}
-.flash-status-text {
-  font-size: 0.8rem;
-  color: var(--text-dim);
+.splash-sys-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-family: 'JetBrains Mono', monospace;
-  margin-bottom: 20px;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+  letter-spacing: 0.08em;
 }
-.btn-skip-flash {
-  padding: 8px 24px;
+.splash-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+  animation: pulseDot 1.8s infinite;
+}
+.splash-skip-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px;
   border-radius: var(--radius-full);
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -1576,8 +1545,247 @@ body {
   cursor: pointer;
   transition: all var(--transition-fast);
 }
-.btn-skip-flash:hover {
-  background: rgba(255, 255, 255, 0.14);
+.splash-skip-btn kbd {
+  background: rgba(0, 0, 0, 0.4);
+  padding: 2px 6px;
+  border-radius: 4px;
+  font-size: 0.7rem;
+  font-family: inherit;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+.splash-skip-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+  border-color: rgba(99, 102, 241, 0.4);
+  transform: translateY(-1px);
+}
+
+/* Main Stage */
+.splash-stage {
+  position: relative;
+  z-index: 10;
+  max-width: 1200px;
+  margin: auto;
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+/* Video Showcase Device Monitor */
+.splash-video-frame {
+  background: rgba(14, 18, 30, 0.85);
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8), 0 0 45px rgba(6, 182, 212, 0.25);
+  overflow: hidden;
+  position: relative;
+}
+.splash-frame-header {
+  padding: 10px 16px;
+  background: rgba(8, 10, 18, 0.95);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.frame-dots {
+  display: flex;
+  gap: 6px;
+}
+.frame-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+.dot-red { background: #ef4444; }
+.dot-yellow { background: #f59e0b; }
+.dot-green { background: #10b981; }
+
+.frame-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.frame-tag {
+  font-size: 0.65rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: var(--radius-full);
+  background: rgba(6, 182, 212, 0.15);
+  color: var(--accent-cyan);
+  border: 1px solid rgba(6, 182, 212, 0.3);
+}
+
+.splash-video-wrapper {
+  position: relative;
+  width: 100%;
+  height: 380px;
+  background: #000;
+  overflow: hidden;
+}
+.splash-real-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+.splash-video-glass-glare {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.05) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+/* Info & Diagnostics Card */
+.splash-info-card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.2rem;
+}
+.splash-badge-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.splash-dev-badge {
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  background: rgba(99, 102, 241, 0.15);
+  border: 1px solid rgba(99, 102, 241, 0.3);
+  color: var(--accent-indigo);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+.splash-loc-badge {
+  font-size: 0.75rem;
+  color: var(--text-dim);
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.splash-name-title {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-size: clamp(2rem, 3.2vw, 2.8rem);
+  font-weight: 800;
+  color: #fff;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+}
+.splash-sub-role {
+  color: var(--text-muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+/* Diagnostics Terminal */
+.splash-terminal-logs {
+  background: rgba(8, 10, 18, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.78rem;
+  color: var(--accent-cyan);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.log-line {
+  opacity: 0.85;
+}
+
+/* Progress Track */
+.splash-loader-section {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 0.4rem;
+}
+.splash-loader-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+}
+.splash-status-msg {
+  color: var(--text-dim);
+  font-family: 'JetBrains Mono', monospace;
+}
+.splash-percent-num {
+  color: var(--accent-cyan);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 700;
+}
+.splash-track {
+  width: 100%;
+  height: 6px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: var(--radius-full);
+  overflow: hidden;
+}
+.splash-bar {
+  height: 100%;
+  width: 0%;
+  background: var(--gradient-primary);
+  border-radius: var(--radius-full);
+  box-shadow: 0 0 12px var(--accent-cyan);
+  transition: width 0.15s ease;
+}
+
+/* Enter Button */
+.splash-enter-btn {
+  padding: 12px 24px;
+  border-radius: var(--radius-full);
+  background: var(--gradient-primary);
+  border: none;
+  color: #fff;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 0 25px rgba(99, 102, 241, 0.4);
+  transition: all var(--transition-fast);
+  margin-top: 0.5rem;
+}
+.splash-enter-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 35px rgba(99, 102, 241, 0.7);
+}
+
+@media (max-width: 900px) {
+  #flash-intro-overlay {
+    padding: 1.5rem;
+  }
+  .splash-stage {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+    text-align: center;
+  }
+  .splash-video-frame {
+    max-height: 250px;
+  }
+  .splash-video-wrapper {
+    height: 210px;
+  }
+  .splash-info-card {
+    align-items: center;
+  }
+  .splash-terminal-logs {
+    display: none;
+  }
 }
 
 /* ==========================================================================
@@ -2037,3 +2245,4 @@ body {
     display: none;
   }
 }
+
