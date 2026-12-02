@@ -51,34 +51,27 @@ document.addEventListener('DOMContentLoaded', () => {
     let logIndex = 0;
 
     const interval = setInterval(() => {
-      progress += Math.floor(Math.random() * 14) + 8;
+      progress += Math.floor(Math.random() * 15) + 9;
       if (progress > 100) progress = 100;
       
       if (flashProgress) flashProgress.style.width = `${progress}%`;
-      if (splashPercent) splashPercent.textContent = `${progress}%`;
+      if (splashPercent) splashPercent.textContent = progress < 10 ? `0${progress}%` : `${progress}%`;
 
       const targetLogIdx = Math.floor((progress / 100) * (terminalLogs.length - 1));
       if (targetLogIdx > logIndex && terminalLogs[targetLogIdx]) {
         logIndex = targetLogIdx;
         if (flashStatus) flashStatus.textContent = terminalLogs[logIndex].replace(/^>\s*/, '');
-        if (splashTerminal) {
-          const logDiv = document.createElement('div');
-          logDiv.className = 'log-line';
-          logDiv.textContent = terminalLogs[logIndex];
-          splashTerminal.appendChild(logDiv);
-          splashTerminal.scrollTop = splashTerminal.scrollHeight;
-        }
       }
 
       if (progress >= 100) {
         clearInterval(interval);
         if (enterPortalBtn) {
-          enterPortalBtn.style.boxShadow = '0 0 35px rgba(6, 182, 212, 0.8)';
-          enterPortalBtn.innerHTML = 'Enter Portfolio Now <i class="fas fa-check-circle" style="color:#10b981;"></i>';
+          enterPortalBtn.classList.add('ready');
+          enterPortalBtn.innerHTML = '<span>Enter Experience</span> <i class="fas fa-check-circle" style="color:#10b981;"></i>';
         }
-        setTimeout(dismissFlash, 800);
+        setTimeout(dismissFlash, 700);
       }
-    }, 160);
+    }, 140);
 
     if (skipBtn) skipBtn.addEventListener('click', dismissFlash);
     if (enterPortalBtn) enterPortalBtn.addEventListener('click', dismissFlash);

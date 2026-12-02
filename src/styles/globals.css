@@ -1,0 +1,127 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-main: #070611;
+  --bg-secondary: #100C1C;
+  --primary-purple: #8B5CF6;
+  --neon-pink: #EC4899;
+  --electric-blue: #38BDF8;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-main);
+}
+
+body {
+  background-color: var(--bg-main);
+  color: #FFFFFF;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 7px;
+}
+::-webkit-scrollbar-track {
+  background: #070611;
+}
+::-webkit-scrollbar-thumb {
+  background: #231C38;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8B5CF6;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Typography Classes */
+h1, h2, h3, h4, .font-heading, .font-display {
+  font-family: 'Space Grotesk', sans-serif;
+}
+
+/* Neon Glassmorphism Utility Classes */
+.glass-panel,
+.glass-card {
+  background: rgba(16, 12, 28, 0.72);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.glass-panel-hover,
+.glass-card-hover {
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s ease, box-shadow 0.35s ease, background 0.35s ease;
+}
+.glass-panel-hover:hover,
+.glass-card-hover:hover {
+  background: rgba(24, 18, 42, 0.84);
+  border-color: rgba(139, 92, 246, 0.45);
+  transform: translateY(-5px);
+  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.72), 0 0 32px rgba(139, 92, 246, 0.22);
+}
+
+.gradient-text-purple-pink {
+  background: linear-gradient(135deg, #A78BFA 0%, #EC4899 55%, #38BDF8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-text-blue-purple {
+  background: linear-gradient(135deg, #38BDF8 0%, #8B5CF6 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gradient-btn-primary {
+  background: linear-gradient(135deg, #8B5CF6 0%, #EC4899 100%);
+  color: #FFFFFF;
+  box-shadow: 0 0 25px rgba(139, 92, 246, 0.4);
+  transition: all 0.25s ease;
+}
+.gradient-btn-primary:hover {
+  box-shadow: 0 0 35px rgba(236, 72, 153, 0.65);
+  transform: translateY(-2px);
+}
+
+.glass-btn-secondary {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #FFFFFF;
+  backdrop-filter: blur(12px);
+  transition: all 0.25s ease;
+}
+.glass-btn-secondary:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: rgba(139, 92, 246, 0.45);
+  transform: translateY(-2px);
+}
+
+/* Subtle architectural grid background */
+.cyber-grid-bg {
+  background-image:
+    linear-gradient(rgba(139, 92, 246, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(139, 92, 246, 0.045) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+/* 3D Tilt Container */
+.tilt-card {
+  transform-style: preserve-3d;
+  perspective: 1100px;
+}
