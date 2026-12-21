@@ -17,18 +17,19 @@ export const projectsData: Project[] = [
   {
     id: "zeniva-ayurvedic-ai",
     title: "ZENIVA — AYURVEDIC AI",
-    tagline: "AI-Powered Patient Classification & Knowledge Retrieval",
+    tagline: "AI-Powered Ayurvedic Care Platform & Knowledge Retrieval",
     category: "AI / ML",
-    description: "An innovative healthcare intelligence platform leveraging Gemini API and Retrieval-Augmented Generation (RAG) to classify Ayurvedic patient profiles, answer personalized clinical queries, and facilitate doctor-patient consultations grounded in authentic Ayurvedic knowledge bases.",
+    description: "A full-stack AI wellness platform offering Dosha (Prakriti) analysis, intelligent symptom checker, personalised herbal and diet recommendations, Dinacharya lifestyle planner, and Pranayama studio — powered by Google Gemini API with a rule-based fallback.",
     detailedSpecs: [
-      "Integrated Google Gemini API with custom prompt engineering for holistic Ayurvedic diagnostics (Vata, Pitta, Kapha balancing).",
-      "Engineered Retrieval-Augmented Generation (RAG) pipeline to ground LLM responses strictly within authenticated traditional clinical texts.",
-      "Developed interactive doctor-patient consultation interface with contextual memory retention.",
-      "Built with React.js frontend, Node.js backend controllers, and vector/relational database storage."
+      "Built a full-stack AI wellness platform offering Dosha (Prakriti) analysis, symptom checker, herbal/diet plans, Dinacharya planner, and Pranayama studio.",
+      "Engineered a Node.js/Express backend with REST endpoints integrating Google Gemini API using structured prompts and a rule-based fallback.",
+      "Implemented a camera-based tongue diagnostic module (WebRTC), voice-enabled AI assistant (Web Speech API), health dashboard, doctor-booking flow, and printable reports.",
+      "Designed with 20+ reusable React 19 & TypeScript components styled with Tailwind CSS and built with Vite."
     ],
-    technologies: ["React.js", "Gemini API", "RAG", "Node.js", "Python", "Vector DB", "Tailwind CSS"],
+    technologies: ["React 19", "TypeScript", "Vite", "Tailwind CSS", "Node.js", "Express.js", "Gemini API"],
     thumbnail: "assets/images/project-thumbs/chatboot.png",
     githubUrl: "https://github.com/bhupeshindurkar",
+    liveDemoUrl: "https://zeniva-aryuvedic-ai.vercel.app",
     featured: true,
     bentoSpan: "col-span-1 md:col-span-2 row-span-1"
   },

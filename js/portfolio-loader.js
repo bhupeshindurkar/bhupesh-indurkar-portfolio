@@ -45,7 +45,7 @@
             education: {
                 college: 'TGPCET, Nagpur',
                 degree: 'B.Tech in Information Technology',
-                currentCgpa: '9.50',
+                currentCgpa: '8.58',
                 semesters: '6/8',
                 averageSgpa: '8.59',
                 semestersList: {
@@ -55,7 +55,7 @@
                     sem4: '9.25',
                     sem5: '9.14',
                     sem6: '9.50',
-                    sem7: 'Pending',
+                    sem7: '8.58',
                     sem8: 'Pending'
                 }
             }
